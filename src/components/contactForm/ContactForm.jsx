@@ -9,8 +9,12 @@ import { z } from "zod";
 
 import styles from "./style.module.scss";
 import MagneticRounded from "../common/magneticItem/MagneticRounded";
+import { useState } from "react";
 
 export default function ContactForm() {
+  const [isSending, setIsSending] = useState(false);
+  const [isSent, setIsSent] = useState(false);
+  const [serverError, setServerError] = useState(null);
   const { t } = useTranslations();
 
   const errorName = t("page.contact.errorName");
@@ -26,7 +30,8 @@ export default function ContactForm() {
   const {
     register,
     handleSubmit,
-    formState: { errors, isSubmitting },
+    formState: { errors },
+    reset,
   } = useForm({
     resolver: zodResolver(schema),
   });
@@ -40,22 +45,23 @@ export default function ContactForm() {
   };
 
   const onSubmit = async (data, e) => {
-    fetch("/", {
-      method: "POST",
-      headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body: encode({
-        "form-name": e.target.getAttribute("name"),
-        ...data,
-      }),
-    })
-      .then(() => console.log("success"))
-      .catch((e) => console.log("Error :", e));
-    // try {
-    //   await new Promise((resolve) => setTimeout(resolve, 1000));
-    //   console.log(data);
-    // } catch (error) {
-    //   console.log(error);
-    // }
+    setIsSending(true);
+    try {
+      fetch("/", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: encode({
+          "form-name": e.target.getAttribute("name"),
+          ...data,
+        }),
+      });
+      await new Promise((resolve) => setTimeout(resolve, 1000));
+      reset();
+      setIsSending(false);
+      setIsSent(true);
+    } catch (error) {
+      setServerError("Server issues");
+    }
   };
 
   return (
@@ -109,7 +115,7 @@ export default function ContactForm() {
       <div className={styles.buttonWrapper}>
         <div className={styles.line}></div>
         <div className={styles.buttonContainer}>
-          <button disabled={isSubmitting} type="submit">
+          <button disabled={isSending || isSent} type="submit">
             {/* <MagneticItem>
               <RoundedButton
                 bgColor="hsl(30 100% 50%)"
@@ -122,7 +128,12 @@ export default function ContactForm() {
               bgColor="hsl(30 100% 50%)"
               className={styles.buttonCircle}
             >
-              {t("page.contact.btnText")}
+              {isSent
+                ? t("page.contact.btnTextSent")
+                : isSending
+                ? t("page.contact.btnTextSending")
+                : t("page.contact.btnText")}
+              {serverError && serverError}
             </MagneticRounded>
           </button>
         </div>

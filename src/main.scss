@@ -324,7 +324,11 @@ a {
     }
   }
 }
-
+button[disabled] {
+  pointer-events: none;
+  // opacity: 0.8;
+  cursor: wait;
+}
 main {
   transition: 0.5s cubic-bezier(0.76, 0, 0.24, 1);
 }
