@@ -1,0 +1,32 @@
+.section {
+  .mainTitle {
+    grid-column: 1 / -1;
+    align-self: start;
+    @media (min-width: 30em) {
+      grid-column: 2 / -1;
+    }
+    @media (min-width: 48em) {
+      grid-column: 3 / -1;
+    }
+  }
+
+  .textContainer {
+    grid-column: 1 / -1;
+    margin-top: 3rem;
+    margin-bottom: clamp(4rem, 1.5rem + 5vw, 6rem);
+    @media (min-width: 30em) {
+      grid-column: 2 / -2;
+    }
+    @media (min-width: 40em) {
+      // margin-top: 0;
+      grid-column: 7 / span 5;
+      margin-bottom: 0;
+    }
+    @media (min-width: 48em) {
+      margin-top: 3rem;
+    }
+    @media (min-width: 64em) {
+      grid-column: 7 / span 4;
+    }
+  }
+}

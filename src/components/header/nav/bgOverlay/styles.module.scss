@@ -1,0 +1,25 @@
+// .bgOverlay {
+//   position: fixed;
+//   top: 0;
+//   left: 0;
+//   height: 100%;
+//   width: 100%;
+//   background-color: var(--clr-bg);
+//   opacity: 0;
+//   z-index: 7;
+// }
+.bgOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  // background-color: var(--clr-bg);
+  background: linear-gradient(
+    to right,
+    hsla(30, 5%, 15%, 0) 40%,
+    hsla(30, 5%, 15%, 0.5) 90%
+  );
+  opacity: 0;
+  z-index: 7;
+}

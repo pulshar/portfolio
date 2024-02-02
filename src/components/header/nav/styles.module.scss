@@ -1,0 +1,44 @@
+.menu {
+  height: 100vh;
+  height: 100svh;
+  background-color: var(--clr-text-100);
+  position: fixed;
+  right: 0;
+  top: 0;
+  color: var(--clr-bg);
+  z-index: 8;
+  width: 100%;
+  @media (min-width: 30em) {
+    width: 31.25rem;
+  }
+
+  .body {
+    box-sizing: border-box;
+    height: 100%;
+    padding: 50px;
+    @media (min-width: 30em) {
+      padding: 100px;
+    }
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    .nav {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: clamp(1.875rem, 0.9821rem + 4.4643vw, 5rem);
+      @media screen and (max-height: 48em) and (orientation: landscape) {
+        margin-top: 0;
+      }
+      .header {
+        color: var(--clr-bg);
+        border-bottom: 1px solid var(--clr-bg);
+        text-transform: uppercase;
+        font-size: 11px;
+        margin-bottom: 40px;
+        opacity: 0.6;
+      }
+    }
+  }
+}

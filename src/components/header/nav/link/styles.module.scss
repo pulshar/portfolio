@@ -1,0 +1,43 @@
+.link {
+  position: relative;
+  display: flex;
+  align-items: center;
+
+  a {
+    text-decoration: none;
+    color: var(--clr-bg);
+    font-weight: 300;
+    font-family: var(--custom-font);
+    font-size: clamp(2rem, 2.2143rem + 1.4286vw, 3rem);
+    @media screen and (max-height: 48em) and (orientation: landscape) {
+      font-size: 2.425rem;
+    }
+    letter-spacing: -1px;
+    transition: transform 0.15s ease-out, opacity 0.15s;
+    opacity: 0.4;
+    width: 100%;
+    &:hover {
+      transform: translateX(10px);
+      opacity: 1;
+    }
+  }
+
+  &.linkActive {
+    pointer-events: none;
+    a {
+      opacity: 1;
+    }
+  }
+
+  .indicator {
+    position: absolute;
+
+    height: 2px;
+    background-color: var(--clr-bg);
+    margin-top: 6px;
+    left: -70px;
+    @media (min-width: 30em) {
+      left: -100px;
+    }
+  }
+}

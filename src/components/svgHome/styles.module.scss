@@ -1,0 +1,47 @@
+.svgHome {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  top: 45px;
+  right: -10px;
+  svg {
+    width: 60px;
+    height: 60px;
+  }
+  @media (min-width: 26em) {
+    top: 60px;
+    right: -15px;
+    svg {
+      width: 80px;
+      height: 80px;
+    }
+  }
+  @media (min-width: 30em) {
+    top: 70px;
+    right: -15px;
+    svg {
+      width: 90px;
+      height: 90px;
+    }
+  }
+
+  @media (min-width: 40em) {
+    top: 0;
+    right: -100px;
+    svg {
+      width: 100px;
+      height: 100px;
+    }
+  }
+
+  @media (min-width: 64em) {
+    // top: 0;
+    right: -130px;
+    svg {
+      width: 130px;
+      height: 130px;
+    }
+  }
+  @media screen and (min-height: 30em) and (max-height: 50em) and (orientation: landscape) {
+    top: 105px;
+  }
+}

@@ -1,0 +1,49 @@
+.footer {
+  display: flex;
+  width: 100%;
+  // justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+
+  .link {
+    -webkit-appearance: none;
+    background: none;
+    padding: 0;
+    border: none;
+    font: inherit;
+    color: var(--clr-bg);
+    text-decoration: none;
+    opacity: 0.6;
+    transition: opacity 0.1s linear;
+    cursor: pointer;
+    &:hover {
+      opacity: 1;
+    }
+    &.linkActive {
+      pointer-events: none;
+      opacity: 0.3;
+    }
+  }
+  .icon {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-right: 10px;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    opacity: 0.6;
+    svg {
+      font-size: 1.2rem;
+    }
+  }
+  .languages {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    font-size: 0.8rem;
+  }
+  .separator {
+    opacity: 0.6;
+    color: var(--clr-bg);
+  }
+}

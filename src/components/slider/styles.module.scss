@@ -1,0 +1,58 @@
+.sectionSlider {
+  .mainTitle {
+    grid-column: 1 / -1;
+    align-self: start;
+    @media (min-width: 30em) {
+      grid-column: 2 / -1;
+    }
+    @media (min-width: 48em) {
+      grid-column: 3 / -1;
+    }
+  }
+  .sliderWrapper {
+    position: relative;
+    height: 300vh;
+    // max-width: var(--container-max-width);
+    // margin-inline: auto;
+    // padding-inline: var(--container-padding-inline);
+  }
+  .slider {
+    position: sticky;
+    top: clamp(5rem, 4.4286rem + 2.8571vw, 7rem);
+    overflow-x: clip;
+  }
+  .imagesContainerHoriz {
+    display: flex;
+    gap: var(--container-padding-inline);
+    width: max-content;
+    // padding-inline: var(--container-padding-inline);
+  }
+  .imageContainer {
+    display: flex;
+    align-items: end;
+    justify-content: center;
+    background-color: var(--clr-text-20);
+    max-width: 90vw;
+    @media (min-width: 40em) {
+      max-width: 44vw;
+    }
+    @media (min-width: 48em) {
+      max-width: 30vw;
+    }
+    // transform: all 0.2s;
+    .picture {
+      max-width: 85%;
+    }
+  }
+  .textContainer {
+    grid-column: 1 / -1;
+    margin-top: 3rem;
+    @media (min-width: 30em) {
+      grid-column: 2 / -2;
+    }
+    @media (min-width: 48em) {
+      grid-column: 3 / span 5;
+      margin-top: 5rem;
+    }
+  }
+}

@@ -1,0 +1,93 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--custom-font);
+
+  .formRow {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--clr-text-08);
+    padding-block: 2.75rem;
+    label {
+      color: var(--clr-text-40);
+      font-size: 1rem;
+    }
+    input {
+      appearance: none;
+      padding: 1em 0 0 0;
+      border: 0;
+      background: transparent;
+      border-radius: 0;
+      font-size: 1em;
+      font-weight: 500;
+      display: block;
+      margin-top: -0.33rem;
+      color: var(--clr-text-100);
+      &:focus {
+        outline: 0;
+        outline-width: 1px !important;
+        outline-offset: 0px;
+        border-radius: 0;
+        border: 0;
+      }
+    }
+    input:-webkit-autofill,
+    input:-webkit-autofill:hover,
+    input:-webkit-autofill:focus,
+    input:-webkit-autofill:active {
+      transition: background-color 9999s ease-in-out 0s;
+    }
+  }
+  .error {
+    font-size: 0.85rem;
+    color: #ff5d5d;
+  }
+}
+.buttonWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-block: 6rem 10rem;
+  .line {
+    width: 100%;
+    border: 1px solid var(--clr-text-08);
+  }
+  .buttonContainer {
+    position: absolute;
+    // right: clamp(1.25rem, 0.1786rem + 5.3571vw, 5rem);
+    right: 1.25rem;
+    top: calc(100% - clamp(7.875rem, 6.5893rem + 6.4286vw, 12.375rem) / 2);
+    button {
+      background: none;
+      border: none;
+      outline: none;
+      box-shadow: none;
+    }
+  }
+  .buttonCircle {
+    font-family: var(--custom-font);
+    width: clamp(7.875rem, 6.5893rem + 6.4286vw, 12.375rem);
+    height: clamp(7.875rem, 6.5893rem + 6.4286vw, 12.375rem);
+    // background-color: #455ce9;
+    background-color: var(--clr-text-60);
+    // color: var(--clr-bg);
+    // color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    backdrop-filter: blur(5px);
+    transition: transform 1s var(--elastic-out);
+    span {
+      margin: 0px;
+      z-index: 2;
+      position: relative;
+      color: var(--clr-bg);
+      @media (prefers-color-scheme: dark) {
+        color: var(--clr-text-100);
+      }
+      transition: transform 1s var(--elastic-out);
+    }
+  }
+}

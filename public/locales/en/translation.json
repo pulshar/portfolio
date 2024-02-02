@@ -1,0 +1,53 @@
+{
+  "navigation": {
+    "home": "Home",
+    "about": "About",
+    "experience": "Experience",
+    "work": "Work",
+    "contact": "Contact"
+  },
+  "footer": {
+    "mainTitle1": "Let's",
+    "mainTitle2": "get in touch.",
+    "btnText": "Say Hello!",
+    "version": "Version",
+    "localTime": "Local Time",
+    "description": "Lorem Ipsum is simply dummy text and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised Lorem Ipsum passages, and more recently with desktop"
+  },
+  "page": {
+    "home": {
+      "mainTitle": "I am Alvaro, Frontend Designer and Developer.",
+      "subtitle": "Uniquely embrace quality total.",
+      "description": "Lorem Ipsum is simply dummy text and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised Lorem Ipsum passages, and more recently with desktop.",
+      "animatedParagraph": "Lorem Ipsum is simply dummy text and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting."
+    },
+    "about": {
+      "mainTitle": "Continually visualize collaborative leadership.",
+      "subtitle": "Contenido del subtítulo about english.",
+      "description": "Lorem Ipsum is simply dummy text and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.",
+      "animatedParagraph": "Lorem Ipsum is simply dummy text and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting."
+    },
+    "contact": {
+      "mainTitle1": "Let's start",
+      "mainTitle2": "something together.",
+      "labelName": "What's your name?",
+      "placeholderName": "John Smith *",
+      "errorName": "Must have at least 3 characters",
+      "labelEmail": "What's your email?",
+      "placeholderEmail": "john@smith.com *",
+      "errorEmail": "Invalid  email",
+      "labelComments": "Don't you say some?",
+      "placeholderComments": "Hi Alvaro, bla, bla, bla...",
+      "errorComments": "Write something else, don't be shy",
+      "btnText": "Send it!",
+      "version": "Version",
+      "localTime": "Local Time",
+      "description": "Lorem Ipsum is simply dummy text and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised Lorem Ipsum passages, and more recently with desktop"
+    },
+    "notFound": {
+      "mainTitle": "The requested page doesn't exist.",
+      "subtitle": "You are at a dead end.",
+      "description": "The requested page no longer exists or never existed. Try the links in the main menu or go back to <a class='link' href='/'>home page</a>."
+    }
+  }
+}
