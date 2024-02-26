@@ -6,9 +6,9 @@ import { useScroll, motion, useTransform } from "framer-motion";
 import useDateTime from "../../hooks/useDateTime";
 import useTranslations from "../../hooks/useTranslations";
 
-import MagneticItem from "../common/magneticItem/MagneticItem";
-import RoundedButton from "../common/roundedButton/RoundedButton";
-import avatar from "../../assets/images/small-avatar.png";
+// import MagneticItem from "../common/magneticItem/MagneticItem";
+// import RoundedButton from "../common/roundedButton/RoundedButton";
+import avatar from "/images/small-avatar.png";
 import styles from "./style.module.scss";
 import MagneticRounded from "../common/magneticItem/MagneticRounded";
 
@@ -25,7 +25,7 @@ export default function Footer() {
   const yAvatar = useTransform(scrollYProgress, [0.15, 1], [110, 0]);
   const filterAvatar = useTransform(
     scrollYProgress,
-    [0, 0.85, 1],
+    [0, 0.75, 0.9],
     ["saturate(0)", "saturate(0)", "saturate(1)"]
   );
 
@@ -38,13 +38,13 @@ export default function Footer() {
         ref={container}
         className={`container no-lines ${styles.contact}`}
       >
-        <div className={`grid ${styles.body}`}>
+        <div className={`grid height-100 svh ${styles.body}`}>
           <div className={styles.title}>
             <span>
               <div className={styles.imageContainer}>
                 <motion.img
                   style={{ y: yAvatar, filter: filterAvatar }}
-                  alt="image"
+                  alt="My Avatar"
                   src={avatar}
                 />
               </div>

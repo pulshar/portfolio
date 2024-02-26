@@ -17,8 +17,8 @@
   "page": {
     "home": {
       "mainTitle": "Soy Álvaro, Diseñador Desarrollador Frontend.",
-      "subtitle": "Contenido del subtítulo para la home.",
-      "description": "Hace ya más de veinte años me vi atraído por el impacto visual y las posibilidades de interacción que ofrecía el desarrollo Flash frente a los estándares Html de la época.",
+      "subtitle": "Creando experiencias digitales desde 2001.",
+      "description": "Durante los últimos 20 años he trabajado con diversas agencias y empresas especializadas en branding, publicidad, ecommerce y diseño de producto, lo que me ha aportado un sólido conocimiento de lo que las marcas necesitan para destacar en el mundo digital.",
       "animatedParagraph": "Lorem Ipsum is simply dummy text and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting."
     },
     "about": {
@@ -26,6 +26,10 @@
       "subtitle": "Contenido del subtítulo para about.",
       "description": "Las animaciones no son simplemente adornos visuales, sino herramientas poderosas para mejorar la usabilidad y brindar una experiencia excepcional al usuario.",
       "animatedParagraph": "Lorem Ipsum is simply dummy text and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting."
+    },
+    "experience": {
+      "mainTitle": "Esp Assertively fashion seamless interfaces.",
+      "description": "Esp I've been working in the industry since 2010. This is a chronological summary of my experiences."
     },
     "contact": {
       "mainTitle1": "Empecemos",
@@ -37,8 +41,8 @@
       "placeholderEmail": "juan@lopez.com *",
       "errorEmail": "Email no válido",
       "labelComments": "No cuentas nada?",
-      "placeholderComments": "Hola Álvaro, bla, bla, bla...",
-      "errorComments": "Escribe algo, no seas tímido",
+      "placeholderComments": "Hola Álvaro...",
+      "errorComments": "Cuéntate algo, no?",
       "btnText": "Enviar!",
       "btnTextSending": "Enviando...",
       "btnTextSent": "Gracias!",

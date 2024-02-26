@@ -1,16 +1,17 @@
 import styles from "./styles.module.scss";
 
-import AnimatedPage from "../../components/animatedPage/animatedPage";
+import AnimatedPage from "../../components/animatedPage/AnimatedPage";
 import useTranslations from "../../hooks/useTranslations";
+import Footer from "../../components/footer/Footer";
 
-export default function NotFoundPage() {
+export default function NotFoundPage({ scroll }) {
   const { t } = useTranslations();
 
   return (
-    <AnimatedPage text="404">
+    <AnimatedPage scroll={scroll} text="404">
       <section className={styles.section}>
         <div className="container">
-          <div className="grid height-100">
+          <div className="grid height-100 svh">
             <h1 className={`heading-big ${styles.mainTitle}`}>
               {t("page.notFound.mainTitle")}
             </h1>
@@ -35,6 +36,7 @@ export default function NotFoundPage() {
           </div>
         </div>
       </section>
+      <Footer />
     </AnimatedPage>
   );
 }

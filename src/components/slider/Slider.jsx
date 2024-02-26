@@ -2,10 +2,10 @@ import { useRef, useState, useEffect } from "react";
 
 import { useTransform, useScroll, motion } from "framer-motion";
 
-import image6 from "../../assets/images/apps_prof.png";
-import image7 from "../../assets/images/apps_cliente.png";
 import styles from "./styles.module.scss";
 import useTranslations from "../../hooks/useTranslations";
+import Image from "../common/image/Image";
+import useDetectDevice from "../../hooks/useDetectDevice";
 
 export default function Slider() {
   const { t } = useTranslations();
@@ -17,12 +17,17 @@ export default function Slider() {
   const targetSlider = useRef(null);
   const container = useRef(null);
 
+  const device = useDetectDevice();
+
   const { scrollYProgress } = useScroll({
     target: targetContainer,
-    offset: ["start start", "end end"],
+    offset:
+      device === "desktop"
+        ? ["start start", "end end"]
+        : ["start start", "end 1.65"],
   });
 
-  const x = useTransform(
+  const xRange = useTransform(
     scrollYProgress,
     [0, 1],
     [0, -(sliderWidth - containerWidth)]
@@ -35,10 +40,24 @@ export default function Slider() {
     };
     resize();
 
+    const listenToScroll = () => {
+      //make sure we get the correct container width in slow connections
+      const threshold = 1500;
+      const winScroll =
+        document.body.scrollTop || document.documentElement.scrollTop;
+
+      if (winScroll > threshold) {
+        resize();
+        window.removeEventListener("scroll", listenToScroll);
+      }
+    };
+
     window.addEventListener("resize", resize);
+    window.addEventListener("scroll", listenToScroll);
 
     return () => {
       window.removeEventListener("resize", resize);
+      window.removeEventListener("scroll", listenToScroll);
     };
   }, []);
 
@@ -55,74 +74,56 @@ export default function Slider() {
           </div>
           <motion.div
             ref={targetSlider}
-            style={{ x }}
+            style={{ x: xRange }}
             className={styles.imagesContainerHoriz}
           >
             <div className={styles.imageContainer}>
-              <img
+              <Image
+                src="/images/apps_prof.avif"
+                fallback="/images/apps_prof.png"
+                alt="App for Companies"
                 className={styles.picture}
-                src={image6}
-                alt="Picture of me"
-                style={{
-                  width: "100vw",
-                  height: "auto",
-                }}
-              />
+              ></Image>
             </div>
             <div className={styles.imageContainer}>
-              <img
+              <Image
+                src="/images/apps_cliente.avif"
+                fallback="/images/apps_cliente.png"
+                alt="App for Customers"
                 className={styles.picture}
-                src={image7}
-                alt="Picture of me"
-                style={{
-                  width: "100vw",
-                  height: "auto",
-                }}
-              />
+              ></Image>
             </div>
             <div className={styles.imageContainer}>
-              <img
+              <Image
+                src="/images/apps_prof.avif"
+                fallback="/images/apps_prof.png"
+                alt="App for Companies"
                 className={styles.picture}
-                src={image6}
-                alt="Picture of me"
-                style={{
-                  width: "100vw",
-                  height: "auto",
-                }}
-              />
+              ></Image>
             </div>
             <div className={styles.imageContainer}>
-              <img
+              <Image
+                src="/images/apps_cliente.avif"
+                fallback="/images/apps_cliente.png"
+                alt="App for Customers"
                 className={styles.picture}
-                src={image7}
-                alt="Picture of me"
-                style={{
-                  width: "100vw",
-                  height: "auto",
-                }}
-              />
+              ></Image>
             </div>
             <div className={styles.imageContainer}>
-              <img
+              <Image
+                src="/images/apps_prof.avif"
+                fallback="/images/apps_prof.png"
+                alt="App for Companies"
                 className={styles.picture}
-                src={image6}
-                alt="Picture of me"
-                style={{
-                  width: "100vw",
-                  height: "auto",
-                }}
-              />
+              ></Image>
             </div>
             <div className={styles.imageContainer}>
-              <img
+              <Image
+                src="/images/apps_cliente.avif"
+                fallback="/images/apps_cliente.png"
+                alt="App for Customers"
                 className={styles.picture}
-                src={image7}
-                alt="Picture of me"
-                style={{
-                  width: "100vw",
-                  height: "auto",
-                }}
-              />
+              ></Image>
             </div>
           </motion.div>
           <div className="grid height-auto">

@@ -28,9 +28,6 @@
     // padding-inline: var(--container-padding-inline);
   }
   .imageContainer {
-    display: flex;
-    align-items: end;
-    justify-content: center;
     background-color: var(--clr-text-20);
     max-width: 90vw;
     @media (min-width: 40em) {
@@ -40,8 +37,9 @@
       max-width: 30vw;
     }
     // transform: all 0.2s;
-    .picture {
+    picture {
       max-width: 85%;
+      margin-inline: auto;
     }
   }
   .textContainer {

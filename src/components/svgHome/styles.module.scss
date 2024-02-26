@@ -35,13 +35,13 @@
 
   @media (min-width: 64em) {
     // top: 0;
-    right: -130px;
+    right: -120px;
     svg {
-      width: 130px;
-      height: 130px;
+      width: 120px;
+      height: 120px;
     }
   }
   @media screen and (min-height: 30em) and (max-height: 50em) and (orientation: landscape) {
-    top: 105px;
+    top: 95px;
   }
 }

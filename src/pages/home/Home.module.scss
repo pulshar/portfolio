@@ -41,7 +41,7 @@
     @media (min-width: 64em) {
       grid-column: 7 / span 5;
     }
-    .picture {
+    picture {
       max-width: 85%;
     }
   }
@@ -67,7 +67,7 @@
     background-color: var(--clr-text-20);
     // transform: all 0.2s;
     grid-column: 1 / -1;
-    .picture {
+    picture {
       max-width: 85%;
     }
 
@@ -117,7 +117,7 @@
     background-color: var(--clr-text-20);
     // transform: all 0.2s;
     grid-column: 1 / -1;
-    // .picture {
+    // picture {
     //   // max-width: 85%;
     // }
   }
@@ -166,7 +166,7 @@
     background-color: var(--clr-text-20);
     // transform: all 0.2s;
     grid-column: 1 / -1;
-    .picture {
+    picture {
       max-width: 85%;
     }
   }

@@ -1,44 +1,90 @@
 import styles from "./About.module.scss";
 
-import image2 from "../../assets/images/fsm_left.png";
-import image3 from "../../assets/images/fsm.png";
-import image4 from "../../assets/images/fsm_tec.png";
-import image5 from "../../assets/images/fsm_location.png";
-// import image5a from "../../assets/images/fsm_encuesta.png";
-import image6 from "../../assets/images/apps_prof.png";
-import image7 from "../../assets/images/apps_cliente.png";
+import AnimatedPage from "../../components/animatedPage/AnimatedPage";
 
-import AnimatedPage from "../../components/animatedPage/animatedPage";
-// import IsInView from "../../components/isInView/isInView";
 import Paragraph from "../../components/paragraph/Paragraph";
 import useTranslations from "../../hooks/useTranslations";
 import Slider from "../../components/slider/Slider";
+import Footer from "../../components/footer/Footer";
+import Image from "../../components/common/image/Image";
+import IsInView from "../../components/isInView/isInView";
 
-export default function AboutPage() {
+import { useTransform, motion, useScroll } from "framer-motion";
+import { useRef } from "react";
+import VideoPlayer from "../../components/videoPlayer/VideoPlayer";
+
+export default function AboutPage({ scroll }) {
   const { t } = useTranslations();
 
+  const container = useRef(null);
+  const { scrollYProgress } = useScroll({
+    target: container,
+    offset: ["start end", "end 0.8"],
+  });
+
+  const y = useTransform(scrollYProgress, [0, 1], ["-80%", "0%"]);
+
   return (
-    <AnimatedPage text={t("navigation.about")}>
-      <section className={`pb-0 ${styles.section01}`}>
+    <AnimatedPage scroll={scroll} text={t("navigation.about")}>
+      <section className={`pb-0 ${styles.sectionAbout}`}>
         <div className="container right-side-lines">
-          <div className="grid">
+          <div className="grid svh">
             <h1 className={`heading-big ${styles.mainTitle}`}>
               {t("page.about.mainTitle")}
             </h1>
             <div className={styles.textContainer}>
               <h2 className="heading-medium">{t("page.about.subtitle")}</h2>
               <p> {t("page.about.description")}</p>
+              <br />
+              <p> {t("page.about.description")}</p>
             </div>
-            <div className={styles.imageContainer}>
-              <img
-                className={styles.picture}
-                src={image2}
-                alt="Picture of me"
-                style={{
-                  width: "100vw",
-                  height: "auto",
-                }}
-              />
+            <div className={styles.videoContainer}>
+              <div
+                className={styles.blendMode}
+                data-scroll
+                data-scroll-speed={-0.5}
+              >
+                <VideoPlayer />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section className={`pb-0 ${styles.section01}`}>
+        <div className="container right-side-lines">
+          <div className="grid">
+            <h1 className={`heading-big ${styles.mainTitle}`}>
+              {t("page.home.mainTitle")}
+            </h1>
+            <div className={styles.textContainer}>
+              <h2 className="heading-medium">{t("page.home.subtitle")}</h2>
+              <p> {t("page.home.description")}</p>
+            </div>
+            {/* <div
+              className={styles.imageContainer}
+              data-scroll
+              data-scroll-speed={-0.1}
+              ref={container}
+            >
+              <motion.div style={{ y }}>
+                <Image
+                  src="/images/fsm_left.avif"
+                  fallback="/images/fsm_left.png"
+                  alt="Field Service Management App"
+                  className={styles.picture}
+                  style={{ y }}
+                ></Image>
+              </motion.div>
+            </div> */}
+            <div
+              ref={container}
+              className={`${styles.videoContainer} ${styles.bg}`}
+              // data-scroll
+              // data-scroll-speed={0.2}
+            >
+              <motion.div className={styles.blendMode} style={{ y }}>
+                <VideoPlayer />
+              </motion.div>
             </div>
           </div>
         </div>
@@ -49,17 +95,14 @@ export default function AboutPage() {
             <h1 className={`heading-big ${styles.mainTitle}`}>
               {t("page.about.mainTitle")}
             </h1>
-            <div className={styles.imageContainer}>
-              <img
+            <IsInView className={styles.imageContainer} animFrom="bottom">
+              <Image
+                src="/images/fsm.avif"
+                fallback="/images/fsm.png"
+                alt="Field Service Management App"
                 className={styles.picture}
-                src={image3}
-                alt="Picture of me"
-                style={{
-                  width: "100vw",
-                  height: "auto",
-                }}
-              />
-            </div>
+              ></Image>
+            </IsInView>
             <div className={styles.textContainer}>
               <h2 className="heading-medium">{t("page.about.subtitle")}</h2>
               <p> {t("page.about.description")}</p>
@@ -81,72 +124,22 @@ export default function AboutPage() {
               {t("page.about.mainTitle")}
             </h1>
             <div className={styles.imagesContainerVert}>
-              <div className={styles.imageContainer}>
-                <img
+              <IsInView className={styles.imageContainer} animFrom="right">
+                <Image
+                  src="/images/fsm_tec.avif"
+                  fallback="/images/fsm_tec.png"
+                  alt="Technicians App"
                   className={styles.picture}
-                  src={image4}
-                  alt="Picture of me"
-                  style={{
-                    width: "100vw",
-                    height: "auto",
-                  }}
-                />
-              </div>
-              <div className={styles.imageContainer}>
-                <img
+                ></Image>
+              </IsInView>
+              <IsInView className={styles.imageContainer} animFrom="left">
+                <Image
+                  src="/images/fsm_location.avif"
+                  fallback="/images/fsm_location.png"
+                  alt="Customers App"
                   className={styles.picture}
-                  src={image5}
-                  alt="Picture of me"
-                  style={{
-                    width: "100vw",
-                    height: "auto",
-                  }}
-                />
-              </div>
-            </div>
-            <div className={styles.textContainer}>
-              <h2 className="heading-medium">{t("page.about.subtitle")}</h2>
-              <p> {t("page.about.description")}</p>
-              {/* <div className={styles.outlinedBox}>
-              <p>
-                Lorem Ipsum is simply dummy text of the printing and typesetting
-                industry. Lorem Ipsum has been the industry's standard dummy
-                text
-              </p>
-            </div> */}
-            </div>
-          </div>
-        </div>
-      </section>
-      <section className={styles.section04}>
-        <div className="container">
-          <div className="grid">
-            <h1 className={`heading-big ${styles.mainTitle}`}>
-              {t("page.about.mainTitle")}
-            </h1>
-            <div className={styles.imagesContainerHoriz}>
-              <div className={styles.imageContainer}>
-                <img
-                  className={styles.picture}
-                  src={image6}
-                  alt="Picture of me"
-                  style={{
-                    width: "100vw",
-                    height: "auto",
-                  }}
-                />
-              </div>
-              <div className={styles.imageContainer}>
-                <img
-                  className={styles.picture}
-                  src={image7}
-                  alt="Picture of me"
-                  style={{
-                    width: "100vw",
-                    height: "auto",
-                  }}
-                />
-              </div>
+                ></Image>
+              </IsInView>
             </div>
             <div className={styles.textContainer}>
               <h2 className="heading-medium">{t("page.about.subtitle")}</h2>
@@ -173,28 +166,22 @@ export default function AboutPage() {
               {t("page.about.mainTitle")}
             </h1>
             <div className={styles.imagesContainerHoriz}>
-              <div className={styles.imageContainer}>
-                <img
+              <IsInView className={styles.imageContainer} animFrom="left">
+                <Image
+                  src="/images/apps_prof.avif"
+                  fallback="/images/apps_prof.png"
+                  alt="App for Companies"
                   className={styles.picture}
-                  src={image6}
-                  alt="Picture of me"
-                  style={{
-                    width: "100vw",
-                    height: "auto",
-                  }}
-                />
-              </div>
-              <div className={styles.imageContainer}>
-                <img
+                ></Image>
+              </IsInView>
+              <IsInView className={styles.imageContainer} animFrom="right">
+                <Image
+                  src="/images/apps_cliente.avif"
+                  fallback="/images/apps_cliente.png"
+                  alt="App for Customers"
                   className={styles.picture}
-                  src={image7}
-                  alt="Picture of me"
-                  style={{
-                    width: "100vw",
-                    height: "auto",
-                  }}
-                />
-              </div>
+                ></Image>
+              </IsInView>
             </div>
             <div className={styles.textContainer}>
               <h2 className="heading-medium">{t("page.about.subtitle")}</h2>
@@ -210,6 +197,7 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+      <Footer />
     </AnimatedPage>
   );
 }

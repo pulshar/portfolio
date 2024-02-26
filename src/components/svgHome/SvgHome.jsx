@@ -5,7 +5,7 @@ import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-import { svgIcon } from "../../assets/images/rounded-detail";
+import { svgIcon } from "../../assets/svg/rounded-detail";
 
 export default function SvgHome() {
   // anim svgCircle
@@ -13,20 +13,24 @@ export default function SvgHome() {
   const svgWrapper = useRef(null);
   let rotation = 0;
   let direction = 1;
+  let elId;
+
+  const animate = () => {
+    if (rotation > 360) {
+      rotation = 0;
+    } else if (rotation < -360) {
+      rotation = 0;
+    }
+
+    if (svgSymbol.current) {
+      gsap.set(svgSymbol.current, { rotate: rotation });
+      elId = requestAnimationFrame(animate);
+      rotation += 0.3 * direction;
+    }
+  };
 
   useGSAP(() => {
     gsap.registerPlugin(ScrollTrigger);
-
-    const intervalAnimate = setInterval(() => {
-      if (rotation > 360) {
-        rotation = 0;
-      } else if (rotation < -360) {
-        rotation = 0;
-      }
-
-      gsap.set(svgSymbol.current, { rotate: rotation });
-      rotation += 0.1 * direction;
-    });
 
     gsap.to(svgWrapper.current, {
       scrollTrigger: {
@@ -39,9 +43,11 @@ export default function SvgHome() {
       // rotate: "360",
       rotate: "90",
     });
-
+    requestAnimationFrame(animate);
     return () => {
-      clearInterval(intervalAnimate);
+      if (elId) {
+        cancelAnimationFrame(elId);
+      }
     };
   });
 

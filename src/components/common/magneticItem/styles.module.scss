@@ -24,9 +24,12 @@
     transition: color 0.4s linear, transform 1s var(--elastic-out);
   }
 
-  &:hover {
-    span {
-      color: var(--clr-bg);
+  @media (hover: hover) {
+    /* when hover is supported */
+    &:hover {
+      span {
+        color: var(--clr-bg);
+      }
     }
   }
 }

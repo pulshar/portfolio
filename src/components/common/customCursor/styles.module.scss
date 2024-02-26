@@ -1,0 +1,115 @@
+.cursor,
+.cursorLabel {
+  display: none;
+  @media (min-width: 64.0625em) {
+    font-family: var(--custom-font);
+    width: clamp(5.625rem, 4.7321rem + 4.4643vw, 8.75rem);
+    height: clamp(5.625rem, 4.7321rem + 4.4643vw, 8.75rem);
+    border-radius: 50%;
+    background-color: var(--clr-brand);
+    color: white;
+    position: fixed;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 400;
+    pointer-events: none;
+    // cursor: grabbing;
+  }
+}
+
+.cursorLabel {
+  background-color: transparent;
+  font-size: 1rem;
+
+  .path {
+    width: 20px;
+    height: 20px;
+    position: absolute;
+    background-color: rgb(255 255 255 / 0.25);
+    border-radius: 40px;
+    border: 1px solid white;
+    box-shadow: inset 0 0 0 3px var(--clr-brand);
+    top: 40px;
+    left: 86px;
+    opacity: 0;
+    animation: swipe-dot 2s 0.5s infinite;
+  }
+
+  .handIcon {
+    position: relative;
+    background-image: url("/images/swipe.svg");
+    background-repeat: no-repeat;
+    background-position: center;
+    width: 50px;
+    height: 50px;
+    animation: swipe-hand 2s infinite;
+    transform-origin: 52% 62%;
+  }
+}
+.active {
+  // cursor: grabbing;
+}
+
+.activeArea {
+  grid-column: 1 / -1;
+  // margin-top: 3rem;
+  margin-bottom: clamp(4rem, 1.5rem + 5vw, 6rem);
+  position: relative;
+  user-select: none;
+  // cursor: none;
+  @media (min-width: 30em) {
+    grid-column: 2 / -2;
+  }
+  @media (min-width: 48em) {
+    grid-column: 3 / span 8;
+    // margin-top: 0;
+    // margin-bottom: 0;
+  }
+
+  // .years {
+  //   position: absolute;
+  //   left: 0;
+  //   top: 75px;
+  //   z-index: -1;
+  //   font-family: var(--custom-font);
+  //   font-size: 5rem;
+  //   font-weight: 700;
+  //   color: var(--clr-text-08);
+  //   writing-mode: vertical-lr;
+  //   transform: translatex(-50%);
+  // }
+}
+
+@keyframes swipe-hand {
+  25% {
+    transform: translate(20px) rotate(35deg);
+  }
+  50% {
+    transform: translate(-20px) rotate(-15deg);
+  }
+  100% {
+    transform: translate(0px) rotate(0);
+  }
+}
+
+@keyframes swipe-dot {
+  0% {
+    opacity: 0;
+    width: 20px;
+  }
+  12% {
+    opacity: 1;
+  }
+  25% {
+    transform: translate(-66px);
+    width: 30px;
+  }
+  50% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}

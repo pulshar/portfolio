@@ -71,14 +71,14 @@ export default function MagneticRounded({ children, bgColor, ...attributes }) {
     <motion.div
       className={styles.roundedButton}
       onPointerMove={(event) => {
-        const item = event.currentTarget;
-        setTransform(item, event, x, y);
-        device === "desktop" ? manageMouseEnter : () => null;
+        if (device === "desktop") {
+          const item = event.currentTarget;
+          setTransform(item, event, x, y);
+        }
       }}
       onPointerLeave={(event) => {
         x.set(0);
         y.set(0);
-        device === "desktop" ? manageMouseLeave : () => null;
       }}
       onMouseEnter={device === "desktop" ? manageMouseEnter : () => null}
       onMouseLeave={device === "desktop" ? manageMouseLeave : () => null}

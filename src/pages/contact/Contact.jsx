@@ -1,19 +1,19 @@
-import AnimatedPage from "../../components/animatedPage/animatedPage";
+import AnimatedPage from "../../components/animatedPage/AnimatedPage";
 
 import useDateTime from "../../hooks/useDateTime";
 import useTranslations from "../../hooks/useTranslations";
 
-import avatar from "../../assets/images/small-avatar.png";
+import avatar from "/images/small-avatar.png";
 
 import styles from "./Contact.module.scss";
 import ContactForm from "../../components/contactForm/ContactForm";
 
-export default function ContactPage() {
+export default function ContactPage({ scroll }) {
   const { t } = useTranslations();
   const time = useDateTime();
 
   return (
-    <AnimatedPage text={t("navigation.contact")}>
+    <AnimatedPage scroll={scroll} text={t("navigation.contact")}>
       <section className={styles.sectionContact}>
         <div className={`container no-lines ${styles.contact}`}>
           <div className={`grid ${styles.body}`}>

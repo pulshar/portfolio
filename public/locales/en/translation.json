@@ -17,15 +17,19 @@
   "page": {
     "home": {
       "mainTitle": "I am Alvaro, Frontend Designer and Developer.",
-      "subtitle": "Uniquely embrace quality total.",
-      "description": "Lorem Ipsum is simply dummy text and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised Lorem Ipsum passages, and more recently with desktop.",
-      "animatedParagraph": "Lorem Ipsum is simply dummy text and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting."
+      "subtitle": "Crafting digital experiences since 2001.",
+      "description": "Over the last 20 years I have worked for a variety of agencies and companies specialized in branding, advertising, ecommerce and product design, which has given me a solid knowledge of what brands need to stand out in the digital world.",
+      "animatedParagraph": "Lorem Ipsum is simply dummy text and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a typCrafting Digital Experiences Since 2001e specimen book. It has survived not only five centuries, but also the leap into electronic typesetting."
     },
     "about": {
       "mainTitle": "Continually visualize collaborative leadership.",
       "subtitle": "Contenido del subtítulo about english.",
       "description": "Lorem Ipsum is simply dummy text and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.",
       "animatedParagraph": "Lorem Ipsum is simply dummy text and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting."
+    },
+    "experience": {
+      "mainTitle": "Assertively fashion seamless interfaces.",
+      "description": "I've been working in the industry since 2002. This is a chronological summary of my experiences."
     },
     "contact": {
       "mainTitle1": "Let's start",
@@ -37,8 +41,8 @@
       "placeholderEmail": "john@smith.com *",
       "errorEmail": "Invalid  email",
       "labelComments": "Don't you say some?",
-      "placeholderComments": "Hi Alvaro, bla, bla, bla...",
-      "errorComments": "Write something else, don't be shy",
+      "placeholderComments": "Hi Alvaro...",
+      "errorComments": "Type something, don't be shy",
       "btnText": "Send it!",
       "btnTextSending": "Sending...",
       "btnTextSent": "Thank you!",

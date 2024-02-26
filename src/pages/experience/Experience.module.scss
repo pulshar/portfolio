@@ -1,0 +1,112 @@
+.sectionExperience {
+  .mainTitle {
+    grid-column: 1 / -1;
+    align-self: start;
+    @media (min-width: 30em) {
+      grid-column: 2 / -1;
+    }
+    @media (min-width: 48em) {
+      grid-column: 3 / -1;
+    }
+  }
+
+  .header {
+    font-family: var(--custom-font);
+    text-wrap: balance;
+    margin-bottom: 2rem;
+    .companyName {
+      color: var(--clr-text-100);
+      font-size: clamp(1rem, 0.9107rem + 0.4464vw, 1.3125rem);
+      font-weight: 300;
+      letter-spacing: -0.2px;
+    }
+    .position {
+      color: var(--clr-text-100);
+      font-size: clamp(1.125rem, 1.0179rem + 0.5357vw, 1.5rem);
+      font-weight: 700;
+      letter-spacing: -0.4px;
+    }
+    .yearsTag {
+      font-weight: 500;
+      line-height: 1;
+      padding: 0.65em 1.25em;
+      background-color: var(--clr-text-100);
+      color: var(--clr-bg);
+      border-radius: 10rem;
+      font-size: 0.75em;
+      display: inline-flex;
+      align-items: center;
+      margin-top: 0.5rem;
+    }
+  }
+  .roles {
+    // padding: 0;
+    margin: 0;
+    padding-inline-start: 12px;
+    list-style: none;
+    font-size: 1rem;
+    display: grid;
+    gap: 0.5rem;
+    li {
+      position: relative;
+      &::before {
+        content: "-";
+        position: absolute;
+        left: -12px;
+        top: 0;
+        color: var(--clr-text-100);
+      }
+    }
+  }
+  .yearsWrapper {
+    // top: 22.35%;
+    position: absolute;
+    top: 380px;
+    left: 0;
+    display: grid;
+    height: 100vh;
+    width: 100vw;
+    // align-content: center;
+    justify-content: center;
+    // transition: all 0.3s;
+    user-select: none;
+    // -webkit-text-fill-color: var(--clr-bg);
+    // -webkit-text-stroke-width: 1.5px;
+    // -webkit-text-stroke-color: var(--clr-text-10);
+    @media (min-width: 24em) {
+      top: 330px;
+    }
+    @media (min-width: 30em) {
+      top: 380px;
+    }
+    @media (min-width: 40em) {
+      top: 36%;
+    }
+    @media (min-width: 60em) {
+      top: 36%;
+    }
+    @media (min-width: 80em) {
+      top: 32%;
+    }
+    @media (min-width: 110em) {
+      top: 28.5%;
+    }
+  }
+  .years {
+    font-family: var(--custom-font);
+    // font-size: 18.75vw;
+    font-size: 17vw;
+    font-weight: 700;
+    color: var(--clr-text-10);
+    // opacity: 0.8;
+    letter-spacing: calc(clamp(0.125rem, -0.0179rem + 0.7143vw, 0.625rem) * -1);
+    // -webkit-text-fill-color: var(--clr-text-05);
+    // -webkit-text-stroke-width: 1px;
+    // -webkit-text-stroke-color: var(--clr-text-10);
+    // @media (min-width: 40em) {
+    //   -webkit-text-fill-color: unset;
+    //   -webkit-text-stroke-width: unset;
+    //   -webkit-text-stroke-color: unset;
+    // }
+  }
+}

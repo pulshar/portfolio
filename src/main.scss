@@ -148,22 +148,25 @@ h6 {
   --clr-text-20: hsl(200 8% 20% / 20%);
   --clr-text-10: hsl(200 8% 20% / 10%);
   --clr-text-08: hsl(200 8% 20% / 08%);
-  // --clr-text-100: hsl(30 5% 15%);
-  // --clr-text-90: hsl(30 5% 20%);
-  // --clr-text-80: hsl(30 5% 30%);
-  // --clr-text-70: hsl(30 5% 40%);
-  // --clr-text-60: hsl(30 5% 50%);
-  // --clr-text-50: hsl(30 5% 60%);
-  // --clr-text-40: hsl(30 5% 70%);
-  // --clr-text-30: hsl(30 5% 75%);
-  // --clr-text-20: hsl(30 5% 85%);
-  // --clr-text-10: hsl(30 5% 95%);
-  // --clr-text-08: hsl(30 5% 95%);
+  // // --clr-text-100: hsl(30 5% 15%);
+  // // --clr-text-90: hsl(30 5% 20%);
+  // // --clr-text-80: hsl(30 5% 30%);
+  // // --clr-text-70: hsl(30 5% 40%);
+  // // --clr-text-60: hsl(30 5% 50%);
+  // // --clr-text-50: hsl(30 5% 60%);
+  // // --clr-text-40: hsl(30 5% 70%);
+  // // --clr-text-30: hsl(30 5% 75%);
+  // // --clr-text-20: hsl(30 5% 85%);
+  // // --clr-text-10: hsl(30 5% 95%);
+  // // --clr-text-08: hsl(30 5% 95%);
 
-  --clr-bg: hsl(0 0% 94%);
+  // --clr-bg: hsl(0 0% 94%);
   // --clr-accent: hsl(34 52% 66%);
   // --clr-accent: hsl(36 100% 50%);
+  --clr-bg: hsl(0 0% 94%);
   --clr-accent: var(--clr-text-100);
+  --clr-bg-solid: hsl(0 0% 98%);
+  --clr-brand: hsl(30 100% 50%);
 
   --container-max-width: 1440px;
   --container-padding-inline: 1.5rem;
@@ -220,14 +223,57 @@ h6 {
     --clr-text-20: hsl(0 0% 94% / 20%);
     --clr-text-10: hsl(0 0% 94% / 10%);
     --clr-text-08: hsl(0 0% 94% / 08%);
+
     --clr-bg: hsl(200 8% 20%);
+    --clr-bg-solid: hsl(200 28% 10%);
+    --clr-accent: var(--clr-text-100);
   }
 }
 
+[data-theme="light"] {
+  color-scheme: light;
+
+  --clr-text-100: hsl(200 8% 20%);
+  --clr-text-90: hsl(200 8% 20% / 90%);
+  --clr-text-80: hsl(200 8% 20% / 80%);
+  --clr-text-70: hsl(200 8% 20% / 70%);
+  --clr-text-60: hsl(200 8% 20% / 60%);
+  --clr-text-50: hsl(200 8% 20% / 50%);
+  --clr-text-40: hsl(200 8% 20% / 40%);
+  --clr-text-30: hsl(200 8% 20% / 30%);
+  --clr-text-20: hsl(200 8% 20% / 20%);
+  --clr-text-10: hsl(200 8% 20% / 10%);
+  --clr-text-08: hsl(200 8% 20% / 08%);
+
+  --clr-bg: hsl(0 0% 94%);
+  --clr-bg-solid: hsl(0 0% 98%);
+  --clr-accent: var(--clr-text-100);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --clr-text-100: hsl(0 0% 94%);
+  --clr-text-90: hsl(0 0% 94% / 90%);
+  --clr-text-80: hsl(0 0% 94% / 80%);
+  --clr-text-70: hsl(0 0% 94% / 70%);
+  --clr-text-60: hsl(0 0% 94% / 60%);
+  --clr-text-50: hsl(0 0% 94% / 50%);
+  --clr-text-40: hsl(0 0% 94% / 40%);
+  --clr-text-30: hsl(0 0% 94% / 30%);
+  --clr-text-20: hsl(0 0% 94% / 20%);
+  --clr-text-10: hsl(0 0% 94% / 10%);
+  --clr-text-08: hsl(0 0% 94% / 08%);
+
+  --clr-bg: hsl(200 8% 20%);
+  --clr-bg-solid: hsl(200 28% 10%);
+  --clr-accent: var(--clr-text-100);
+}
 // for copy-paste
 html {
   scrollbar-width: none !important;
   -ms-overflow-style: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
 html body::-webkit-scrollbar {
@@ -273,7 +319,9 @@ html.lenis {
   color: var(--clr-bg);
   background-color: var(--clr-text-90);
 }
-
+section {
+  transition: background-color 0.5s ease;
+}
 body {
   color: var(--clr-text-60);
   background-color: var(--clr-bg);
@@ -330,14 +378,23 @@ button[disabled] {
   cursor: wait;
 }
 main {
-  transition: 0.5s cubic-bezier(0.76, 0, 0.24, 1);
+  transition: opacity 0.5s cubic-bezier(0.76, 0, 0.24, 1);
 }
 .noScroll {
   overflow-y: clip;
-  main {
-    // filter: blur(4px) grayscale(0.6);
-    filter: blur(2px) grayscale(1) opacity(0.5);
+  &.opacity {
+    main {
+      // filter: blur(4px) grayscale(0.6);
+      // filter: blur(2px) grayscale(1) opacity(0.5);
+      opacity: 0.5;
+    }
   }
+}
+section {
+  position: relative;
+  z-index: 1;
+  background-color: var(--clr-bg);
+  box-shadow: 0px 50px 65px rgba(0, 0, 0, 0.1);
 }
 section:not(:first-of-type) {
   border-top: 1px solid var(--clr-text-08);
@@ -352,12 +409,7 @@ section:first-child {
     padding-top: clamp(5rem, 4.4286rem + 2.8571vw, 7rem);
   }
 }
-section:last-child {
-  background-color: var(--clr-bg);
-  position: relative;
-  z-index: 1;
-  box-shadow: 0px 50px 65px rgba(0, 0, 0, 0.1);
-}
+
 .container {
   width: min(
     var(--container-max-width),
@@ -367,7 +419,7 @@ section:last-child {
 
   // position: relative; me está dando fallos en emulador, de ahí el overflow
   position: relative;
-  overflow-x: clip;
+  // overflow-x: clip;
 
   &::before,
   &::after {
@@ -420,6 +472,15 @@ section:last-child {
       display: none;
     }
   }
+  &.sm-no-lines {
+    &::before,
+    &::after {
+      display: none;
+      @media (min-width: 40em) {
+        display: block;
+      }
+    }
+  }
   &.no-padding {
     padding-inline: 0;
     &::before,
@@ -444,31 +505,37 @@ section:last-child {
 
   @media (min-width: 40em) {
     min-height: 100vh;
-    min-height: 100svh;
+    &.svh {
+      min-height: 100svh;
+    }
   }
   &.center {
     place-content: center;
   }
 }
 
-.height-100 {
-  min-height: 100vh;
-  min-height: 100svh;
-}
-
-.height-auto {
-  min-height: unset;
-  min-height: unset;
-}
 .height-60 {
   min-height: unset;
   min-height: unset;
 
   @media (min-width: 40em) {
     min-height: 60vh;
-    min-height: 60svh;
   }
 }
+
+.height-100 {
+  min-height: 100vh;
+
+  &.svh {
+    min-height: 100svh;
+  }
+}
+
+.height-auto {
+  min-height: unset;
+  min-height: unset;
+}
+
 .heading-big {
   padding-bottom: clamp(4rem, 1.5rem + 5vw, 6rem);
   font-family: var(--custom-font);

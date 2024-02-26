@@ -1,5 +1,5 @@
-import MagneticItem from "../../components/common/magneticItem/MagneticItem";
-import RoundedButton from "../../components/common/roundedButton/RoundedButton";
+// import MagneticItem from "../../components/common/magneticItem/MagneticItem";
+// import RoundedButton from "../../components/common/roundedButton/RoundedButton";
 
 import useTranslations from "../../hooks/useTranslations";
 
@@ -45,6 +45,7 @@ export default function ContactForm() {
   };
 
   const onSubmit = async (data, e) => {
+    e.preventDefault();
     setIsSending(true);
     try {
       fetch("/", {
@@ -101,8 +102,10 @@ export default function ContactForm() {
       </div>
       <div className={styles.formRow}>
         <label htmlFor="comments">{t("page.contact.labelComments")}</label>
-        <input
+        <textarea
           {...register("comments")}
+          rows={3}
+          maxLength={220}
           type="text"
           placeholder={t("page.contact.placeholderComments")}
           id="comments"

@@ -1,26 +1,20 @@
 import styles from "./Home.module.scss";
 
-import image2 from "../../assets/images/fsm_left.png";
-import image3 from "../../assets/images/fsm.png";
-import image4 from "../../assets/images/fsm_tec.png";
-import image5 from "../../assets/images/fsm_location.png";
-// import image5a from "../../assets/images/fsm_encuesta.png";
-import image6 from "../../assets/images/apps_prof.png";
-import image7 from "../../assets/images/apps_cliente.png";
-
-import AnimatedPage from "../../components/animatedPage/animatedPage";
+import AnimatedPage from "../../components/animatedPage/AnimatedPage";
 // import IsInView from "../../components/isInView/isInView";
 
 import useTranslations from "../../hooks/useTranslations";
 import Home from "../../components/home/Home";
 import Slider from "../../components/slider/Slider";
 import StickyParagraph from "../../components/paragraph/StickyParagraph";
+import Footer from "../../components/footer/Footer";
+import Image from "../../components/common/image/Image";
 
-export default function HomePage() {
+export default function HomePage({ scroll }) {
   const { t } = useTranslations();
 
   return (
-    <AnimatedPage text={t("navigation.home")}>
+    <AnimatedPage scroll={scroll} text={t("navigation.home")}>
       <Home />
       <section className={`pb-0 ${styles.section01}`}>
         <div className="container right-side-lines">
@@ -33,15 +27,12 @@ export default function HomePage() {
               <p> {t("page.home.description")}</p>
             </div>
             <div className={styles.imageContainer}>
-              <img
+              <Image
+                src="/images/fsm_left.avif"
+                fallback="/images/fsm_left.png"
+                alt="Field Service Management App"
                 className={styles.picture}
-                src={image2}
-                alt="Picture of me"
-                style={{
-                  width: "100vw",
-                  height: "auto",
-                }}
-              />
+              ></Image>
             </div>
           </div>
         </div>
@@ -53,15 +44,12 @@ export default function HomePage() {
               {t("page.home.mainTitle")}
             </h1>
             <div className={styles.imageContainer}>
-              <img
+              <Image
+                src="/images/fsm.avif"
+                fallback="/images/fsm.png"
+                alt="Field Service Management App"
                 className={styles.picture}
-                src={image3}
-                alt="Picture of me"
-                style={{
-                  width: "100vw",
-                  height: "auto",
-                }}
-              />
+              ></Image>
             </div>
             <div className={styles.textContainer}>
               <h2 className="heading-medium">{t("page.home.subtitle")}</h2>
@@ -85,26 +73,20 @@ export default function HomePage() {
             </h1>
             <div className={styles.imagesContainerVert}>
               <div className={styles.imageContainer}>
-                <img
+                <Image
+                  src="/images/fsm_tec.avif"
+                  fallback="/images/fsm_tec.png"
+                  alt="Technicians App"
                   className={styles.picture}
-                  src={image4}
-                  alt="Picture of me"
-                  style={{
-                    width: "100vw",
-                    height: "auto",
-                  }}
-                />
+                ></Image>
               </div>
               <div className={styles.imageContainer}>
-                <img
+                <Image
+                  src="/images/fsm_location.avif"
+                  fallback="/images/fsm_location.png"
+                  alt="Customers App"
                   className={styles.picture}
-                  src={image5}
-                  alt="Picture of me"
-                  style={{
-                    width: "100vw",
-                    height: "auto",
-                  }}
-                />
+                ></Image>
               </div>
             </div>
             <div className={styles.textContainer}>
@@ -129,26 +111,20 @@ export default function HomePage() {
             </h1>
             <div className={styles.imagesContainerHoriz}>
               <div className={styles.imageContainer}>
-                <img
+                <Image
+                  src="/images/apps_prof.avif"
+                  fallback="/images/apps_prof.png"
+                  alt="App for Companies"
                   className={styles.picture}
-                  src={image6}
-                  alt="Picture of me"
-                  style={{
-                    width: "100vw",
-                    height: "auto",
-                  }}
-                />
+                ></Image>
               </div>
               <div className={styles.imageContainer}>
-                <img
+                <Image
+                  src="/images/apps_cliente.avif"
+                  fallback="/images/apps_cliente.png"
+                  alt="App for Customers"
                   className={styles.picture}
-                  src={image7}
-                  alt="Picture of me"
-                  style={{
-                    width: "100vw",
-                    height: "auto",
-                  }}
-                />
+                ></Image>
               </div>
             </div>
             <div className={styles.textContainer}>
@@ -177,26 +153,20 @@ export default function HomePage() {
             </h1>
             <div className={styles.imagesContainerHoriz}>
               <div className={styles.imageContainer}>
-                <img
+                <Image
+                  src="/images/apps_prof.avif"
+                  fallback="/images/apps_prof.png"
+                  alt="App for Companies"
                   className={styles.picture}
-                  src={image6}
-                  alt="Picture of me"
-                  style={{
-                    width: "100vw",
-                    height: "auto",
-                  }}
-                />
+                ></Image>
               </div>
               <div className={styles.imageContainer}>
-                <img
+                <Image
+                  src="/images/apps_cliente.avif"
+                  fallback="/images/apps_cliente.png"
+                  alt="App for Customers"
                   className={styles.picture}
-                  src={image7}
-                  alt="Picture of me"
-                  style={{
-                    width: "100vw",
-                    height: "auto",
-                  }}
-                />
+                ></Image>
               </div>
             </div>
             <div className={styles.textContainer}>
@@ -213,6 +183,7 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+      <Footer />
     </AnimatedPage>
   );
 }

@@ -2,22 +2,19 @@
 import { motion } from "framer-motion";
 import styles from "./styles.module.scss";
 import { useEffect } from "react";
-import { useLenis } from "@studio-freight/react-lenis";
-import { Logo } from "../../assets/images/Logo";
+import { Logo } from "../../assets/svg/Logo";
 
-const AnimatedPage = ({ children, text }) => {
-  const lenisScroll = useLenis();
-  // console.log(lenisScroll);
+const AnimatedPage = ({ children, text, scroll }) => {
+  const body = document.querySelector("body");
+
   const pageVariants = {
-    initial: { y: 100, position: "relative", zIndex: 1 },
+    initial: { y: 100 },
     enter: {
       y: 0,
-      zIndex: "auto",
       transition: {
         delay: 0.3,
         duration: 1,
         ease: [0.76, 0, 0.24, 1],
-        zIndex: { delay: 1.5 },
       },
     },
     leave: {
@@ -30,50 +27,51 @@ const AnimatedPage = ({ children, text }) => {
     },
   };
 
-  const goToTop = () => {
-    window.scrollTo(0, 0);
-  };
   useEffect(() => {
+    const goToTop = () => {
+      window.scrollTo(0, 0);
+    };
     goToTop();
-    lenisScroll?.stop();
-    // console.log("changed");
-    // lenisScroll?.start();
+    if (scroll && scroll.current) scroll.current.stop();
+
+    body.classList.add("noScroll");
     setTimeout(() => {
-      lenisScroll?.start();
+      if (scroll && scroll.current) scroll.current.start();
+      body.classList.remove("noScroll");
     }, 1000);
-  }, [lenisScroll]);
+  }, []);
   return (
     <>
       <motion.div
         className={styles.slideIn}
-        initial={{ scaleY: 0 }}
-        animate={{ scaleY: 0 }}
-        exit={{ scaleY: 1 }}
-        transition={{ duration: 0.5, ease: [0.7, 0, 0.3, 1], delay: 0.2 }}
+        initial={false}
+        animate={{ y: "100%" }}
+        exit={{ y: 0 }}
+        transition={{ duration: 0.5, ease: [0.7, 0, 0.3, 1], delay: 0.3 }}
       >
         <motion.div
           className={styles.loadingLogo}
-          initial={{ opacity: 0, y: 200, x: "-50%" }}
-          animate={{ opacity: 1, y: 0, x: "-50%" }}
+          initial={{ opacity: 0, y: 0, x: "-50%" }}
+          animate={{ opacity: 1, y: 500, x: "-50%" }}
           exit={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: [0.76, 0, 0.24, 1], delay: 0.4 }}
+          transition={{ duration: 0.6, ease: [0.76, 0, 0.24, 1], delay: 0.35 }}
         >
           {Logo}
         </motion.div>
       </motion.div>
       <motion.div
         className={styles.slideOut}
-        initial={{ scaleY: 1 }}
-        animate={{ scaleY: 0 }}
-        exit={{ scaleY: 0 }}
+        initial={{ y: 0 }}
+        animate={{ y: "-100%" }}
+        exit={{ y: "-100%" }}
         transition={{ duration: 0.5, ease: [0.7, 0, 0.3, 1], delay: 0.5 }}
       >
         <motion.h1
           className={styles.loadingLogo}
           initial={{ opacity: 1, y: 0, x: "-50%" }}
-          animate={{ opacity: 0, y: -200, x: "-50%" }}
-          exit={{ opacity: 0, y: -200 }}
-          transition={{ duration: 0.6, ease: [0.76, 0, 0.24, 1], delay: 0.4 }}
+          animate={{ opacity: 0, y: -500, x: "-50%" }}
+          exit={{ opacity: 0, y: -500 }}
+          transition={{ duration: 0.6, ease: [0.76, 0, 0.24, 1], delay: 0.3 }}
         >
           {Logo}
         </motion.h1>
@@ -84,6 +82,7 @@ const AnimatedPage = ({ children, text }) => {
         initial="initial"
         animate="enter"
         // exit="leave"
+        style={{ overflowX: "clip" }}
       >
         {children}
       </motion.div>

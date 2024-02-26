@@ -21,7 +21,7 @@
     .picture {
       z-index: 1;
       @media (prefers-color-scheme: dark) {
-        filter: brightness(0.7);
+        filter: brightness(0.8);
       }
       margin-left: 1.25rem;
       @media (min-width: 40em) {
@@ -55,12 +55,41 @@
     }
   }
   .outlinedBox {
-    border: 3px solid var(--clr-text-100);
+    border: 1px solid var(--clr-text-100);
+    background-color: var(--clr-bg-solid);
     padding: 1.25rem 2rem;
-    margin-top: 2rem;
-    /* margin-left: -5rem; */
+    margin-top: clamp(3rem, 2.4286rem + 2.8571vw, 5rem);
+    // margin-top: 3rem;
+
+    font-size: 0.875em;
     width: fit-content;
     font-style: italic;
-    font-size: 0.9em;
+
+    @media (min-width: 48em) {
+      margin-left: -5.5rem;
+      margin-right: 4rem;
+    }
+    @media (min-width: 64em) {
+      margin-left: -8rem;
+      margin-right: 4rem;
+    }
+    @media (min-width: 80em) {
+      margin-left: -9rem;
+      margin-right: 8rem;
+    }
+  }
+}
+[data-theme="dark"] {
+  .imageContainer {
+    .picture {
+      filter: brightness(0.8);
+    }
+  }
+}
+[data-theme="light"] {
+  .imageContainer {
+    .picture {
+      filter: unset;
+    }
   }
 }

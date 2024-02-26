@@ -9,12 +9,10 @@
 
   position: relative;
   .body {
-    min-height: 100vh;
-    min-height: 100svh;
     .title {
       padding-top: clamp(5rem, 4.4286rem + 2.8571vw, 7rem);
       @media (max-height: 799px) {
-        padding-top: 3rem;
+        padding-top: 4rem;
       }
       grid-column: 1 / -1;
       align-self: start;
@@ -22,7 +20,7 @@
         grid-column: 2 / -2;
       }
       @media (min-width: 48em) {
-        grid-column: 3 / -2;
+        grid-column: 3 / -3;
       }
       border-bottom: 1px solid var(--clr-text-20);
       padding-bottom: clamp(6rem, 4.8571rem + 5.7143vw, 10rem);
@@ -31,8 +29,9 @@
         display: flex;
         align-items: center;
         .imageContainer {
-          width: clamp(4.5em, 6.5vw, 8em);
-          height: clamp(4.5em, 6.5vw, 8em);
+          min-width: 4.5rem;
+          width: clamp(4.5rem, 6.5vw, 8rem);
+          height: clamp(4.5rem, 6.5vw, 8rem);
           position: relative;
           border-radius: 50%;
           overflow: hidden;
@@ -75,6 +74,10 @@
             100% - clamp(7.875rem, 6.5893rem + 6.4286vw, 12.375rem) * 1.75
           );
         }
+        a:focus-visible {
+          border-radius: 10rem;
+          outline-offset: 4px;
+        }
       }
       .buttonCircle {
         font-family: var(--custom-font);
@@ -114,12 +117,19 @@
         grid-column: 2 / -2;
       }
       @media (min-width: 48em) {
+        grid-column: 3 / -3;
+      }
+      @media (min-width: 50em) {
         flex-direction: row;
-        grid-column: 3 / -2;
       }
       @media (max-height: 799px) {
-        margin-top: calc(clamp(5em, 21vh, 12em) * 0.75);
+        margin-top: calc(clamp(5rem, 21vh, 12rem) * 0.75);
         gap: 0.5rem;
+      }
+      a:focus-visible {
+        outline: 2px solid var(--clr-text-100);
+        border-radius: 10rem;
+        outline-offset: 3px;
       }
     }
     .info {
@@ -129,7 +139,7 @@
         grid-column: 2 / -2;
       }
       @media (min-width: 48em) {
-        grid-column: 3 / -2;
+        grid-column: 3 / -3;
       }
       display: flex;
       justify-content: space-between;
@@ -182,6 +192,20 @@
         font-family: var(--custom-font);
         text-transform: uppercase;
       }
+    }
+  }
+}
+[data-theme="dark"] {
+  .contact .body .title .buttonCircle {
+    span {
+      color: var(--clr-text-100);
+    }
+  }
+}
+[data-theme="light"] {
+  .contact .body .title .buttonCircle {
+    span {
+      color: var(--clr-bg);
     }
   }
 }

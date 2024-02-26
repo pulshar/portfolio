@@ -5,7 +5,7 @@ import LinkItem from "./link/linkItem";
 import Curve from "./curve/curve";
 import Footer from "./footer/footer";
 
-export default function Nav({ currentLang, translations, closeSideNav }) {
+export default function Nav({ currentLang, translations }) {
   const navigationObject = translations("navigation");
   const textos = Object.values(navigationObject);
   const urls = Object.keys(navigationObject);
@@ -33,7 +33,7 @@ export default function Nav({ currentLang, translations, closeSideNav }) {
             );
           })}
         </div>
-        <Footer currentLang={currentLang} closeSideNav={closeSideNav} />
+        <Footer currentLang={currentLang} />
       </div>
       <Curve />
     </motion.div>

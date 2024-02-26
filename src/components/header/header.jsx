@@ -2,22 +2,23 @@ import styles from "./header.module.scss";
 
 import { Link, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import RoundedButton from "../common/roundedButton/RoundedButton";
+// import RoundedButton from "../common/roundedButton/RoundedButton";
 import { useEffect, useRef, useState } from "react";
 import BgOverlay from "./nav/bgOverlay/bgOverlay";
 import Nav from "./nav/nav";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import MagneticItem from "../common/magneticItem/MagneticItem";
-import { useLenis } from "@studio-freight/react-lenis";
+// import MagneticItem from "../common/magneticItem/MagneticItem";
 import useTranslations from "../../hooks/useTranslations";
 import MagneticRounded from "../common/magneticItem/MagneticRounded";
+import { LogoSite } from "../../assets/svg/LogoSite";
 
-export default function Header() {
+import ThemeToggle from "./themeToggle/ThemeToggle";
+
+export default function Header({ scroll }) {
   const { t, i18n } = useTranslations();
   const currentLang = i18n.language;
-  const lenisScroll = useLenis();
 
   const navigationObject = t("navigation");
   const textos = Object.values(navigationObject).splice(1);
@@ -32,13 +33,13 @@ export default function Header() {
   const body = document.querySelector("body");
 
   const openSideNav = () => {
-    body.classList.add("noScroll");
-    lenisScroll.stop();
+    body.classList.add("noScroll", "opacity");
+    scroll.current.stop();
     setIsActive(true);
   };
   const closeSideNav = () => {
-    body.classList.remove("noScroll");
-    lenisScroll.start();
+    body.classList.remove("noScroll", "opacity");
+    scroll.current.start();
     setIsActive(false);
   };
 
@@ -123,15 +124,11 @@ export default function Header() {
         </MagneticRounded>
       </div>
       <AnimatePresence mode="wait">
-        {isActive && (
-          <Nav
-            currentLang={currentLang}
-            translations={t}
-            closeSideNav={closeSideNav}
-          />
-        )}
+        {isActive && <Nav currentLang={currentLang} translations={t} />}
       </AnimatePresence>
-      {isActive && <BgOverlay closeSideNav={closeSideNav} />}
+      <AnimatePresence mode="wait">
+        {isActive && <BgOverlay closeSideNav={closeSideNav} />}
+      </AnimatePresence>
       <header className={styles.header}>
         {/* <div className={styles.logo}>
         <p className={styles.copyright}>©</p>
@@ -141,6 +138,13 @@ export default function Header() {
           <p className={styles.surname}>Quevedo</p>
         </div>
       </div> */}
+        <Link
+          to="/"
+          aria-label="Link to Home Page"
+          className={styles.logoWrapper}
+        >
+          <div className={styles.logo}>{LogoSite}</div>
+        </Link>
         <nav className={styles.nav}>
           <ul className={styles.list}>
             {textos.map((title, index) => {
@@ -172,6 +176,9 @@ export default function Header() {
                 </li>
               );
             })}
+            <li>
+              <ThemeToggle />
+            </li>
           </ul>
         </nav>
       </header>
