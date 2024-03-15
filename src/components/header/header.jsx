@@ -12,7 +12,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 // import MagneticItem from "../common/magneticItem/MagneticItem";
 import useTranslations from "../../hooks/useTranslations";
 import MagneticRounded from "../common/magneticItem/MagneticRounded";
-import { LogoSite } from "../../assets/svg/LogoSite";
+import LogoSite from "../../assets/svg/LogoSite";
 
 import ThemeToggle from "./themeToggle/ThemeToggle";
 
@@ -143,7 +143,9 @@ export default function Header({ scroll }) {
           aria-label="Link to Home Page"
           className={styles.logoWrapper}
         >
-          <div className={styles.logo}>{LogoSite}</div>
+          <div className={styles.logo}>
+            <LogoSite />
+          </div>
         </Link>
         <nav className={styles.nav}>
           <ul className={styles.list}>

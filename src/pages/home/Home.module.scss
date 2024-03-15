@@ -12,18 +12,23 @@
 
   .textContainer {
     grid-column: 1 / -1;
-    // margin-top: 3rem;
-    margin-bottom: 3rem;
+    margin-bottom: clamp(4rem, 1.5rem + 5vw, 6rem);
+    // margin-bottom: clamp(6rem, 4.8571rem + 5.7143vw, 10rem);
     @media (min-width: 30em) {
       grid-column: 2 / -2;
     }
     @media (min-width: 40em) {
       grid-column: 2 / span 4;
-      // margin-top: 0;
-      margin-bottom: 0;
     }
     @media (min-width: 48em) {
-      margin-top: 3rem;
+      grid-column: 2 / span 4;
+      margin-top: 0;
+      position: sticky;
+      top: clamp(5rem, 4.4286rem + 2.8571vw, 7rem);
+      align-self: start;
+    }
+    @media (min-width: 64em) {
+      grid-column: 2 / span 3;
     }
   }
 
@@ -35,14 +40,22 @@
     background-color: var(--clr-text-20);
     // transform: all 0.2s;
     grid-column: 1 / -1;
+    overflow: hidden;
+    picture {
+      max-width: 85%;
+      margin-left: auto;
+    }
     @media (min-width: 40em) {
       grid-column: 7 / span 5;
     }
-    @media (min-width: 64em) {
+    @media (min-width: 48em) {
       grid-column: 7 / span 5;
     }
-    picture {
-      max-width: 85%;
+    @media (min-width: 64em) {
+      grid-column: 1 / -1;
+      picture {
+        max-width: 100%;
+      }
     }
   }
 }
@@ -58,7 +71,16 @@
       grid-column: 3 / -1;
     }
   }
-
+  .textContainer {
+    grid-column: 1 / -1;
+    margin-bottom: 3rem;
+    @media (min-width: 30em) {
+      grid-column: 2 / -2;
+    }
+    @media (min-width: 48em) {
+      grid-column: 3 / span 5;
+    }
+  }
   .imageContainer {
     position: relative;
     display: flex;
@@ -73,17 +95,6 @@
 
     @media (min-width: 40em) {
       grid-column: 2 / -2;
-    }
-  }
-  .textContainer {
-    grid-column: 1 / -1;
-    margin-top: 3rem;
-    @media (min-width: 30em) {
-      grid-column: 2 / -2;
-    }
-    @media (min-width: 48em) {
-      grid-column: 3 / span 5;
-      margin-top: 5rem;
     }
   }
 }
@@ -105,8 +116,9 @@
     display: flex;
     flex-direction: column;
     gap: 1rem;
-
+    order: 2;
     @media (min-width: 40em) {
+      order: unset;
       grid-column: 2 / span 5;
     }
   }
@@ -123,17 +135,16 @@
   }
   .textContainer {
     grid-column: 1 / -1;
-    margin-top: 3rem;
+    margin-bottom: clamp(4rem, 1.5rem + 5vw, 6rem);
     @media (min-width: 30em) {
       grid-column: 2 / -2;
     }
     @media (min-width: 40em) {
       grid-column: 8 / span 4;
       margin-top: 0;
-      margin-bottom: 0;
-    }
-    @media (min-width: 48em) {
-      margin-top: 3rem;
+      position: sticky;
+      top: clamp(5rem, 4.4286rem + 2.8571vw, 7rem);
+      align-self: start;
     }
   }
 }

@@ -22,7 +22,7 @@ export default function Footer() {
   });
   const x = useTransform(scrollYProgress, [0, 1], [0, 100]);
   const y = useTransform(scrollYProgress, [0, 1], [-500, 0]);
-  const yAvatar = useTransform(scrollYProgress, [0.15, 1], [110, 0]);
+  const yAvatar = useTransform(scrollYProgress, [0, 0.9], [110, 0]);
   const filterAvatar = useTransform(
     scrollYProgress,
     [0, 0.75, 0.9],
@@ -38,7 +38,7 @@ export default function Footer() {
         ref={container}
         className={`container no-lines ${styles.contact}`}
       >
-        <div className={`grid height-100 svh ${styles.body}`}>
+        <div className={`grid full-height svh ${styles.body}`}>
           <div className={styles.title}>
             <span>
               <div className={styles.imageContainer}>

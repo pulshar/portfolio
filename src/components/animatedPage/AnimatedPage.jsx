@@ -2,7 +2,7 @@
 import { motion } from "framer-motion";
 import styles from "./styles.module.scss";
 import { useEffect } from "react";
-import { Logo } from "../../assets/svg/Logo";
+import Logo from "../../assets/svg/Logo";
 
 const AnimatedPage = ({ children, text, scroll }) => {
   const body = document.querySelector("body");
@@ -56,7 +56,7 @@ const AnimatedPage = ({ children, text, scroll }) => {
           exit={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: [0.76, 0, 0.24, 1], delay: 0.35 }}
         >
-          {Logo}
+          <Logo />
         </motion.div>
       </motion.div>
       <motion.div
@@ -73,7 +73,7 @@ const AnimatedPage = ({ children, text, scroll }) => {
           exit={{ opacity: 0, y: -500 }}
           transition={{ duration: 0.6, ease: [0.76, 0, 0.24, 1], delay: 0.3 }}
         >
-          {Logo}
+          <Logo />
         </motion.h1>
       </motion.div>
 

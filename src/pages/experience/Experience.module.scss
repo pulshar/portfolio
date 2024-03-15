@@ -33,7 +33,7 @@
       background-color: var(--clr-text-100);
       color: var(--clr-bg);
       border-radius: 10rem;
-      font-size: 0.75em;
+      font-size: 0.825em;
       display: inline-flex;
       align-items: center;
       margin-top: 0.5rem;
@@ -44,7 +44,10 @@
     margin: 0;
     padding-inline-start: 12px;
     list-style: none;
-    font-size: 1rem;
+    font-size: 0.875rem;
+    @media (min-width: 40em) {
+      font-size: 1rem;
+    }
     display: grid;
     gap: 0.5rem;
     li {
@@ -61,10 +64,9 @@
   .yearsWrapper {
     // top: 22.35%;
     position: absolute;
-    top: 380px;
+    top: 347px;
     left: 0;
     display: grid;
-    height: 100vh;
     width: 100vw;
     // align-content: center;
     justify-content: center;
@@ -73,23 +75,35 @@
     // -webkit-text-fill-color: var(--clr-bg);
     // -webkit-text-stroke-width: 1.5px;
     // -webkit-text-stroke-color: var(--clr-text-10);
-    @media (min-width: 24em) {
-      top: 330px;
+    @media (min-width: 22.5em) {
+      top: 290px;
+    }
+    @media (min-width: 22.9375em) {
+      top: 295px;
     }
     @media (min-width: 30em) {
-      top: 380px;
+      top: 335px;
+    }
+    @media (min-width: 35em) {
+      top: 283px;
     }
     @media (min-width: 40em) {
-      top: 36%;
+      top: 27%;
     }
-    @media (min-width: 60em) {
-      top: 36%;
+    @media (min-width: 51em) {
+      top: 29%;
     }
-    @media (min-width: 80em) {
+    @media (min-width: 53em) {
       top: 32%;
     }
+    @media (min-width: 60em) {
+      top: 33%;
+    }
+    @media (min-width: 80em) {
+      top: 30%;
+    }
     @media (min-width: 110em) {
-      top: 28.5%;
+      top: 27%;
     }
   }
   .years {

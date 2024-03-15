@@ -11,7 +11,7 @@ export default function NotFoundPage({ scroll }) {
     <AnimatedPage scroll={scroll} text="404">
       <section className={styles.section}>
         <div className="container">
-          <div className="grid height-100 svh">
+          <div className="grid full-height">
             <h1 className={`heading-big ${styles.mainTitle}`}>
               {t("page.notFound.mainTitle")}
             </h1>

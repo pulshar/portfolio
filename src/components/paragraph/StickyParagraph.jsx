@@ -1,6 +1,7 @@
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import styles from "./style.module.scss";
+import LogoStroke from "../../assets/svg/LogoStroke";
 
 export default function StickyParagraph({ paragraph }) {
   const text = useRef(null);
@@ -10,13 +11,24 @@ export default function StickyParagraph({ paragraph }) {
     offset: ["start 0", "end 1.1"],
   });
 
-  // const scale = useTransform(scrollYProgress, [0, 1], [0.6, 1]);
+  const dataOffsetDot = useTransform(scrollYProgress, [0, 1], [376, 0]);
+  const dataOffsetLetter = useTransform(scrollYProgress, [0, 1], [2765, 0]);
   const words = paragraph.split(" ");
   return (
     <motion.div ref={text} className={styles.stickySection}>
-      <div className={`container right-side-lines ${styles.paragraphWrapper}`}>
-        <div className="grid height-100 center">
-          <p className={styles.paragraph}>
+      <div className={`container no-lines ${styles.paragraphWrapper}`}>
+        <div className="grid full-height center">
+          <div className={styles.paragraph}>
+            {/* <motion.div
+              className={styles.dot}
+              style={{ scale, x: "-50%", y: "-50%" }}
+            ></motion.div> */}
+            <div className={styles.logoStroke}>
+              <LogoStroke
+                dataOffsetDot={dataOffsetDot}
+                dataOffsetLetter={dataOffsetLetter}
+              />
+            </div>
             {words.map((word, i) => {
               const start = i / words.length;
               const end = start + 1 / words.length;
@@ -26,7 +38,7 @@ export default function StickyParagraph({ paragraph }) {
                 </Word>
               );
             })}
-          </p>
+          </div>
         </div>
       </div>
     </motion.div>

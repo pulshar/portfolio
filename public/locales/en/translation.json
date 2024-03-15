@@ -17,18 +17,25 @@
   "page": {
     "home": {
       "mainTitle": "I am Alvaro, Frontend Designer and Developer.",
-      "subtitle": "Crafting digital experiences since 2001.",
-      "description": "Over the last 20 years I have worked for a variety of agencies and companies specialized in branding, advertising, ecommerce and product design, which has given me a solid knowledge of what brands need to stand out in the digital world.",
+      "subtitle01": "Focused on branding and digital product design.",
+      "description01": "Over the last 20 years I have worked for a variety of agencies and companies specialized in branding, advertising, ecommerce and product design, which has given me a solid knowledge of what brands and companies need to stand out in the digital world.",
+      "aboutMe": "About me",
+      "subtitle02": "Focused on branding and product design.",
+      "description02": "Over the past few years, I've shifted my focus towards branding and digital product design, driven by a passion for crafting compelling brand identities and user-friendly digital experiences. This pivot has allowed me to blend creativity with functionality, ensuring projects resonate with their audience and enhance user interaction and experience.",
       "animatedParagraph": "Lorem Ipsum is simply dummy text and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a typCrafting Digital Experiences Since 2001e specimen book. It has survived not only five centuries, but also the leap into electronic typesetting."
     },
     "about": {
-      "mainTitle": "Continually visualize collaborative leadership.",
-      "subtitle": "Contenido del subtítulo about english.",
-      "description": "Lorem Ipsum is simply dummy text and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.",
-      "animatedParagraph": "Lorem Ipsum is simply dummy text and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting."
+      "mainTitle": "Crafting digital solutions since 2001.",
+      "subtitle01": "The early years.",
+      "description01": "It all started back when Flash and ActionScript ruled the web animation and interactive content scene, delivering an unmatched user experience. During this period, I built a solid foundation in creating dynamic web experiences without neglecting my other great passion, design. However, the evolution of technology and the shift towards new web standards marked the end of the Flash era and the beginning of a new chapter.",
+      "subtitle02": "Adapt or die.",
+      "description02": "As Flash began to decline, I adapted to current technologies to develop responsive websites and web applications that enhanced the user experience without the need for external plugins. Soon after, frameworks and libraries came onto the scene. These have transformed my way of working through a focus on reusable components, a more organized data flow, server-side rendering, and static generation, resulting in faster websites that perform better in search engine rankings.",
+      "subtitle03": "Final thoughts.",
+      "description03": "Keeping up with the latest technologies, practices, and standards has been crucial for my professional development and continues to be an exciting journey to witness and be a part of the web's evolution.",
+      "animatedParagraph": "The combination of my passion for design, code and interaction as well as keeping up with the latest technologies, practices, and standards has been crucial for my professional development and continues to be an exciting journey to witness and be a part of the web's evolution."
     },
     "experience": {
-      "mainTitle": "Assertively fashion seamless interfaces.",
+      "mainTitle": "Two decades of experiences.",
       "description": "I've been working in the industry since 2002. This is a chronological summary of my experiences."
     },
     "contact": {

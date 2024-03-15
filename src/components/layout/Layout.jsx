@@ -17,6 +17,7 @@ import ContactPage from "../../pages/contact/Contact";
 import NotFoundPage from "../../pages/notFound/NotFound";
 
 import { AnimatePresence } from "framer-motion";
+import useScreenSize from "../../hooks/useScreenSize";
 
 export default function Layout() {
   const location = useLocation();
@@ -25,6 +26,7 @@ export default function Layout() {
     history.scrollRestoration = "manual";
   }
   const scrollRef = useRef(null);
+  const { width } = useScreenSize();
 
   useEffect(() => {
     (async () => {
@@ -45,6 +47,12 @@ export default function Layout() {
       if (scrollRef.current) scrollRef.current.destroy();
     };
   }, []);
+
+  useEffect(() => {
+    const vh = window.innerHeight * 0.01;
+    // Then we set the value in the --vh custom property to the root of the document
+    document.documentElement.style.setProperty("--vh", `${vh}px`);
+  }, [location.pathname, width]);
 
   return (
     <>

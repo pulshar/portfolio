@@ -5,7 +5,7 @@ import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-import { svgIcon } from "../../assets/svg/rounded-detail";
+import SvgIcon from "../../assets/svg/rounded-detail";
 
 export default function SvgHome() {
   // anim svgCircle
@@ -54,7 +54,9 @@ export default function SvgHome() {
   // end anim svgCircle *******
   return (
     <div ref={svgWrapper} className={styles.svgHome}>
-      <div ref={svgSymbol}>{svgIcon}</div>
+      <div ref={svgSymbol}>
+        <SvgIcon />
+      </div>
     </div>
   );
 }

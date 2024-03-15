@@ -17,18 +17,25 @@
   "page": {
     "home": {
       "mainTitle": "Soy Álvaro, Diseñador Desarrollador Frontend.",
-      "subtitle": "Creando experiencias digitales desde 2001.",
-      "description": "Durante los últimos 20 años he trabajado con diversas agencias y empresas especializadas en branding, publicidad, ecommerce y diseño de producto, lo que me ha aportado un sólido conocimiento de lo que las marcas necesitan para destacar en el mundo digital.",
+      "subtitle01": "Entre el branding y el diseño de producto digital.",
+      "description01": "Durante los últimos 20 años he trabajado con distintas agencias y empresas especializadas en branding, publicidad, ecommerce y diseño de producto, lo que me ha aportado un sólido conocimiento de lo que las marcas y empresas necesitan para destacar en el entorno digital.",
+      "aboutMe": "Sobre mi",
+      "subtitle02": "Entre el branding y el diseño de producto.",
+      "description02": "En los últimos años, he cambiado mi enfoque hacia el branding y el diseño de productos digitales, impulsado por la necesidad de crear identidades de marca convincentes y experiencias digitales amigables para el usuario. Este cambio me ha permitido integrar la creatividad con la funcionalidad, asegurando que los proyectos conecten con su audiencia y mejoren la interacción y experiencia del usuario.",
       "animatedParagraph": "Lorem Ipsum is simply dummy text and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting."
     },
     "about": {
-      "mainTitle": "Sobre mi, Diseñador Desarrollador Frontend.",
-      "subtitle": "Contenido del subtítulo para about.",
-      "description": "Las animaciones no son simplemente adornos visuales, sino herramientas poderosas para mejorar la usabilidad y brindar una experiencia excepcional al usuario.",
-      "animatedParagraph": "Lorem Ipsum is simply dummy text and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting."
+      "mainTitle": "Creando soluciones digitales desde 2001.",
+      "subtitle01": "Los primeros años.",
+      "description01": "Todo comienza en la época en que Flash y ActionScript dominaban la escena de la animación web y el contenido interactivo, ofreciendo una experiencia de usuario sin precedentes. Durante este periodo adquirí una sólida base en la creación de experiencias web dinámicas sin dejar de lado mi otra gran pasión, el diseño. Sin embargo, la evolución de la tecnología y el cambio hacia nuevos estándares web marcaron el final de la era Flash y el inicio de una nueva etapa.",
+      "subtitle02": "Adaptarse o morir.",
+      "description02": "Con el declive de Flash me adapté a las tecnologías actuales para desarrollar sitios y aplicaciones web responsivas que mejoraran la experiencia del usuario sin necesidad de plugins externos. Poco después llegarían los frameworks y bibliotecas, que han transformado mi manera de trabajar mediante un enfoque basado en componentes reutilizables, un flujo de datos más organizado, renderizado del lado del servidor y generación estática, lo cual resulta en sitios más rápidos y mejor posicionados en motores de búsqueda.",
+      "subtitle03": "De todo se aprende.",
+      "description03": "Mantenerse al día con las últimas tecnologías, prácticas y estándares ha sido clave para mi desarrollo profesional y sigue siendo un viaje apasionante ver y ser parte de la evolución de la web.",
+      "animatedParagraph": "La combinación de mi pasión por el diseño, la programación y la interacción y mantenerme al día con las últimas tecnologías, prácticas y estándares, ha sido clave para mi desarrollo profesional y sigue siendo un viaje emocionante presenciar y ser parte de la evolución de la web."
     },
     "experience": {
-      "mainTitle": "Esp Assertively fashion seamless interfaces.",
+      "mainTitle": "Dos décadas de experiencias.",
       "description": "Esp I've been working in the industry since 2010. This is a chronological summary of my experiences."
     },
     "contact": {

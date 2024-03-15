@@ -43,7 +43,7 @@ export default function ExperiencePage({ scroll }) {
     <AnimatedPage scroll={scroll} text={t("navigation.experience")}>
       <section className={`pb-0 ${styles.sectionExperience}`}>
         <div className="container right-side-lines sm-no-lines">
-          <div className="grid svh">
+          <div className="grid">
             <h1 className={`heading-big ${styles.mainTitle}`}>
               {t("page.experience.mainTitle")}
             </h1>
