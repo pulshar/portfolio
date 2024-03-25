@@ -3,8 +3,11 @@ import { motion } from "framer-motion";
 import styles from "./styles.module.scss";
 import { useEffect } from "react";
 import Logo from "../../assets/svg/Logo";
+import { useScrollContext } from "../../contexts/scrollContext";
 
-const AnimatedPage = ({ children, text, scroll }) => {
+const AnimatedPage = ({ children, text }) => {
+  const { scroll } = useScrollContext();
+
   const body = document.querySelector("body");
 
   const pageVariants = {
@@ -30,6 +33,7 @@ const AnimatedPage = ({ children, text, scroll }) => {
   useEffect(() => {
     const goToTop = () => {
       window.scrollTo(0, 0);
+      console.log("top");
     };
     goToTop();
     if (scroll && scroll.current) scroll.current.stop();
@@ -39,6 +43,12 @@ const AnimatedPage = ({ children, text, scroll }) => {
       if (scroll && scroll.current) scroll.current.start();
       body.classList.remove("noScroll");
     }, 1000);
+
+    const newContainer = document.getElementById("main");
+    if (scroll && scroll.current) {
+      // Call the method to add scroll elements from the new container
+      scroll.current.addScrollElements(newContainer);
+    }
   }, []);
   return (
     <>

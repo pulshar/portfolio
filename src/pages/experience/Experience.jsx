@@ -18,7 +18,7 @@ import CustomCursor from "../../components/common/customCursor/CustomCursor";
 
 import experience from "../../data/experience.json";
 
-export default function ExperiencePage({ scroll }) {
+export default function ExperiencePage() {
   const { t, i18n } = useTranslations();
 
   const currentLang = i18n.language;
@@ -40,7 +40,7 @@ export default function ExperiencePage({ scroll }) {
   };
 
   return (
-    <AnimatedPage scroll={scroll} text={t("navigation.experience")}>
+    <AnimatedPage text={t("navigation.experience")}>
       <section className={`pb-0 ${styles.sectionExperience}`}>
         <div className="container right-side-lines sm-no-lines">
           <div className="grid">

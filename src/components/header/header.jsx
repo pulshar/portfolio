@@ -15,11 +15,13 @@ import MagneticRounded from "../common/magneticItem/MagneticRounded";
 import LogoSite from "../../assets/svg/LogoSite";
 
 import ThemeToggle from "./themeToggle/ThemeToggle";
+import { useScrollContext } from "../../contexts/scrollContext";
 
-export default function Header({ scroll }) {
+export default function Header() {
   const { t, i18n } = useTranslations();
   const currentLang = i18n.language;
 
+  const { scroll } = useScrollContext();
   const navigationObject = t("navigation");
   const textos = Object.values(navigationObject).splice(1);
   const urls = Object.keys(navigationObject).splice(1);

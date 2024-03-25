@@ -4,11 +4,11 @@ import AnimatedPage from "../../components/animatedPage/AnimatedPage";
 import useTranslations from "../../hooks/useTranslations";
 import Footer from "../../components/footer/Footer";
 
-export default function NotFoundPage({ scroll }) {
+export default function NotFoundPage() {
   const { t } = useTranslations();
 
   return (
-    <AnimatedPage scroll={scroll} text="404">
+    <AnimatedPage text="404">
       <section className={styles.section}>
         <div className="container">
           <div className="grid full-height">

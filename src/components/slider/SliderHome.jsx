@@ -67,11 +67,10 @@ export default function Slider() {
     <section className={styles.sectionSlider}>
       <div ref={targetContainer} className={styles.sliderWrapper}>
         <div ref={container} className={`container ${styles.slider}`}>
-          <div className="grid height-auto"></div>
           <div className="grid height-auto">
             <div className={styles.textContainer}>
               <h2 className="heading-medium">{t("page.home.subtitle02")}</h2>
-              <p> {t("page.home.description02")}</p>
+              <p>{t("page.home.description02")}</p>
               {/* <div className={styles.outlinedBox}>
           <p>
             Lorem Ipsum is simply dummy text of the printing and typesetting
@@ -88,12 +87,37 @@ export default function Slider() {
           >
             <div className={styles.imageContainer}>
               <Image
-                src="/images/apps_prof.avif"
-                fallback="/images/apps_prof.png"
-                alt="App for Companies"
+                src="/images/fsm_full.avif"
+                fallback="/images/fsm_full.png"
+                alt="Field Service Management Software"
                 className={styles.picture}
               ></Image>
             </div>
+            <div className={`${styles.imageContainer} ${styles.fullWidth}`}>
+              <Image
+                src="/images/fsm_tec.avif"
+                fallback="/images/fsm_tec.png"
+                alt="Technicians App"
+                className={styles.picture}
+              ></Image>
+            </div>
+            <div className={`${styles.imageContainer} ${styles.fullWidth}`}>
+              <Image
+                src="/images/fsm_location.avif"
+                fallback="/images/fsm_location.png"
+                alt="Customers App"
+                className={styles.picture}
+              ></Image>
+            </div>
+            <div className={`${styles.imageContainer} ${styles.fullWidth}`}>
+              <Image
+                src="/images/fsm_encuesta.avif"
+                fallback="/images/fsm_encuesta.png"
+                alt="Technicians App"
+                className={styles.picture}
+              ></Image>
+            </div>
+
             <div className={styles.imageContainer}>
               <Image
                 src="/images/apps_cliente.avif"
@@ -107,30 +131,6 @@ export default function Slider() {
                 src="/images/apps_prof.avif"
                 fallback="/images/apps_prof.png"
                 alt="App for Companies"
-                className={styles.picture}
-              ></Image>
-            </div>
-            <div className={styles.imageContainer}>
-              <Image
-                src="/images/apps_cliente.avif"
-                fallback="/images/apps_cliente.png"
-                alt="App for Customers"
-                className={styles.picture}
-              ></Image>
-            </div>
-            <div className={styles.imageContainer}>
-              <Image
-                src="/images/apps_prof.avif"
-                fallback="/images/apps_prof.png"
-                alt="App for Companies"
-                className={styles.picture}
-              ></Image>
-            </div>
-            <div className={styles.imageContainer}>
-              <Image
-                src="/images/apps_cliente.avif"
-                fallback="/images/apps_cliente.png"
-                alt="App for Customers"
                 className={styles.picture}
               ></Image>
             </div>

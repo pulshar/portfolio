@@ -7,7 +7,7 @@ import { Routes, Route, useLocation } from "react-router-dom";
 // const ContactPage = lazy(() => import("../../pages/contact/Contact"));
 // const NotFoundPage = lazy(() => import("../../pages/notFound/NotFound"));
 
-import { useEffect, useRef } from "react";
+import { useEffect } from "react";
 
 import Header from "../header/header";
 import HomePage from "../../pages/home/Home";
@@ -18,6 +18,7 @@ import NotFoundPage from "../../pages/notFound/NotFound";
 
 import { AnimatePresence } from "framer-motion";
 import useScreenSize from "../../hooks/useScreenSize";
+import ScrollContextProvider from "../../contexts/scrollContext";
 
 export default function Layout() {
   const location = useLocation();
@@ -25,28 +26,7 @@ export default function Layout() {
   if (history.scrollRestoration) {
     history.scrollRestoration = "manual";
   }
-  const scrollRef = useRef(null);
   const { width } = useScreenSize();
-
-  useEffect(() => {
-    (async () => {
-      const LocomotiveScroll = (await import("locomotive-scroll")).default;
-      scrollRef.current = new LocomotiveScroll({
-        autoStart: false,
-        lenisOptions: {
-          lerp: 0.2,
-        },
-      });
-
-      setTimeout(() => {
-        scrollRef.current.start();
-      }, 1000);
-    })();
-    // cleanup phase
-    return () => {
-      if (scrollRef.current) scrollRef.current.destroy();
-    };
-  }, []);
 
   useEffect(() => {
     const vh = window.innerHeight * 0.01;
@@ -55,27 +35,21 @@ export default function Layout() {
   }, [location.pathname, width]);
 
   return (
-    <>
-      <Header scroll={scrollRef} />
-      <main>
+    <ScrollContextProvider>
+      <Header />
+      <main id="main">
         <AnimatePresence mode="wait" initial="false">
           <Routes location={location} key={location.pathname}>
-            <Route index element={<HomePage scroll={scrollRef} />} />
-            <Route path="/about" element={<AboutPage scroll={scrollRef} />} />
-            <Route
-              path="/experience"
-              element={<ExperiencePage scroll={scrollRef} />}
-            />
-            <Route
-              path="/contact"
-              element={<ContactPage scroll={scrollRef} />}
-            />
-            <Route path="*" element={<NotFoundPage scroll={scrollRef} />} />
+            <Route index element={<HomePage />} />
+            <Route path="/about" element={<AboutPage />} />
+            <Route path="/experience" element={<ExperiencePage />} />
+            <Route path="/contact" element={<ContactPage />} />
+            <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </AnimatePresence>
         {/* {location.pathname !== "/contact" && <Footer />} */}
         {/* <Footer /> */}
       </main>
-    </>
+    </ScrollContextProvider>
   );
 }

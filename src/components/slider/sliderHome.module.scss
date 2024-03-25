@@ -8,7 +8,7 @@
   }
   .slider {
     position: sticky;
-    top: clamp(5rem, 4.4286rem + 2.8571vw, 7rem);
+    top: clamp(6rem, 4.8571rem + 5.7143vw, 10rem);
     overflow-x: clip;
   }
   .imagesContainerHoriz {
@@ -18,18 +18,25 @@
     // padding-inline: var(--container-padding-inline);
   }
   .imageContainer {
+    display: flex;
+    align-items: flex-end;
     background-color: var(--clr-text-20);
     max-width: 90vw;
     @media (min-width: 40em) {
       max-width: 44vw;
     }
     @media (min-width: 48em) {
-      max-width: 30vw;
+      max-width: 37vw;
     }
     // transform: all 0.2s;
     picture {
       max-width: 85%;
       margin-inline: auto;
+    }
+    &.fullWidth {
+      picture {
+        max-width: 100%;
+      }
     }
   }
   .textContainer {
@@ -39,7 +46,7 @@
       grid-column: 2 / -2;
     }
     @media (min-width: 48em) {
-      grid-column: 3 / span 5;
+      grid-column: 4 / span 6;
     }
   }
 }

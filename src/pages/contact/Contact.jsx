@@ -8,12 +8,12 @@ import avatar from "/images/small-avatar.png";
 import styles from "./Contact.module.scss";
 import ContactForm from "../../components/contactForm/ContactForm";
 
-export default function ContactPage({ scroll }) {
+export default function ContactPage() {
   const { t } = useTranslations();
   const time = useDateTime();
 
   return (
-    <AnimatedPage scroll={scroll} text={t("navigation.contact")}>
+    <AnimatedPage text={t("navigation.contact")}>
       <section className={styles.sectionContact}>
         <div className={`container no-lines ${styles.contact}`}>
           <div className={`grid ${styles.body}`}>

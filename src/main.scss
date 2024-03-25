@@ -168,6 +168,9 @@ h6 {
   --clr-bg-solid: hsl(0 0% 98%);
   --clr-brand: hsl(30 100% 50%);
 
+  --img-lines-left: url("/images/lines-left.svg");
+  --img-lines-right: url("/images/lines-right.svg");
+
   --container-max-width: 1440px;
   --container-padding-inline: 1.5rem;
   --ease-out-back: cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -227,6 +230,9 @@ h6 {
     --clr-bg: hsl(200 8% 20%);
     --clr-bg-solid: hsl(200 28% 10%);
     --clr-accent: var(--clr-text-100);
+
+    --img-lines-left: url("/images/lines-left-white.svg");
+    --img-lines-right: url("/images/lines-right-white.svg");
   }
 }
 
@@ -248,6 +254,9 @@ h6 {
   --clr-bg: hsl(0 0% 94%);
   --clr-bg-solid: hsl(0 0% 98%);
   --clr-accent: var(--clr-text-100);
+
+  --img-lines-left: url("/images/lines-left.svg");
+  --img-lines-right: url("/images/lines-right.svg");
 }
 
 [data-theme="dark"] {
@@ -268,6 +277,9 @@ h6 {
   --clr-bg: hsl(200 8% 20%);
   --clr-bg-solid: hsl(200 28% 10%);
   --clr-accent: var(--clr-text-100);
+
+  --img-lines-left: url("/images/lines-left-white.svg");
+  --img-lines-right: url("/images/lines-right-white.svg");
 }
 // for copy-paste
 html {
@@ -402,6 +414,16 @@ section {
   &.pb-0 {
     padding-bottom: 0;
   }
+  &.bg-lines-left {
+    background-image: var(--img-lines-left);
+    background-repeat: no-repeat;
+    background-position: 20% 50%;
+  }
+  &.bg-lines-right {
+    background-image: var(--img-lines-right);
+    background-repeat: no-repeat;
+    background-position: 80% 50%;
+  }
 }
 section:not(:first-of-type) {
   border-top: 1px solid var(--clr-text-08);
@@ -432,7 +454,8 @@ section:first-child {
     position: absolute;
     content: "";
     display: block;
-    border: 1px solid var(--clr-text-08);
+    border-width: 1px;
+    border-style: solid;
     height: 60%;
     left: 0;
     z-index: -1;
@@ -445,11 +468,18 @@ section:first-child {
     top: -10%;
     transform-origin: bottom left;
     rotate: 45deg;
+    border-image: linear-gradient(to top, var(--clr-text-08) 90%, transparent) 1;
   }
   &::after {
     top: 50%;
     transform-origin: top left;
     rotate: -45deg;
+    border-image: linear-gradient(
+        to bottom,
+        var(--clr-text-08) 90%,
+        transparent
+      )
+      1;
   }
   &.right-side-lines {
     &::before,
@@ -497,6 +527,13 @@ section:first-child {
 }
 .padding-inline {
   padding-inline: var(--container-padding-inline);
+}
+.sticky {
+  @media (min-width: 48em) {
+    margin-top: 0;
+    position: sticky;
+    top: clamp(6rem, 4.8571rem + 5.7143vw, 10rem);
+  }
 }
 .flex-center {
   display: flex;

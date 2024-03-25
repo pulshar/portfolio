@@ -114,7 +114,7 @@
   .textContainer {
     grid-column: 1 / -1;
     // margin-top: 3rem;
-    margin-bottom: clamp(5rem, 4.4286rem + 2.8571vw, 7rem);
+    margin-bottom: clamp(4rem, 1.5rem + 5vw, 6rem);
     @media (min-width: 30em) {
       grid-column: 2 / -2;
     }
@@ -126,11 +126,13 @@
     @media (min-width: 48em) {
       // margin-top: 3rem;
       grid-column: 3 / span 4;
+      align-self: start;
+      margin-bottom: clamp(6rem, 4.8571rem + 5.7143vw, 10rem);
     }
     &.sticky {
       @media (min-width: 40em) {
         position: sticky;
-        top: clamp(5rem, 4.4286rem + 2.8571vw, 7rem);
+        top: clamp(6rem, 4.8571rem + 5.7143vw, 10rem);
         align-self: start;
       }
     }

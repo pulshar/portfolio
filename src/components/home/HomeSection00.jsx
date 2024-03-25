@@ -1,13 +1,13 @@
 // import { useRef, useState, useEffect } from "react";
 
-import styles from "./styles.module.scss";
+import styles from "./homeSection00.module.scss";
 import useTranslations from "../../hooks/useTranslations";
-import SvgHome from "../../components/svgHome/SvgHome";
+import SvgHome from "../svgHome/SvgHome";
 import Image from "../common/image/Image";
 import IsInView from "../isInView/isInView";
 import { Link } from "react-router-dom";
 
-export default function Home() {
+export default function HomeSection00() {
   const { t } = useTranslations();
 
   // anim svg Home

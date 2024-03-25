@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generator: Adobe Illustrator 23.0.3, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->
+<svg version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+	 viewBox="0 0 911 1820" style="enable-background:new 0 0 911 1820;" xml:space="preserve">
+<style type="text/css">
+	.st0{opacity:0.5;fill:url(#SVGID_1_);}
+	.st1{opacity:0.5;fill:url(#SVGID_2_);}
+</style>
+<linearGradient id="SVGID_1_" gradientUnits="userSpaceOnUse" x1="-1008.4" y1="1364.65" x2="-96.9" y2="1364.65" gradientTransform="matrix(-1 0 0 -1 -97.3 1820)">
+	<stop  offset="0" style="stop-color:#F0F0F0;stop-opacity:0.2"/>
+	<stop  offset="0.7728" style="stop-color:#F2F2F2;stop-opacity:3.013794e-02"/>
+	<stop  offset="0.9" style="stop-color:#F4F4F4;stop-opacity:2.177745e-03"/>
+</linearGradient>
+<polygon class="st0" points="-0.4,1.1 1.1,-0.4 911.1,909.6 909.6,911.1 "/>
+<linearGradient id="SVGID_2_" gradientUnits="userSpaceOnUse" x1="-1008.4" y1="624.65" x2="-96.9" y2="624.65" gradientTransform="matrix(-1 0 0 1 -97.3 740)">
+	<stop  offset="0" style="stop-color:#F0F0F0;stop-opacity:0.2"/>
+	<stop  offset="0.7728" style="stop-color:#F2F2F2;stop-opacity:3.013794e-02"/>
+	<stop  offset="0.9" style="stop-color:#F4F4F4;stop-opacity:2.177745e-03"/>
+</linearGradient>
+<polygon class="st1" points="-0.4,1818.9 909.6,908.9 911.1,910.4 1.1,1820.4 "/>
+</svg>

@@ -4,10 +4,7 @@ import AnimatedPage from "../../components/animatedPage/AnimatedPage";
 
 // import Paragraph from "../../components/paragraph/Paragraph";
 import useTranslations from "../../hooks/useTranslations";
-import Slider from "../../components/slider/Slider";
 import Footer from "../../components/footer/Footer";
-import Image from "../../components/common/image/Image";
-import IsInView from "../../components/isInView/isInView";
 
 import { useTransform, motion, useScroll, useSpring } from "framer-motion";
 import { useRef } from "react";
@@ -16,11 +13,11 @@ import { useRef } from "react";
 import StickyParagraph from "../../components/paragraph/StickyParagraph";
 import Logo from "../../assets/svg/Logo";
 
-export default function AboutPage({ scroll }) {
+export default function AboutPage() {
   const { t } = useTranslations();
 
   return (
-    <AnimatedPage scroll={scroll} text={t("navigation.about")}>
+    <AnimatedPage text={t("navigation.about")}>
       <section className={`${styles.sectionAbout01}`}>
         <div className="container right-side-lines">
           <div className="grid">

@@ -18,10 +18,12 @@
     "home": {
       "mainTitle": "I am Alvaro, Frontend Designer and Developer.",
       "subtitle01": "Focused on branding and digital product design.",
-      "description01": "Over the last 20 years I have worked for a variety of agencies and companies specialized in branding, advertising, ecommerce and product design, which has given me a solid knowledge of what brands and companies need to stand out in the digital world.",
+      "description01": "Over the last twenty years I have worked for a variety of agencies and companies specialized in branding, advertising, ecommerce and product design, which has given me a solid knowledge of what brands and companies need to stand out in the digital world.",
       "aboutMe": "About me",
       "subtitle02": "Focused on branding and product design.",
       "description02": "Over the past few years, I've shifted my focus towards branding and digital product design, driven by a passion for crafting compelling brand identities and user-friendly digital experiences. This pivot has allowed me to blend creativity with functionality, ensuring projects resonate with their audience and enhance user interaction and experience.",
+      "subtitle03": "Field Service Management Apps.",
+      "description03": "Contrary to popular belief, Lorem Ipsum is not simply random text. It has roots in a piece of classical Latin literature from 45 BC, making it over 2000 years old. Richard McClintock, a Latin professor at Hampden-Sydney College in Virginia, looked up one of the more obscure Latin words, consectetur, from a Lorem Ipsum passage, and going through the cites of the word in classical literature, discovered the undoubtable source.",
       "animatedParagraph": "Lorem Ipsum is simply dummy text and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a typCrafting Digital Experiences Since 2001e specimen book. It has survived not only five centuries, but also the leap into electronic typesetting."
     },
     "about": {
