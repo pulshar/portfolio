@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import useTranslations from "../../hooks/useTranslations";
 
 import { AnimatePresence, motion } from "framer-motion";
@@ -25,6 +25,7 @@ export default function ExperiencePage() {
   const currentLang = i18n.language;
 
   const [customcursor, setCustomcursor] = useState({ active: false });
+  const firstRender = useRef(true);
   const [years, setYears] = useState("2022-2012");
   const [activeSlide, setActiveSlide] = useState(0);
   const prevSlide = usePreviousValue(activeSlide);
@@ -64,6 +65,7 @@ export default function ExperiencePage() {
             <CustomCursor
               customcursor={customcursor}
               setCustomcursor={setCustomcursor}
+              firstRender={firstRender}
             >
               <Swiper
                 pagination={{ clickable: true }}
@@ -78,6 +80,7 @@ export default function ExperiencePage() {
                 className={styles.slider}
                 onSlideChange={(swipper) => manageYear(swipper.activeIndex)}
                 onSliderMove={() => {
+                  firstRender.current = false;
                   setCustomcursor({ active: false });
                 }}
                 onChangeDirection={(swipper) => console.log(swipper)}

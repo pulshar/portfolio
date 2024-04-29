@@ -464,7 +464,8 @@ section:not(:first-of-type) {
 }
 section:first-child {
   .heading-big {
-    padding-top: clamp(5rem, 4.4286rem + 2.8571vw, 7rem);
+    // padding-top: clamp(5rem, 4.4286rem + 2.8571vw, 7rem);
+    padding-top: 7rem;
   }
 }
 

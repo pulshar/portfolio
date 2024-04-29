@@ -39,6 +39,7 @@
   transition: all 0.4s;
   font-size: 1rem;
   font-weight: 400;
+  color: var(--clr-text-70);
   pointer-events: none;
 }
 
@@ -77,6 +78,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    color: var(--clr-text-70);
   }
   p,
   span {

@@ -23,8 +23,8 @@ export default function CustomCursor({
   children,
   customcursor,
   setCustomcursor,
+  firstRender,
 }) {
-  // const [customcursor, setCustomcursor] = useState({ active: false });
   const { active } = customcursor;
 
   const cursor = useRef(null);
@@ -67,6 +67,7 @@ export default function CustomCursor({
       ease: "power3",
     });
   }, []);
+
   return (
     <>
       <motion.div
@@ -74,14 +75,14 @@ export default function CustomCursor({
         className={styles.cursor}
         variants={scaleAnimation}
         initial="initial"
-        animate={active ? "enter" : "closed"}
+        animate={active && firstRender.current ? "enter" : "closed"}
       ></motion.div>
       <motion.div
         ref={cursorLabel}
         className={styles.cursorLabel}
         variants={scaleAnimation}
         initial="initial"
-        animate={active ? "enter" : "closed"}
+        animate={active && firstRender.current ? "enter" : "closed"}
       >
         Click & Drag
         {/* <div className={styles.swipe}>

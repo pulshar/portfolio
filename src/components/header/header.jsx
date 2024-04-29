@@ -12,10 +12,11 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 // import MagneticItem from "../common/magneticItem/MagneticItem";
 import useTranslations from "../../hooks/useTranslations";
 import MagneticRounded from "../common/magneticItem/MagneticRounded";
-import LogoSite from "../../assets/svg/LogoSite";
+// import LogoSite from "../../assets/svg/LogoSite";
 
 import ThemeToggle from "./themeToggle/ThemeToggle";
 import { useScrollContext } from "../../contexts/scrollContext";
+import LetterLogo from "../../assets/svg/Letter";
 
 export default function Header() {
   const { t, i18n } = useTranslations();
@@ -86,6 +87,28 @@ export default function Header() {
           },
         },
       });
+      let navLinks = gsap.utils.toArray(".anim");
+      gsap.set(navLinks, {
+        y: 20,
+        opacity: 0,
+      });
+      gsap.to(navLinks, {
+        y: 0,
+        opacity: 1,
+        delay: 0.9,
+        ease: "power3",
+        stagger: 0.03, // 0.1 seconds between when each ".box" element starts animating
+      });
+    });
+    gsap.set(".animLogo", {
+      y: 40,
+      opacity: 0,
+    });
+    gsap.to(".animLogo", {
+      y: 0,
+      opacity: 1,
+      delay: 0.8,
+      ease: "power3",
     });
   });
 
@@ -140,13 +163,22 @@ export default function Header() {
           <p className={styles.surname}>Quevedo</p>
         </div>
       </div> */}
-        <Link
+        {/* <Link
           to="/"
           aria-label="Link to Home Page"
           className={styles.logoWrapper}
         >
           <div className={styles.logo}>
             <LogoSite />
+          </div>
+        </Link> */}
+        <Link
+          to="/"
+          aria-label="Link to Home Page"
+          className={styles.logoContainer}
+        >
+          <div className={`animLogo ${styles.logo}`}>
+            <LetterLogo />
           </div>
         </Link>
         <nav className={styles.nav}>
@@ -155,7 +187,7 @@ export default function Header() {
               return (
                 <li
                   key={title}
-                  className={`${styles.navItem} ${
+                  className={`anim ${styles.navItem} ${
                     urls[index] === urlTo ? styles.active : ""
                   }`}
                 >
@@ -180,7 +212,7 @@ export default function Header() {
                 </li>
               );
             })}
-            <li>
+            <li className="anim">
               <ThemeToggle />
             </li>
           </ul>
