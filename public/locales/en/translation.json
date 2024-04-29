@@ -18,13 +18,18 @@
     "home": {
       "mainTitle": "I am Alvaro, Frontend Designer and Developer.",
       "subtitle01": "Focused on branding and digital product design.",
-      "description01": "Over the last twenty years I have worked for a variety of agencies and companies specialized in branding, advertising, ecommerce and product design, which has given me a solid knowledge of what brands and companies need to stand out in the digital world.",
+      "description01": "Over the last twenty years I have worked for a variety of agencies and companies specialized in branding, advertising, ecommerce and product design, helping to improve their digital products by balancing business priorities with those of the thousands of users who use their services.",
       "aboutMe": "About me",
       "subtitle02": "Focused on branding and product design.",
       "description02": "Over the past few years, I've shifted my focus towards branding and digital product design, driven by a passion for crafting compelling brand identities and user-friendly digital experiences. This pivot has allowed me to blend creativity with functionality, ensuring projects resonate with their audience and enhance user interaction and experience.",
-      "subtitle03": "Field Service Management Apps.",
-      "description03": "Contrary to popular belief, Lorem Ipsum is not simply random text. It has roots in a piece of classical Latin literature from 45 BC, making it over 2000 years old. Richard McClintock, a Latin professor at Hampden-Sydney College in Virginia, looked up one of the more obscure Latin words, consectetur, from a Lorem Ipsum passage, and going through the cites of the word in classical literature, discovered the undoubtable source.",
-      "animatedParagraph": "Lorem Ipsum is simply dummy text and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a typCrafting Digital Experiences Since 2001e specimen book. It has survived not only five centuries, but also the leap into electronic typesetting."
+      "subtitle03": "Field Service Management Sotware.",
+      "description03": "I've had the pleasure of significantly contributing to the most successful solution at my last company. Once the product's needs were known, I crafted initial sketches as a starting point for a robust design system aimed at ensuring visual and functional coherence across the entire platform, crucial for maintaining the necessary agility in a continuous development environment. I was also responsible for implementing microinteractions and transition animations, as well as custom components and client-specific style guides.",
+      "description03Legend": "Due to confidentiality agreements, I cannot disclose extensive information or showcase the software openly.",
+      "subtitle04": "Appointment Management Software.",
+      "description04": "This project, also undertaken at my last company, involved redesigning a software for appointment scheduling to enhance user experience and system functionality. Working closely with development teams and end users, I developed a design system that reflected the brand identity and optimized usability across all platforms. The outcome was a suite of revamped web applications and mobile apps that improved operational efficiency and customer satisfaction.",
+      "subtitleClientes": "Some brands (and friends).",
+      "descriptionClientes": "I've had the opportunity to help create digital experiences and solutions for big brands for the last 20 years, working hand in hand with multidisciplinary teams from whom, to this day, I am still learning.",
+      "animatedParagraph": "The combination of my passion for design, code and interaction as well as keeping up with the latest technologies, practices, and standards has been crucial for my professional development and continues to be an exciting journey to witness and be a part of the web's evolution."
     },
     "about": {
       "mainTitle": "Crafting digital solutions since 2001.",
@@ -32,9 +37,9 @@
       "description01": "It all started back when Flash and ActionScript ruled the web animation and interactive content scene, delivering an unmatched user experience. During this period, I built a solid foundation in creating dynamic web experiences without neglecting my other great passion, design. However, the evolution of technology and the shift towards new web standards marked the end of the Flash era and the beginning of a new chapter.",
       "subtitle02": "Adapt or die.",
       "description02": "As Flash began to decline, I adapted to current technologies to develop responsive websites and web applications that enhanced the user experience without the need for external plugins. Soon after, frameworks and libraries came onto the scene. These have transformed my way of working through a focus on reusable components, a more organized data flow, server-side rendering, and static generation, resulting in faster websites that perform better in search engine rankings.",
-      "subtitle03": "Final thoughts.",
-      "description03": "Keeping up with the latest technologies, practices, and standards has been crucial for my professional development and continues to be an exciting journey to witness and be a part of the web's evolution.",
-      "animatedParagraph": "The combination of my passion for design, code and interaction as well as keeping up with the latest technologies, practices, and standards has been crucial for my professional development and continues to be an exciting journey to witness and be a part of the web's evolution."
+      "subtitle03": "Tools and Technologies.",
+      "description03": "With each new project comes a distinct set of requirements, calling for tailored technological approaches. For this reason, I'm always striving to enhance my knowledge of evolving frontend technologies.",
+      "animatedParagraph": "When I step away from digital work, I dive into my hobbies with gusto. Biking, trumpeting, and mountain exploration are my joys. They not only relax me but also ignite creativity and provide a necessary escape from the daily grind."
     },
     "experience": {
       "mainTitle": "Two decades of experiences.",

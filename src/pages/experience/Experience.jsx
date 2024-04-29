@@ -17,6 +17,7 @@ import usePreviousValue from "../../hooks/usePreviousValue";
 import CustomCursor from "../../components/common/customCursor/CustomCursor";
 
 import experience from "../../data/experience.json";
+import MouseOverGallery from "./gallery/mouseOverGallery";
 
 export default function ExperiencePage() {
   const { t, i18n } = useTranslations();
@@ -41,12 +42,25 @@ export default function ExperiencePage() {
 
   return (
     <AnimatedPage text={t("navigation.experience")}>
-      <section className={`pb-0 ${styles.sectionExperience}`}>
-        <div className="container right-side-lines sm-no-lines">
-          <div className="grid">
+      <section className={`no-border ${styles.sectionCV}`}>
+        <div className="container">
+          <div className="grid height-auto">
             <h1 className={`heading-big ${styles.mainTitle}`}>
               {t("page.experience.mainTitle")}
             </h1>
+            <div className={styles.textContainer}>
+              <p>{t("page.home.description01")}</p>
+            </div>
+            <div className={styles.cvBlock}>
+              {/* <h2 className={styles.title}>Downloads</h2> */}
+              <MouseOverGallery currentLang={currentLang} />
+            </div>
+          </div>
+        </div>
+      </section>
+      <section className={`no-border ${styles.sectionExperience}`}>
+        <div className="container right-side-lines sm-no-lines">
+          <div className={`grid height-auto ${styles.gridSlider}`}>
             <CustomCursor
               customcursor={customcursor}
               setCustomcursor={setCustomcursor}
@@ -58,8 +72,9 @@ export default function ExperiencePage() {
                   enabled: true,
                 }}
                 grabCursor={true}
-                spaceBetween={100}
+                spaceBetween={300}
                 autoHeight={true}
+                longSwipesRatio={0.1}
                 className={styles.slider}
                 onSlideChange={(swipper) => manageYear(swipper.activeIndex)}
                 onSliderMove={() => {
@@ -100,6 +115,7 @@ export default function ExperiencePage() {
           </motion.div>
         </AnimatePresence>
       </section>
+
       <Footer />
     </AnimatedPage>
   );

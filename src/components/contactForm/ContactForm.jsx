@@ -104,7 +104,6 @@ export default function ContactForm() {
         <label htmlFor="comments">{t("page.contact.labelComments")}</label>
         <textarea
           {...register("comments")}
-          rows={3}
           maxLength={220}
           type="text"
           placeholder={t("page.contact.placeholderComments")}

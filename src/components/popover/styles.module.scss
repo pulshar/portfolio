@@ -1,0 +1,20 @@
+.popoverWrapper {
+  position: relative;
+  z-index: 1;
+  .popover {
+    position: absolute;
+    top: -34px;
+    left: 6px;
+    right: 6px;
+
+    font-size: 0.925rem;
+    font-weight: 500;
+    padding: 1.15rem 1.5rem;
+    margin-top: 0.75rem;
+    border-radius: 6px;
+    border: 1px solid var(--clr-text-20);
+    background-color: var(--clr-bg-solid);
+    box-shadow: 0 8px 30px 0 hsla(0, 0%, 0%, 0.12);
+    transform-origin: left;
+  }
+}

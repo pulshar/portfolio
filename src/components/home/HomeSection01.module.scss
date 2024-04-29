@@ -16,7 +16,7 @@
     grid-column: 2 / -2;
   }
   @media (min-width: 40em) {
-    grid-column: 2 / span 8;
+    grid-column: 3 / span 8;
   }
   @media (min-width: 48em) {
     grid-column: 2 / span 5;
@@ -64,9 +64,9 @@
   // @media (min-width: 40em) {
   //   grid-column: 7 / span 5;
   // }
-  // @media (min-width: 48em) {
-  //   grid-column: 7 / span 5;
-  // }
+  @media (min-width: 48em) {
+    min-height: 40.625rem;
+  }
   @media (min-width: 64em) {
     // grid-column: 1 / -1;
     picture {

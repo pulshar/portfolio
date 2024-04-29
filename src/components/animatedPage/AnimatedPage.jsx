@@ -33,7 +33,6 @@ const AnimatedPage = ({ children, text }) => {
   useEffect(() => {
     const goToTop = () => {
       window.scrollTo(0, 0);
-      console.log("top");
     };
     goToTop();
     if (scroll && scroll.current) scroll.current.stop();

@@ -73,17 +73,17 @@ export default function Footer() {
           <div className={styles.info}>
             {/* <div> */}
             <span>
-              <h3>{t("footer.version")}</h3>
+              <h5>{t("footer.version")}</h5>
               <p>2024 © Quevedo</p>
             </span>
             <span>
-              <h3>{t("footer.localTime")}</h3>
+              <h5>{t("footer.localTime")}</h5>
               <p>{time.time}</p>
             </span>
 
             {/* <div>
            <span>
-             <h3>socials</h3>
+             <h5>socials</h5>
              <MagneticItem>
                <p>Awwwards</p>
              </MagneticItem>

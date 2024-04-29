@@ -4,8 +4,30 @@ import { useTransform, useScroll, motion } from "framer-motion";
 
 import styles from "./sliderHome.module.scss";
 import useTranslations from "../../hooks/useTranslations";
-import Image from "../common/image/Image";
-import useDetectDevice from "../../hooks/useDetectDevice";
+
+import MasMovil from "../../assets/svg/MasMovil";
+import Orange from "../../assets/svg/Orange";
+import Telefonica from "../../assets/svg/Telefonica";
+import Santander from "../../assets/svg/Santander";
+import Euskaltel from "../../assets/svg/Euskaltel";
+import Hyundai from "../../assets/svg/Hyundai";
+import Occident from "../../assets/svg/Occident";
+import Mediaset from "../../assets/svg/Mediaset";
+import Ibersys from "../../assets/svg/Ibersys";
+import Puerto from "../../assets/svg/Puerto";
+
+const logos = [
+  MasMovil,
+  Orange,
+  Telefonica,
+  Euskaltel,
+  Santander,
+  Hyundai,
+  Occident,
+  Mediaset,
+  Ibersys,
+  Puerto,
+];
 
 export default function Slider() {
   const { t } = useTranslations();
@@ -17,14 +39,9 @@ export default function Slider() {
   const targetSlider = useRef(null);
   const container = useRef(null);
 
-  const device = useDetectDevice();
-
   const { scrollYProgress } = useScroll({
     target: targetContainer,
-    offset:
-      device === "desktop"
-        ? ["start start", "end end"]
-        : ["start start", "end 1.65"],
+    offset: ["start start", "end end"],
   });
 
   const xRange = useTransform(
@@ -32,6 +49,8 @@ export default function Slider() {
     [0, 1],
     [0, -(sliderWidth - containerWidth)]
   );
+
+  const progress = useTransform(scrollYProgress, [0, 1], [0, 1]);
 
   useEffect(() => {
     const resize = () => {
@@ -66,75 +85,50 @@ export default function Slider() {
   return (
     <section className={styles.sectionSlider}>
       <div ref={targetContainer} className={styles.sliderWrapper}>
-        <div ref={container} className={`container ${styles.slider}`}>
-          <div className="grid height-auto">
-            <div className={styles.textContainer}>
-              <h2 className="heading-medium">{t("page.home.subtitle02")}</h2>
-              <p>{t("page.home.description02")}</p>
-              {/* <div className={styles.outlinedBox}>
-          <p>
-            Lorem Ipsum is simply dummy text of the printing and typesetting
-            industry. Lorem Ipsum has been the industry's standard dummy
-            text
-          </p>
-        </div> */}
+        <div
+          ref={container}
+          className={`${styles.bgLinesLeft} ${styles.slider}`}
+        >
+          <div className="grid container no-lines height-auto">
+            <div
+              className={styles.textContainer}
+              data-scroll
+              data-scroll-class={styles.visible}
+              // data-scroll-repeat
+              data-scroll-offset="10%"
+            >
+              <h2 className="heading-medium">
+                {t("page.home.subtitleClientes")}
+              </h2>
+              <p>{t("page.home.descriptionClientes")}</p>
             </div>
           </div>
+
           <motion.div
             ref={targetSlider}
             style={{ x: xRange }}
             className={styles.imagesContainerHoriz}
           >
-            <div className={styles.imageContainer}>
-              <Image
-                src="/images/fsm_full.avif"
-                fallback="/images/fsm_full.png"
-                alt="Field Service Management Software"
-                className={styles.picture}
-              ></Image>
-            </div>
-            <div className={`${styles.imageContainer} ${styles.fullWidth}`}>
-              <Image
-                src="/images/fsm_tec.avif"
-                fallback="/images/fsm_tec.png"
-                alt="Technicians App"
-                className={styles.picture}
-              ></Image>
-            </div>
-            <div className={`${styles.imageContainer} ${styles.fullWidth}`}>
-              <Image
-                src="/images/fsm_location.avif"
-                fallback="/images/fsm_location.png"
-                alt="Customers App"
-                className={styles.picture}
-              ></Image>
-            </div>
-            <div className={`${styles.imageContainer} ${styles.fullWidth}`}>
-              <Image
-                src="/images/fsm_encuesta.avif"
-                fallback="/images/fsm_encuesta.png"
-                alt="Technicians App"
-                className={styles.picture}
-              ></Image>
-            </div>
-
-            <div className={styles.imageContainer}>
-              <Image
-                src="/images/apps_cliente.avif"
-                fallback="/images/apps_cliente.png"
-                alt="App for Customers"
-                className={styles.picture}
-              ></Image>
-            </div>
-            <div className={styles.imageContainer}>
-              <Image
-                src="/images/apps_prof.avif"
-                fallback="/images/apps_prof.png"
-                alt="App for Companies"
-                className={styles.picture}
-              ></Image>
-            </div>
+            <motion.div
+              className={styles.progress}
+              style={{ scaleX: progress }}
+            ></motion.div>
+            {logos.map((Logo, index) => (
+              <div key={index} className={styles.svgContainer}>
+                <motion.div
+                  className={`${styles.logoWrapper} ${
+                    index === 1 ? styles.logoOrange : ""
+                  }`}
+                >
+                  <Logo />
+                </motion.div>
+              </div>
+            ))}
           </motion.div>
+          {/* <motion.div
+            className={`${styles.progress} ${styles.fromRight}`}
+            style={{ scaleX: progress }}
+          ></motion.div> */}
         </div>
       </div>
     </section>

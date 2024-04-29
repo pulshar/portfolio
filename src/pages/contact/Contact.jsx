@@ -33,11 +33,11 @@ export default function ContactPage() {
             <div className={styles.info}>
               {/* <div> */}
               <span>
-                <h3>{t("page.contact.version")}</h3>
+                <h5>{t("page.contact.version")}</h5>
                 <p>2024 © Quevedo</p>
               </span>
               <span>
-                <h3>{t("page.contact.localTime")}</h3>
+                <h5>{t("page.contact.localTime")}</h5>
                 <p>{time.time}</p>
               </span>
             </div>

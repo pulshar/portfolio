@@ -30,7 +30,10 @@ export default function HomePage() {
         <HomeSection03 />
       </section>
       <SliderHome />
-      <section>
+      {/* <section style={{ paddingBlock: 0 }}>
+        <ParallaxImages />
+      </section> */}
+      <section className="no-border" style={{ paddingBlock: 0 }}>
         <StickyParagraph paragraph={t("page.home.animatedParagraph")} />
       </section>
       <Footer />

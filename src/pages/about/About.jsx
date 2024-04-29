@@ -12,6 +12,8 @@ import { useRef } from "react";
 
 import StickyParagraph from "../../components/paragraph/StickyParagraph";
 import Logo from "../../assets/svg/Logo";
+// import LogosMarquee from "../../components/logosMarquee/LogosMarquee";
+import LogosMarqueeScroll from "../../components/logosMarquee/LogosMarqueeScroll";
 
 export default function AboutPage() {
   const { t } = useTranslations();
@@ -32,13 +34,19 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
-      <section className={`pb-0 ${styles.sectionAbout02}`}>
+      <section className={`${styles.sectionAbout02}`}>
         <div className="container">
           <div className="grid">
             {/* <h1 className={`heading-big ${styles.mainTitle}`}>
               {t("page.home.mainTitle")}
             </h1> */}
-            <div className={`${styles.textContainer} ${styles.sticky}`}>
+            <div
+              className={`${styles.textContainer} ${styles.sticky}`}
+              data-scroll
+              data-scroll-class={styles.visible}
+              // data-scroll-repeat
+              data-scroll-offset="10%"
+            >
               <h2 className="heading-medium">{t("page.about.subtitle02")}</h2>
               <p>{t("page.about.description02")}</p>
               {/* <h2 className="heading-medium">{t("page.about.subtitle03")}</h2> */}
@@ -47,7 +55,22 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+      <section className={`bg-lines-right ${styles.sectionAbout03}`}>
+        <div className="grid container no-lines height-auto">
+          <div
+            className={styles.textContainer}
+            data-scroll
+            data-scroll-class={styles.visible}
+            // data-scroll-repeat
+            data-scroll-offset="10%"
+          >
+            <h2 className="heading-medium">{t("page.about.subtitle03")}</h2>
+            <p>{t("page.about.description03")}</p>
+          </div>
+        </div>
 
+        <LogosMarqueeScroll />
+      </section>
       <section>
         <StickyParagraph paragraph={t("page.about.animatedParagraph")} />
       </section>

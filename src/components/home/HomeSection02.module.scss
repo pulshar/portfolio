@@ -16,11 +16,14 @@
   gap: clamp(1rem, 0.3333rem + 2.963vw, 3rem);
   order: 2;
   @media (min-width: 40em) {
+    grid-column: 2 / -2;
+  }
+  @media (min-width: 48em) {
     order: unset;
     grid-column: 2 / span 5;
   }
   @media (min-width: 60em) {
-    margin-top: 25rem;
+    margin-top: 34rem;
   }
 }
 .imageContainer {
@@ -32,7 +35,7 @@
   align-items: end;
   .picture {
     // transform: translateY(calc(var(--progress) * 40px));
-    scale: calc(1 + var(--progress) / 2);
+    scale: calc(1 + var(--progress) / 1.5);
     rotate: calc(var(--progress) * -10deg);
     // scale: 1.33;
   }
@@ -44,6 +47,9 @@
     grid-column: 2 / -2;
   }
   @media (min-width: 40em) {
+    grid-column: 3 / span 8;
+  }
+  @media (min-width: 48em) {
     grid-column: 8 / span 4;
     align-self: start;
     margin-bottom: 0;
@@ -70,4 +76,15 @@
       transform: translateY(0);
     }
   }
+}
+.outlinedBox {
+  border: 2px solid var(--clr-text-100);
+  // background-color: var(--clr-bg-solid);
+  padding: 1.25rem 2rem;
+  margin-top: 3rem;
+  // margin-top: 3rem;
+
+  font-size: 0.875em;
+  width: fit-content;
+  font-style: italic;
 }
