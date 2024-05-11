@@ -10,11 +10,11 @@ import { useTransform, motion, useScroll, useSpring } from "framer-motion";
 import { useRef } from "react";
 // import VideoPlayer from "../../components/videoPlayer/VideoPlayer";
 
-import StickyParagraph from "../../components/paragraph/StickyParagraph";
 import Logo from "../../assets/svg/Logo";
 // import LogosMarquee from "../../components/logosMarquee/LogosMarquee";
 import LogosMarqueeScroll from "../../components/logosMarquee/LogosMarqueeScroll";
-import MaskWords from "../../components/maskText/MaskWords";
+import StickyParagraph from "../../components/paragraph/StickyParagraph";
+
 import InViewTextBlock from "../../components/isInView/InViewTextBlock";
 
 export default function AboutPage() {
@@ -66,16 +66,9 @@ export default function AboutPage() {
 
         <LogosMarqueeScroll />
       </section>
-
-      <section className="bg-lines-left">
-        <div className="grid container no-lines height-60">
-          <MaskWords paragraph={t("page.about.animatedParagraph")} />
-        </div>
-      </section>
-      {/* <section>
+      <section style={{ paddingBlock: 0 }}>
         <StickyParagraph paragraph={t("page.about.animatedParagraph")} />
-      </section> */}
-
+      </section>
       <Footer />
     </AnimatedPage>
   );

@@ -22,7 +22,7 @@ export function Text({ paragraph }) {
   const ref = useRef(null);
   const inView = useInView(ref, {
     once: false,
-    amount: 0.25,
+    amount: 0.2,
   });
 
   return (

@@ -24,9 +24,13 @@ export default function Header() {
 
   const { scroll } = useScrollContext();
   const navigationObject = t("navigation");
-  const textos = Object.values(navigationObject).splice(1);
-  const urls = Object.keys(navigationObject).splice(1);
+  // const textos = Object.values(navigationObject).splice(1);
+  // const urls = Object.keys(navigationObject).splice(1);
+  const textos = Object.values(navigationObject);
+  const urls = Object.keys(navigationObject);
 
+  console.log(textos);
+  console.log(urls);
   const { pathname } = useLocation();
   const urlTo = pathname === "/" ? "home" : pathname.slice(1);
 
