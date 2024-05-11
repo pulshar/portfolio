@@ -7,7 +7,7 @@ import CircleButton from "../circleButton/CircleButton";
 import { ArrowDown } from "lucide-react";
 import styles from "./styles.module.scss";
 
-export default function Item({ title, subtitle, link, src }) {
+export default function Item({ title, subtitle, link, src, kb }) {
   const container = useRef(null);
   const circleBtn = useRef(null);
 
@@ -65,7 +65,7 @@ export default function Item({ title, subtitle, link, src }) {
         </div>
         <div className={styles.subtitle}>
           <p>{subtitle}</p>
-          <span>260Kb</span>
+          <span>{`${kb}Kb`}</span>
         </div>
       </Link>
     </li>

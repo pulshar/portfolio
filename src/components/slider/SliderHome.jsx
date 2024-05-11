@@ -15,6 +15,7 @@ import Occident from "../../assets/svg/Occident";
 import Mediaset from "../../assets/svg/Mediaset";
 import Ibersys from "../../assets/svg/Ibersys";
 import Puerto from "../../assets/svg/Puerto";
+import InViewTextBlock from "../isInView/InViewTextBlock";
 
 const logos = [
   MasMovil,
@@ -90,17 +91,13 @@ export default function Slider() {
           className={`${styles.bgLinesLeft} ${styles.slider}`}
         >
           <div className="grid container no-lines height-auto">
-            <div
-              className={styles.textContainer}
-              data-scroll
-              data-scroll-class={styles.visible}
-              // data-scroll-repeat
-              data-scroll-offset="10%"
-            >
-              <h2 className="heading-medium">
-                {t("page.home.subtitleClientes")}
-              </h2>
-              <p>{t("page.home.descriptionClientes")}</p>
+            <div className={styles.textContainer}>
+              <InViewTextBlock>
+                <h2 className="heading-medium">
+                  {t("page.home.subtitleClientes")}
+                </h2>
+                <p>{t("page.home.descriptionClientes")}</p>
+              </InViewTextBlock>
             </div>
           </div>
 

@@ -19,6 +19,7 @@ import NotFoundPage from "../../pages/notFound/NotFound";
 import { AnimatePresence } from "framer-motion";
 import useScreenSize from "../../hooks/useScreenSize";
 import ScrollContextProvider from "../../contexts/scrollContext";
+import NetworkStatus from "../networkStatus/NetworkStatus";
 
 export default function Layout() {
   const location = useLocation();
@@ -36,6 +37,7 @@ export default function Layout() {
 
   return (
     <ScrollContextProvider>
+      <NetworkStatus />
       <Header />
       <main id="main">
         <AnimatePresence mode="wait" initial="false">

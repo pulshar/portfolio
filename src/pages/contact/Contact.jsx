@@ -7,6 +7,7 @@ import avatar from "/images/small-avatar.png";
 
 import styles from "./Contact.module.scss";
 import ContactForm from "../../components/contactForm/ContactForm";
+import { ArrowRightIcon } from "lucide-react";
 
 export default function ContactPage() {
   const { t } = useTranslations();
@@ -29,7 +30,18 @@ export default function ContactPage() {
             <div className={styles.formContainer}>
               <ContactForm />
             </div>
-
+            <div className={styles.contactDetails}>
+              <span>
+                <ArrowRightIcon />
+              </span>
+              <h5>{t("page.contact.contactDetails")}</h5>
+              <a className="link" href="mailto:alvaroq@gmail.com">
+                alvaroq@gmail.com
+              </a>
+              <a className="link" href="tel:+34667743219">
+                +34 667 743 219
+              </a>
+            </div>
             <div className={styles.info}>
               {/* <div> */}
               <span>

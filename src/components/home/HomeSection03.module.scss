@@ -22,28 +22,6 @@
     align-self: start;
     margin-bottom: 0;
   }
-  h2 {
-    opacity: 0;
-    transform: translateY(2rem);
-    transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1),
-      opacity 0.5s linear;
-  }
-  p {
-    opacity: 0;
-    transform: translateY(4rem);
-    transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1),
-      opacity 0.5s linear;
-  }
-  &.visible {
-    h2 {
-      opacity: 1;
-      transform: translateY(0);
-    }
-    p {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
 }
 .imagesContainerVert {
   grid-column: 1 / -1;
@@ -71,10 +49,5 @@
     max-width: 80%;
     transform: translateY(40%);
     transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-  &.visible {
-    picture {
-      transform: translateY(0);
-    }
   }
 }

@@ -1,0 +1,29 @@
+.networkMsg {
+  position: fixed;
+  display: none;
+  align-items: center;
+  gap: 0.5rem;
+  width: max-content;
+  transform: translate(-50%, -50%);
+  top: 50%;
+  left: 50%;
+  z-index: 12;
+  font-size: 0.925rem;
+  font-weight: 500;
+  padding: 1rem 1.2rem;
+  border-radius: 100vw;
+  // border: 1px solid var(--clr-text-20);
+  background-color: var(--clr-text-100);
+  box-shadow: 0 8px 30px 0 hsla(0, 0%, 0%, 0.12);
+  transition: all 0.2s;
+  pointer-events: none;
+  color: var(--clr-bg);
+  &.online {
+    display: flex;
+    opacity: 0;
+    transition-delay: 2s;
+  }
+  &.offline {
+    display: flex;
+  }
+}

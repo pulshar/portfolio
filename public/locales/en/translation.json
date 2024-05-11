@@ -48,6 +48,7 @@
     "contact": {
       "mainTitle1": "Let's start",
       "mainTitle2": "something together.",
+      "contactDetails": "Contact info",
       "labelName": "What's your name?",
       "placeholderName": "John Smith *",
       "errorName": "Must have at least 3 characters",

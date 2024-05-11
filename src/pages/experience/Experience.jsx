@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import useTranslations from "../../hooks/useTranslations";
 
 import { AnimatePresence, motion } from "framer-motion";
@@ -16,21 +16,19 @@ import usePreviousValue from "../../hooks/usePreviousValue";
 
 import CustomCursor from "../../components/common/customCursor/CustomCursor";
 
-import experience from "../../data/experience.json";
+// import experience from "../../data/experience.json";
 import MouseOverGallery from "./gallery/mouseOverGallery";
 
 export default function ExperiencePage() {
   const { t, i18n } = useTranslations();
 
   const currentLang = i18n.language;
-
+  const [jobs, setJobs] = useState([]);
   const [customcursor, setCustomcursor] = useState({ active: false });
   const firstRender = useRef(true);
   const [years, setYears] = useState("2022-2012");
   const [activeSlide, setActiveSlide] = useState(0);
   const prevSlide = usePreviousValue(activeSlide);
-
-  const jobs = experience[currentLang].jobs;
 
   const manageYear = (index) => {
     if (index === 0) setYears("2022-2012");
@@ -40,6 +38,25 @@ export default function ExperiencePage() {
     if (index === 4) setYears("2003-2001");
     setActiveSlide(index);
   };
+  useEffect(() => {
+    // If you're using Create React App and the file is in the public folder
+    if (currentLang) {
+      fetch("/data/experience.json")
+        .then((response) => {
+          if (!response.ok) {
+            throw new Error("Network response was not ok");
+          }
+          return response.json();
+        })
+        .then((data) => setJobs(data[currentLang].jobs))
+        .catch((error) =>
+          console.error(
+            "There has been a problem with your fetch operation:",
+            error
+          )
+        );
+    }
+  }, [currentLang]);
 
   return (
     <AnimatedPage text={t("navigation.experience")}>
@@ -85,22 +102,23 @@ export default function ExperiencePage() {
                 }}
                 onChangeDirection={(swipper) => console.log(swipper)}
               >
-                {jobs.map((job) => (
-                  <SwiperSlide key={job.company}>
-                    <div className="work">
-                      <div className={styles.header}>
-                        <p className={styles.companyName}>{job.company}</p>
-                        <p className={styles.position}>{job.position}</p>
-                        <span className={styles.yearsTag}>{job.years}</span>
+                {jobs.length > 0 &&
+                  jobs.map((job) => (
+                    <SwiperSlide key={job.company}>
+                      <div className="work">
+                        <div className={styles.header}>
+                          <p className={styles.companyName}>{job.company}</p>
+                          <p className={styles.position}>{job.position}</p>
+                          <span className={styles.yearsTag}>{job.years}</span>
+                        </div>
+                        <ul className={styles.roles}>
+                          {job.roles.map((rol, i) => (
+                            <li key={i}>{rol.text}</li>
+                          ))}
+                        </ul>
                       </div>
-                      <ul className={styles.roles}>
-                        {job.roles.map((rol, i) => (
-                          <li key={i}>{rol.text}</li>
-                        ))}
-                      </ul>
-                    </div>
-                  </SwiperSlide>
-                ))}
+                    </SwiperSlide>
+                  ))}
               </Swiper>
             </CustomCursor>
           </div>

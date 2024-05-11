@@ -37,12 +37,16 @@ export default function Header() {
 
   const openSideNav = () => {
     body.classList.add("noScroll", "opacity");
-    scroll.current.stop();
+    if (scroll.current) {
+      scroll.current.stop();
+    }
     setIsActive(true);
   };
   const closeSideNav = () => {
     body.classList.remove("noScroll", "opacity");
-    scroll.current.start();
+    if (scroll.current) {
+      scroll.current.start();
+    }
     setIsActive(false);
   };
 

@@ -54,7 +54,8 @@ export default function Footer() {
             <motion.div style={{ x }} className={styles.buttonContainer}>
               <Link to="/contact">
                 <MagneticRounded
-                  bgColor="hsl(30 100% 50%)"
+                  bgColor="var(--clr-brand)"
+                  bgColorHover="var(--clr-brand-hover)"
                   className={styles.buttonCircle}
                 >
                   {t("footer.btnText")}

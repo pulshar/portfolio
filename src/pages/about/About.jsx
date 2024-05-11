@@ -14,6 +14,8 @@ import StickyParagraph from "../../components/paragraph/StickyParagraph";
 import Logo from "../../assets/svg/Logo";
 // import LogosMarquee from "../../components/logosMarquee/LogosMarquee";
 import LogosMarqueeScroll from "../../components/logosMarquee/LogosMarqueeScroll";
+import MaskWords from "../../components/maskText/MaskWords";
+import InViewTextBlock from "../../components/isInView/InViewTextBlock";
 
 export default function AboutPage() {
   const { t } = useTranslations();
@@ -40,40 +42,39 @@ export default function AboutPage() {
             {/* <h1 className={`heading-big ${styles.mainTitle}`}>
               {t("page.home.mainTitle")}
             </h1> */}
-            <div
-              className={`${styles.textContainer} ${styles.sticky}`}
-              data-scroll
-              data-scroll-class={styles.visible}
-              // data-scroll-repeat
-              data-scroll-offset="10%"
-            >
-              <h2 className="heading-medium">{t("page.about.subtitle02")}</h2>
-              <p>{t("page.about.description02")}</p>
-              {/* <h2 className="heading-medium">{t("page.about.subtitle03")}</h2> */}
+            <div className={`${styles.textContainer} ${styles.sticky}`}>
+              <InViewTextBlock>
+                <h2 className="heading-medium">{t("page.about.subtitle02")}</h2>
+                <p>{t("page.about.description02")}</p>
+                {/* <h2 className="heading-medium">{t("page.about.subtitle03")}</h2> */}
+              </InViewTextBlock>
             </div>
+
             <LogoContainer2 />
           </div>
         </div>
       </section>
       <section className={`bg-lines-right ${styles.sectionAbout03}`}>
         <div className="grid container no-lines height-auto">
-          <div
-            className={styles.textContainer}
-            data-scroll
-            data-scroll-class={styles.visible}
-            // data-scroll-repeat
-            data-scroll-offset="10%"
-          >
-            <h2 className="heading-medium">{t("page.about.subtitle03")}</h2>
-            <p>{t("page.about.description03")}</p>
+          <div className={styles.textContainer}>
+            <InViewTextBlock>
+              <h2 className="heading-medium">{t("page.about.subtitle03")}</h2>
+              <p>{t("page.about.description03")}</p>
+            </InViewTextBlock>
           </div>
         </div>
 
         <LogosMarqueeScroll />
       </section>
-      <section>
-        <StickyParagraph paragraph={t("page.about.animatedParagraph")} />
+
+      <section className="bg-lines-left">
+        <div className="grid container no-lines height-60">
+          <MaskWords paragraph={t("page.about.animatedParagraph")} />
+        </div>
       </section>
+      {/* <section>
+        <StickyParagraph paragraph={t("page.about.animatedParagraph")} />
+      </section> */}
 
       <Footer />
     </AnimatedPage>

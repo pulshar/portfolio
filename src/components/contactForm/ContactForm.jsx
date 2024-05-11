@@ -127,7 +127,8 @@ export default function ContactForm() {
               </RoundedButton>
             </MagneticItem> */}
             <MagneticRounded
-              bgColor="hsl(30 100% 50%)"
+              bgColor="var(--clr-brand)"
+              bgColorHover="var(--clr-brand-hover)"
               className={styles.buttonCircle}
             >
               {isSent

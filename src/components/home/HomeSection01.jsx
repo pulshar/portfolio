@@ -8,6 +8,7 @@ import Image from "../common/image/Image";
 
 import { useScroll, useTransform, motion, useSpring } from "framer-motion";
 import useScreenSize from "../../hooks/useScreenSize";
+import InViewTextBlock from "../isInView/InViewTextBlock";
 
 export default function HomeSection01() {
   const { t } = useTranslations();
@@ -27,19 +28,15 @@ export default function HomeSection01() {
   return (
     <>
       <div className="container no-lines grid height-auto sticky">
-        <div
-          className={styles.textContainer}
-          data-scroll
-          data-scroll-class={styles.visible}
-          // data-scroll-repeat
-          data-scroll-offset="10%"
-        >
-          <h2 className="heading-medium">
-            <span>{t("page.home.subtitle02")}</span>
-          </h2>
-          <p>
-            <span>{t("page.home.description02")}</span>
-          </p>
+        <div className={styles.textContainer}>
+          <InViewTextBlock>
+            <h2 className="heading-medium">
+              <span>{t("page.home.subtitle02")}</span>
+            </h2>
+            <p>
+              <span>{t("page.home.description02")}</span>
+            </p>
+          </InViewTextBlock>
         </div>
       </div>
       <div ref={ref} className={styles.imageContainer}>

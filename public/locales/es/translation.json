@@ -48,6 +48,7 @@
     "contact": {
       "mainTitle1": "Empecemos",
       "mainTitle2": "algo juntos.",
+      "contactDetails": "Datos de contacto",
       "labelName": "Cuál es tu nombre?",
       "placeholderName": "Juan López *",
       "errorName": "Debe tener al menos 3 caracteres",

@@ -16,6 +16,7 @@ export default function MouseOverGallery({ currentLang }) {
           color: "var(--clr-text-20)",
           subtitle: "Light Mode",
           link: "resume-light.pdf",
+          kb: "242",
         },
         {
           title: "Resume",
@@ -23,6 +24,7 @@ export default function MouseOverGallery({ currentLang }) {
           color: "var(--clr-text-20)",
           subtitle: "Dark Mode",
           link: "resume-dark.pdf",
+          kb: "259",
         },
       ])
     : (items = [
@@ -32,6 +34,7 @@ export default function MouseOverGallery({ currentLang }) {
           color: "var(--clr-text-20)",
           subtitle: "Modo claro",
           link: "cv-light.pdf",
+          kb: "243",
         },
         {
           title: "Currículum",
@@ -39,6 +42,7 @@ export default function MouseOverGallery({ currentLang }) {
           color: "var(--clr-text-20)",
           subtitle: "Modo oscuro",
           link: "cv-dark.pdf",
+          kb: "260",
         },
       ]);
   const [modal, setModal] = useState({ active: false, index: 0 });
@@ -136,6 +140,7 @@ export default function MouseOverGallery({ currentLang }) {
                 link={item.link}
                 key={index}
                 src={item.src}
+                kb={item.kb}
               />
             );
           })}

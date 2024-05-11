@@ -6,7 +6,12 @@ import useDetectDevice from "../../../hooks/useDetectDevice";
 import { motion, useMotionValue, useTransform } from "framer-motion";
 import styles from "./styles.module.scss";
 
-export default function MagneticRounded({ children, bgColor, ...attributes }) {
+export default function MagneticRounded({
+  children,
+  bgColor,
+  bgColorHover,
+  ...attributes
+}) {
   const mapRange = (inputLower, inputUpper, outputLower, outputUpper) => {
     const INPUT_RANGE = inputUpper - inputLower;
     const OUTPUT_RANGE = outputUpper - outputLower;
@@ -35,13 +40,9 @@ export default function MagneticRounded({ children, bgColor, ...attributes }) {
   let timeline = useRef(null);
   let timeoutId = null;
 
-  let alphaBgColor = null;
-
   const device = useDetectDevice();
   // console.log(device);
-  if (bgColor) {
-    alphaBgColor = bgColor.replace(")", " / .8)");
-  }
+
   useGSAP(() => {
     timeline.current = gsap.timeline({ paused: true });
     timeline.current
@@ -83,7 +84,7 @@ export default function MagneticRounded({ children, bgColor, ...attributes }) {
       onMouseEnter={device === "desktop" ? manageMouseEnter : () => null}
       onMouseLeave={device === "desktop" ? manageMouseLeave : () => null}
       style={{
-        backgroundColor: bgColor ? alphaBgColor : null,
+        backgroundColor: bgColor ? bgColor : null,
         overflow: "hidden",
         x,
         y,
@@ -94,7 +95,7 @@ export default function MagneticRounded({ children, bgColor, ...attributes }) {
       <div
         ref={circle}
         style={{
-          backgroundColor: bgColor ? bgColor : "var(--clr-accent)",
+          backgroundColor: bgColorHover ? bgColorHover : "var(--clr-accent)",
         }}
         className={styles.circle}
       ></div>
