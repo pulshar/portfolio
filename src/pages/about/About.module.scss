@@ -55,7 +55,7 @@
       align-items: center;
       justify-content: center;
       &.alignStart {
-        align-items: start;
+        align-items: flex-start;
       }
     }
     svg {
@@ -161,7 +161,7 @@
       align-items: center;
       justify-content: center;
       &.alignStart {
-        align-items: start;
+        align-items: flex-start;
       }
     }
     svg {
@@ -296,7 +296,7 @@
   .imageContainer {
     position: relative;
     display: flex;
-    align-items: end;
+    align-items: flex-end;
     justify-content: end;
     background-color: var(--clr-text-20);
     // transform: all 0.2s;
@@ -381,7 +381,7 @@
   }
   .imageContainer {
     display: flex;
-    align-items: end;
+    align-items: flex-end;
     justify-content: center;
     background-color: var(--clr-text-20);
     // transform: all 0.2s;
@@ -431,7 +431,7 @@
   }
   .imageContainer {
     display: flex;
-    align-items: end;
+    align-items: flex-end;
     justify-content: center;
     background-color: var(--clr-text-20);
     // transform: all 0.2s;

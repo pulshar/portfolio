@@ -30,7 +30,7 @@
 
 .imageContainer {
   display: flex;
-  align-items: end;
+  align-items: flex-end;
   justify-content: end;
   background-color: var(--clr-text-20);
   // transform: all 0.2s;

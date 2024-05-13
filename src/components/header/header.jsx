@@ -29,8 +29,6 @@ export default function Header() {
   const textos = Object.values(navigationObject);
   const urls = Object.keys(navigationObject);
 
-  console.log(textos);
-  console.log(urls);
   const { pathname } = useLocation();
   const urlTo = pathname === "/" ? "home" : pathname.slice(1);
 
