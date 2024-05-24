@@ -1,0 +1,11 @@
+.exerciseWrapper {
+  grid-column: 1 / -1;
+  @media (min-width: 30em) {
+    grid-column: 2 / -2;
+  }
+  @media (min-width: 40em) {
+    grid-column: 1 / -1;
+    background-color: var(--clr-text-20);
+    padding-inline: var(--container-padding-inline);
+  }
+}

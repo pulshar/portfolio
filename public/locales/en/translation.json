@@ -3,6 +3,7 @@
     "home": "Home",
     "about": "About",
     "experience": "Experience",
+    "playground": "Playground",
     "contact": "Contact"
   },
   "footer": {
@@ -43,6 +44,11 @@
     "experience": {
       "mainTitle": "Two decades of experiences.",
       "description": "I've been working in the industry since 2002. This is a chronological summary of my experiences."
+    },
+    "playground": {
+      "mainTitle": "Experiments, concepts, ideas...",
+      "description": "Here I will be sharing some web experiments, concepts, ideas and layouts that break away from traditional design and showcase the latest in animation trends and techniques. Keep in mind that some of these examples are intended for devices with rollover or hover events, so they might not be effective for other devices.",
+      "btnText": "Back to List"
     },
     "contact": {
       "mainTitle1": "Let's start",

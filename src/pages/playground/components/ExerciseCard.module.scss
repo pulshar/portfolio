@@ -1,0 +1,48 @@
+.exerciseCard {
+  .imageWrapper {
+    // border: 1px solid var(--clr-text-20);
+    background-color: var(--clr-text-20);
+    overflow: hidden;
+    aspect-ratio: 14/9;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    img {
+      filter: grayscale(0);
+      transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1),
+        filter 1s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    &:hover {
+      img {
+        transform: scale(1.05);
+        filter: grayscale(1);
+      }
+    }
+  }
+  .title {
+    margin: 0.5rem 0 0.5rem;
+    border-bottom: 1px solid var(--clr-text-20);
+    h3 {
+      font-size: clamp(1.5rem, 1.3005rem + 0.6383vw, 1.875rem);
+      margin-bottom: 0.5rem;
+      font-weight: 400;
+    }
+  }
+  .category {
+    display: inline-block;
+    color: var(--clr-text-70);
+
+    // color: var(--clr-bg);
+    // background-color: var(--clr-text-100);
+    // margin-top: 0.5rem;
+    // padding: 2px 8px;
+    // border-radius: 16px;
+  }
+  p,
+  span {
+    // font-size: 0.9rem;
+    font-size: 1rem;
+    pointer-events: none;
+  }
+}

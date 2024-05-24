@@ -9,17 +9,21 @@ import { Routes, Route, useLocation } from "react-router-dom";
 
 import { useEffect } from "react";
 
-import Header from "../header/header";
-import HomePage from "../../pages/home/Home";
-import AboutPage from "../../pages/about/About";
-import ExperiencePage from "../../pages/experience/Experience";
-import ContactPage from "../../pages/contact/Contact";
-import NotFoundPage from "../../pages/notFound/NotFound";
-
 import { AnimatePresence } from "framer-motion";
 import useScreenSize from "../../hooks/useScreenSize";
 import ScrollContextProvider from "../../contexts/scrollContext";
 import NetworkStatus from "../networkStatus/NetworkStatus";
+
+//pages
+import Header from "../header/header";
+import HomePage from "../../pages/home/Home";
+import AboutPage from "../../pages/about/About";
+import ExperiencePage from "../../pages/experience/Experience";
+import PlaygroundPage from "../../pages/playground/Playground";
+import ExercisesList from "../../pages/playground/components/ExercisesList";
+import ExerciseView from "../../pages/playground/components/ExerciseView";
+import ContactPage from "../../pages/contact/Contact";
+import NotFoundPage from "../../pages/notFound/NotFound";
 
 export default function Layout() {
   const location = useLocation();
@@ -43,9 +47,14 @@ export default function Layout() {
         <AnimatePresence mode="wait" initial="false">
           <Routes location={location} key={location.pathname}>
             <Route index element={<HomePage />} />
-            <Route path="/about" element={<AboutPage />} />
-            <Route path="/experience" element={<ExperiencePage />} />
-            <Route path="/contact" element={<ContactPage />} />
+            <Route path="about" element={<AboutPage />} />
+            <Route path="experience" element={<ExperiencePage />} />
+            <Route path="contact" element={<ContactPage />} />
+            <Route path="playground" element={<PlaygroundPage />}>
+              <Route index element={<ExercisesList />} />
+              <Route path=":itemId" element={<ExerciseView />} />
+            </Route>
+
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </AnimatePresence>

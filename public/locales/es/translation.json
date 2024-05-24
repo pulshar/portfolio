@@ -3,6 +3,7 @@
     "home": "Inicio",
     "about": "Sobre mi",
     "experience": "Experiencia",
+    "playground": "Playground",
     "contact": "Contacto"
   },
   "footer": {
@@ -43,6 +44,11 @@
     "experience": {
       "mainTitle": "Dos décadas de experiencias.",
       "description": "Esp I've been working in the industry since 2010. This is a chronological summary of my experiences."
+    },
+    "playground": {
+      "mainTitle": "Experimentos, conceptos, ideas...",
+      "description": "Aquí iré compartiendo algunos experimentos web, conceptos e ideas que se  alejan del diseño tradicional y muestran lo último en tendencias y técnicas de animación. Ten en cuenta que algunos de estos ejemplos están pensados para dispositivos con eventos de rollover o hover, por lo que en otros dispositivos podrían no resultar efectivos.",
+      "btnText": "Volver al listado"
     },
     "contact": {
       "mainTitle1": "Empecemos",

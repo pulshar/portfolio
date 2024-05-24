@@ -1,0 +1,157 @@
+.exerciseWrapper {
+  grid-column: 1 / -1;
+  @media (min-width: 30em) {
+    grid-column: 2 / -2;
+  }
+  @media (min-width: 40em) {
+    grid-column: 1 / -1;
+    background-color: var(--clr-text-20);
+    padding-block: clamp(6rem, 4.8571rem + 5.7143vw, 10rem);
+    padding-inline: var(--container-padding-inline);
+  }
+
+  .wrapper {
+    width: 100%;
+    .message-inbox {
+      --padding: 1rem;
+      --b-radius: 0.6rem;
+      background-color: var(--clr-bg-solid);
+      @media (min-width: 40em) {
+        background-color: var(--clr-bg);
+      }
+      border-radius: var(--b-radius);
+      margin-inline: auto;
+      max-width: 40rem;
+
+      box-shadow: 0 5px 10px -1px rgba(4, 23, 36, 0.15);
+      .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: var(--padding) calc(var(--padding) * 1.5);
+        border-bottom: 1px solid var(--clr-text-10);
+
+        .l-side {
+          display: flex;
+          gap: 0.65rem;
+          align-items: center;
+        }
+        .r-side {
+          display: flex;
+          gap: 0.65rem;
+          align-items: center;
+        }
+        .notif-label {
+          /* position: absolute;
+        top: -2px;
+        left: 20px; */
+          width: 32px;
+          height: 20px;
+          background-color: var(--clr-brand);
+          color: white;
+          border-radius: 9999px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          z-index: 1;
+          span {
+            text-rendering: optimizeLegibility;
+            font-size: 12px;
+            font-weight: bold;
+          }
+        }
+        .btn {
+          padding: 0.35rem;
+          border-radius: calc(var(--b-radius) / 2);
+          opacity: 0.8;
+          transition: background-color 0.2s, opacity 0.2s;
+          cursor: pointer;
+          &.disabled {
+            opacity: 0.25;
+            pointer-events: none;
+          }
+          &:hover {
+            background-color: var(--clr-text-10);
+            opacity: 1;
+          }
+          &:active {
+            scale: 0.92;
+          }
+        }
+      }
+      .message-list {
+        list-style: none;
+        padding: calc(var(--padding) / 1.5) var(--padding);
+
+        min-height: 6.85rem;
+        max-height: 28.25rem;
+        overflow-y: scroll;
+        @media (min-width: 768px) {
+          -ms-overflow-style: none; // IE and Edge
+          scrollbar-width: none; // Firefox
+          &::-webkit-scrollbar {
+            display: none;
+          }
+        }
+        .message-container {
+          padding-block: 0.15rem;
+        }
+        .message-item {
+          padding: var(--padding);
+          border-radius: calc(var(--b-radius) / 2);
+          transition: background-color 0.15s;
+          cursor: pointer;
+          &:hover {
+            background-color: var(--clr-text-10);
+          }
+          &.active {
+            background-color: var(--clr-brand);
+            color: #fff;
+          }
+          .title {
+            font-weight: bold;
+          }
+          .subtitle {
+            opacity: 0.8;
+            font-size: 0.9rem;
+          }
+        }
+        .no-messages {
+          padding-block: 1.675rem;
+          text-align: center;
+          & span {
+            font-weight: bold;
+          }
+        }
+      }
+    }
+  }
+}
+/* .message-list {
+  --scrollbar-color-thumb: var(--clr-text-20);
+  --scrollbar-color-track: var(--clr-bg);
+  --scrollbar-width: thin;
+  --scrollbar-width-legacy: 10px;
+}
+
+// Modern browsers with `scrollbar-*` support
+@supports (scrollbar-width: auto) {
+  .message-list {
+    scrollbar-color: var(--scrollbar-color-thumb) var(--scrollbar-color-track);
+    scrollbar-width: var(--scrollbar-width);
+  }
+}
+
+// Legacy browsers with `::-webkit-scrollbar-*` support
+@supports selector(::-webkit-scrollbar) {
+  .message-list::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-color-thumb);
+  }
+  .message-list::-webkit-scrollbar-track {
+    background: var(--scrollbar-color-track);
+  }
+  .message-list::-webkit-scrollbar {
+    max-width: var(--scrollbar-width-legacy);
+    max-height: var(--scrollbar-width-legacy);
+  }
+} */

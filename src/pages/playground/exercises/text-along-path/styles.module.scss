@@ -1,0 +1,29 @@
+.exerciseWrapper {
+  position: relative;
+  grid-column: 1 / -1;
+
+  background-color: var(--clr-text-20);
+  // background: var(--clr-text-20);
+  // background: linear-gradient(
+  //   to bottom,
+  //   var(--clr-text-20) 0%,
+  //   var(--clr-bg) 85%
+  // );
+  .topDiv {
+    height: 30vh;
+  }
+  .bottomDiv {
+    height: 30vh;
+  }
+  .container {
+    .svg {
+      width: 100%;
+    }
+    .text {
+      fill: var(--clr-text-100);
+      font-weight: 700;
+      font-size: 12px;
+      // text-transform: uppercase;
+    }
+  }
+}

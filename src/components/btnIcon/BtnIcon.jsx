@@ -12,7 +12,7 @@ export default function BtnIcon({ isOpen, setIsOpen }) {
   return (
     <motion.button
       ref={ref}
-      whileHover={{ scale: 1.25 }}
+      whileHover={{ scale: 1.3 }}
       whileTap={{ scale: 1.2 }}
       transition={{ type: "spring", stiffness: 600, damping: 20 }}
       className={styles.btnPop}

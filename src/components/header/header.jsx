@@ -24,13 +24,18 @@ export default function Header() {
 
   const { scroll } = useScrollContext();
   const navigationObject = t("navigation");
-  // const textos = Object.values(navigationObject).splice(1);
-  // const urls = Object.keys(navigationObject).splice(1);
-  const textos = Object.values(navigationObject);
-  const urls = Object.keys(navigationObject);
+  const textos = Object.values(navigationObject).splice(1);
+  const urls = Object.keys(navigationObject).splice(1);
+  // const textos = Object.values(navigationObject);
+  // const urls = Object.keys(navigationObject);
 
   const { pathname } = useLocation();
-  const urlTo = pathname === "/" ? "home" : pathname.slice(1);
+  const urlTo =
+    pathname === "/"
+      ? "home"
+      : pathname.startsWith("/playground")
+      ? "playground"
+      : pathname.slice(1);
 
   const buttonNav = useRef(null);
 

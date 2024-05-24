@@ -7,7 +7,9 @@ export default function LinkItem({ data, url }) {
   const { title, index } = data;
   const href = url === "home" ? "" : url;
   const { pathname } = useLocation();
-  const isActive = pathname.slice(1) === href;
+  const isActive =
+    pathname.slice(1) === href ||
+    (url === "playground" && pathname.startsWith("/playground"));
 
   return (
     <motion.div

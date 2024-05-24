@@ -1,0 +1,37 @@
+.exerciseWrapper {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding-block: clamp(6rem, 4.8571rem + 5.7143vw, 10rem);
+  background-color: var(--clr-text-20);
+  // background: var(--clr-text-20);
+  // background: linear-gradient(
+  //   to bottom,
+  //   var(--clr-text-20) 0%,
+  //   var(--clr-bg) 85%
+  // );
+  .container {
+    display: flex;
+    svg {
+      height: clamp(1.5rem, 0.3393rem + 5.8036vw, 3.125rem);
+      padding: clamp(1.5rem, 0.3393rem + 5.8036vw, 3.125rem);
+      fill: var(--clr-text-100);
+      transition: fill 0.2s;
+      cursor: pointer;
+      overflow: unset;
+      box-sizing: unset;
+      &:hover {
+        fill: var(--clr-brand);
+      }
+    }
+  }
+  p {
+    color: var(--clr-text-40);
+    font-weight: 500;
+    font-size: 0.875rem;
+    // font-family: var(--custom-font);
+    text-transform: uppercase;
+  }
+}
