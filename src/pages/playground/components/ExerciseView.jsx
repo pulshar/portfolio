@@ -3,6 +3,7 @@ import styles from "./exerciseView.module.scss";
 
 import { Link, useParams, useNavigate } from "react-router-dom";
 import useTranslations from "../../../hooks/useTranslations";
+import { exercisesData } from "../data/exercises.js";
 import { ArrowLeft } from "lucide-react";
 import LoaderSpinner from "../../../components/loaderSpinner/loaderSpinner";
 import { AnimatePresence } from "framer-motion";
@@ -12,6 +13,9 @@ const TextAlongPath = lazy(() => import("../exercises/text-along-path"));
 const PerspectiveText = lazy(() => import("../exercises/perspective-text"));
 const CardsParallax = lazy(() => import("../exercises/cards-parallax"));
 const AnimatedList = lazy(() => import("../exercises/animated-list"));
+const StepWizard = lazy(() => import("../exercises/animated-step-wizard"));
+const ReorderableList = lazy(() => import("../exercises/reorderable-list"));
+const Perspective3D = lazy(() => import("../exercises/perspective-3d"));
 
 const components = {
   MagneticButton: MagneticButton,
@@ -20,11 +24,14 @@ const components = {
   PerspectiveText: PerspectiveText,
   CardsParallax: CardsParallax,
   AnimatedList: AnimatedList,
+  StepWizard: StepWizard,
+  ReorderableList: ReorderableList,
+  Perspective3D: Perspective3D,
 };
 
 export default function ExerciseView() {
   const { t, i18n } = useTranslations();
-  const currentLang = i18n.language;
+  const currentLang = i18n.language.slice(0, 2);
   const navigate = useNavigate();
   const { itemId } = useParams();
 
@@ -33,26 +40,11 @@ export default function ExerciseView() {
   useEffect(() => {
     // If you're using Create React App and the file is in the public folder
     if (currentLang) {
-      fetch("/data/exercises.json")
-        .then((response) => {
-          if (!response.ok) {
-            throw new Error("Network response was not ok");
-          }
-          return response.json();
-        })
-        .then((data) =>
-          setExercise(
-            data[currentLang].exercises.find(
-              (exercise) => exercise.id === itemId
-            )
-          )
+      setExercise(
+        exercisesData[currentLang].exercises.find(
+          (exercise) => exercise.id === itemId
         )
-        .catch((error) =>
-          console.error(
-            "There has been a problem with your fetch operation:",
-            error
-          )
-        );
+      );
     }
   }, [currentLang, itemId]);
 

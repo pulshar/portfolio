@@ -1,4 +1,3 @@
-/* eslint-disable react/display-name */
 import { motion } from "framer-motion";
 import styles from "./styles.module.scss";
 import { useEffect } from "react";

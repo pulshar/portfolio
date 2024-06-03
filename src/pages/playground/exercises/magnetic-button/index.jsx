@@ -2,16 +2,10 @@ import styles from "./styles.module.scss";
 
 import FramerMagnetic from "./components/framer";
 import GsapMagnetic from "./components/gsap";
-import { motion } from "framer-motion";
 
 export default function MagneticButton() {
   return (
-    <motion.div
-      className={styles.exerciseWrapper}
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0 }}
-    >
+    <div className={styles.exerciseWrapper}>
       <p>GSAP</p>
       <div className={styles.container}>
         <GsapMagnetic>
@@ -64,6 +58,6 @@ export default function MagneticButton() {
           </svg>
         </FramerMagnetic>
       </div>
-    </motion.div>
+    </div>
   );
 }

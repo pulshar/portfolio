@@ -17,10 +17,11 @@ import MagneticRounded from "../common/magneticItem/MagneticRounded";
 import ThemeToggle from "./themeToggle/ThemeToggle";
 import { useScrollContext } from "../../contexts/scrollContext";
 import LetterLogo from "../../assets/svg/Letter";
+import useScreenSize from "../../hooks/useScreenSize";
 
 export default function Header() {
   const { t, i18n } = useTranslations();
-  const currentLang = i18n.language;
+  const currentLang = i18n.language.slice(0, 2);
 
   const { scroll } = useScrollContext();
   const navigationObject = t("navigation");
@@ -42,6 +43,7 @@ export default function Header() {
   const [isActive, setIsActive] = useState(false);
   const body = document.querySelector("body");
 
+  const { width } = useScreenSize();
   const openSideNav = () => {
     body.classList.add("noScroll", "opacity");
     if (scroll.current) {
@@ -124,8 +126,20 @@ export default function Header() {
   });
 
   useEffect(() => {
+    //hack firefox
+    if (width >= 960) {
+      gsap.to(buttonNav.current, {
+        scale: 0,
+        opacity: 0,
+        duration: 0.6,
+        delay: 0.9,
+        ease: "back.inOut(3)",
+      });
+    }
+
+    //
     if (isActive) closeSideNav();
-  }, [pathname]);
+  }, [pathname, width]);
 
   return (
     <>

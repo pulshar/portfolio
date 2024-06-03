@@ -1,0 +1,40 @@
+.exerciseWrapper {
+  grid-column: 1 / -1;
+  @media (min-width: 30em) {
+    grid-column: 2 / -2;
+  }
+  @media (min-width: 40em) {
+    grid-column: 1 / -1;
+    background-color: var(--clr-text-20);
+    padding-block: clamp(6rem, 4.8571rem + 5.7143vw, 10rem);
+    padding-inline: var(--container-padding-inline);
+  }
+  .wrapper {
+    width: 100%;
+    .listBg {
+      --padding: 1rem;
+      --b-radius: 0.6rem;
+      background-color: var(--clr-bg-solid);
+      @media (min-width: 40em) {
+        background-color: var(--clr-bg);
+      }
+      border-radius: var(--b-radius);
+      margin-inline: auto;
+      max-width: 40rem;
+
+      box-shadow: 0 5px 10px -1px rgba(4, 23, 36, 0.15);
+      .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: var(--padding) calc(var(--padding) * 1.5);
+        border-bottom: 1px solid var(--clr-text-10);
+      }
+      .list {
+        list-style: none;
+        padding: var(--padding);
+        overflow: hidden;
+      }
+    }
+  }
+}

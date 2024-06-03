@@ -28,12 +28,7 @@ export default function MaskCursor() {
   const { x, y } = position;
 
   return (
-    <motion.div
-      className={styles.exerciseWrapper}
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0 }}
-    >
+    <div className={styles.exerciseWrapper}>
       <div
         ref={ref}
         className={styles.container}
@@ -70,6 +65,6 @@ export default function MaskCursor() {
           </p>
         </div>
       </div>
-    </motion.div>
+    </div>
   );
 }

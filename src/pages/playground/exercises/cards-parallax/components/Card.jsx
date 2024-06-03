@@ -39,7 +39,10 @@ const Card = ({
 
           <div className={styles.imageContainer}>
             <motion.div className={styles.inner} style={{ scale: imageScale }}>
-              <img src={`/images/exercises/card-images/${src}`} alt="image" />
+              <img
+                src={`/images/exercises/demos-images/cards/${src}`}
+                alt="image"
+              />
             </motion.div>
           </div>
         </div>

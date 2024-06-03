@@ -18,11 +18,12 @@ import CustomCursor from "../../components/common/customCursor/CustomCursor";
 
 // import experience from "../../data/experience.json";
 import MouseOverGallery from "./gallery/mouseOverGallery";
+import { experienceData } from "./data/experience";
 
 export default function ExperiencePage() {
   const { t, i18n } = useTranslations();
 
-  const currentLang = i18n.language;
+  const currentLang = i18n.language.slice(0, 2);
   const [jobs, setJobs] = useState([]);
   const [customcursor, setCustomcursor] = useState({ active: false });
   const firstRender = useRef(true);
@@ -39,22 +40,8 @@ export default function ExperiencePage() {
     setActiveSlide(index);
   };
   useEffect(() => {
-    // If you're using Create React App and the file is in the public folder
     if (currentLang) {
-      fetch("/data/experience.json")
-        .then((response) => {
-          if (!response.ok) {
-            throw new Error("Network response was not ok");
-          }
-          return response.json();
-        })
-        .then((data) => setJobs(data[currentLang].jobs))
-        .catch((error) =>
-          console.error(
-            "There has been a problem with your fetch operation:",
-            error
-          )
-        );
+      setJobs(experienceData[currentLang].jobs);
     }
   }, [currentLang]);
 

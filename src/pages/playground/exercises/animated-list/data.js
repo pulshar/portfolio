@@ -6,7 +6,7 @@ export const dummyData = [
   },
   {
     id: 2,
-    title: "Marketing Strategy Discussion",
+    title: "Marketing Strategy",
     subtitle: "Agenda and key points for review",
   },
   {
@@ -27,7 +27,7 @@ export const dummyData = [
   {
     id: 6,
     title: "Implementation Plan Review",
-    subtitle: "Addressing key concerns and adjustments",
+    subtitle: "Addressing key concerns",
   },
   {
     id: 7,
@@ -37,6 +37,6 @@ export const dummyData = [
   {
     id: 8,
     title: "Travel Adventure",
-    subtitle: "Follow along our journey and experiences",
+    subtitle: "Journey and experiences",
   },
 ];

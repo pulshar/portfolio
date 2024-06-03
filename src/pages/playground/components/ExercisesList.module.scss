@@ -1,4 +1,5 @@
 .categoryButtons {
+  min-height: 50px;
   grid-column: 1 / -1;
   @media (min-width: 30em) {
     grid-column: 2 / -2;
@@ -97,11 +98,13 @@
     }
   }
 }
-.exercisesGrid {
+.gridWrapper {
   grid-column: 1 / -1;
   @media (min-width: 30em) {
     grid-column: 2 / -2;
   }
+}
+.exercisesGrid {
   display: grid;
   grid-template-columns: repeat(
     auto-fit,

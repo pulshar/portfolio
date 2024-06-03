@@ -70,7 +70,6 @@
   flex-direction: column;
   gap: 1vw;
   white-space: nowrap;
-  mix-blend-mode: luminosity;
 }
 
 .gallery .galleryWrapper .column .imageContainer {
@@ -92,7 +91,7 @@
   right: 0;
   bottom: 0;
   color: transparent;
-  opacity: 0.9;
+  opacity: 0.85;
 }
 
 .gallery .galleryWrapper .column:first-of-type {

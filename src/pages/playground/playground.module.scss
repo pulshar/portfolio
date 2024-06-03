@@ -9,6 +9,8 @@
     @media (min-width: 48em) {
       grid-column: 3 / -1;
     }
+    position: relative;
+    z-index: 1;
   }
   .textContainer {
     grid-column: 1 / -1;

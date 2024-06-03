@@ -56,7 +56,7 @@ export default function Item({ title, subtitle, link, src, kb }) {
             }
           >
             <CircleButton ref={circleBtn} />
-            <img src={`images/${src}`} />
+            <img src={`images/${src}`} alt={title} />
           </div>
         </div>
         <div className={styles.title}>

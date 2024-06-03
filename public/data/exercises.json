@@ -48,6 +48,14 @@
         "src": "animated-list.jpg",
         "category": "transition",
         "component": "AnimatedList"
+      },
+      {
+        "id": "animated-step-wizard",
+        "title": "Multistep wizard",
+        "description": "Multistep wizard con pequeñas animaciones para los distintos estados del proceso.",
+        "src": "multistep-wizard.jpg",
+        "category": "transition",
+        "component": "StepWizard"
       }
     ]
   },
@@ -100,6 +108,14 @@
         "src": "animated-list.jpg",
         "category": "transition",
         "component": "AnimatedList"
+      },
+      {
+        "id": "animated-step-wizard",
+        "title": "Multistep wizard",
+        "description": "Modern animated multistep wizard powered by Framer Motion.",
+        "src": "multistep-wizard.jpg",
+        "category": "transition",
+        "component": "StepWizard"
       }
     ]
   }

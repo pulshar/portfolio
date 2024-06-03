@@ -21,7 +21,7 @@ export default function ContactPage() {
             <div className={styles.title}>
               <span>
                 <div className={styles.imageContainer}>
-                  <img alt="image" src={avatar} />
+                  <img alt="My Avatar" width={130} height={130} src={avatar} />
                 </div>
                 <h1>{t("page.contact.mainTitle1")}</h1>
               </span>

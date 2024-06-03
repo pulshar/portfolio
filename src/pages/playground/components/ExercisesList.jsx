@@ -5,6 +5,7 @@ import useTranslations from "../../../hooks/useTranslations";
 
 import ExerciseCard from "./ExerciseCard";
 import styles from "./ExercisesList.module.scss";
+import { exercisesData } from "../data/exercises.js";
 import { useSearchParams } from "react-router-dom";
 
 const scaleAnimation = {
@@ -25,8 +26,7 @@ const scaleAnimation = {
 
 export default function ExercisesList() {
   const { i18n } = useTranslations();
-
-  const currentLang = i18n.language;
+  const currentLang = i18n.language.slice(0, 2);
   const [exercises, setExercises] = useState([]);
   const [filteredExercises, setFilteredExercises] = useState([]);
   const [filters, setFilters] = useState([]);
@@ -54,20 +54,35 @@ export default function ExercisesList() {
   const manageCursor = (x, y) => {
     moveItems(x, y);
   };
-
-  const handleFilter = (filter) => {
-    if (filter) {
-      const filteredExercises = exercises.filter(
-        (exercise) => exercise.category === filter.toLowerCase()
-      );
-      setSearchParams({ type: filter });
-      setFilteredExercises(filteredExercises);
-      return;
-    }
-    setSearchParams({});
-    setFilteredExercises(exercises);
+  const goToTop = () => {
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    });
   };
-
+  const handleFilter = (filter, e) => {
+    e.target.closest("button").classList.add(styles.active);
+    const showExercises = () => {
+      if (filter) {
+        const filteredExercises = exercises.filter(
+          (exercise) => exercise.category === filter.toLowerCase()
+        );
+        setSearchParams({ type: filter });
+        setFilteredExercises(filteredExercises);
+        return;
+      }
+      setSearchParams({});
+      setFilteredExercises(exercises);
+    };
+    if (window.scrollY > 0) {
+      goToTop();
+      setTimeout(() => {
+        showExercises();
+      }, 300);
+    } else {
+      showExercises();
+    }
+  };
   const countDuplicates = (arr) => {
     const counts = {};
 
@@ -105,47 +120,28 @@ export default function ExercisesList() {
   useEffect(() => {
     // If you're using Create React App and the file is in the public folder
     if (currentLang) {
-      fetch("/data/exercises.json")
-        .then((response) => {
-          if (!response.ok) {
-            throw new Error("Network response was not ok");
-          }
-          return response.json();
-        })
-        .then((data) => {
-          const origArray = data[currentLang].exercises;
-          const sortedByName = [...origArray].sort((a, b) =>
-            a.title.localeCompare(b.title)
-          );
-          setExercises(sortedByName);
-          if (filterParams) {
-            setFilteredExercises(
-              sortedByName.filter(
-                (exercise) => exercise.category === filterParams.toLowerCase()
-              )
-            );
-          } else {
-            setFilteredExercises(sortedByName);
-          }
-
-          const noDuplicateFilters = sortedByName.reduce(
-            (accumulator, item) => {
-              if (!accumulator.includes(item.category)) {
-                accumulator.push(item.category);
-              }
-              return accumulator;
-            },
-            []
-          );
-          setFilters(noDuplicateFilters);
-          setNumOfCategories(countDuplicates(sortedByName));
-        })
-        .catch((error) =>
-          console.error(
-            "There has been a problem with your fetch operation:",
-            error
+      const origArray = exercisesData[currentLang].exercises;
+      const sortedByName = [...origArray].sort((a, b) =>
+        a.title.localeCompare(b.title)
+      );
+      setExercises(sortedByName);
+      if (filterParams) {
+        setFilteredExercises(
+          sortedByName.filter(
+            (exercise) => exercise.category === filterParams.toLowerCase()
           )
         );
+      } else {
+        setFilteredExercises(sortedByName);
+      }
+      const noDuplicateFilters = sortedByName.reduce((accumulator, item) => {
+        if (!accumulator.includes(item.category)) {
+          accumulator.push(item.category);
+        }
+        return accumulator;
+      }, []);
+      setFilters(noDuplicateFilters);
+      setNumOfCategories(countDuplicates(sortedByName));
     }
   }, [currentLang, filterParams]);
 
@@ -153,7 +149,7 @@ export default function ExercisesList() {
     <>
       <div className={styles.categoryButtons}>
         <button
-          onClick={() => handleFilter()}
+          onClick={(e) => handleFilter(null, e)}
           className={`${styles.btn} ${
             filterParams === null ? styles.active : ""
           }`}
@@ -168,7 +164,7 @@ export default function ExercisesList() {
           filters.map((filter, index) => (
             <button
               key={index}
-              onClick={() => handleFilter(filter)}
+              onClick={(e) => handleFilter(filter, e)}
               className={`${styles.btn} ${
                 filterParams === filter ? styles.active : ""
               }`}
@@ -184,43 +180,45 @@ export default function ExercisesList() {
             </button>
           ))}
       </div>
-      <LayoutGroup>
-        <ul
-          className={styles.exercisesGrid}
-          onMouseMove={(e) => {
-            moveItems(e.clientX, e.clientY);
-          }}
-          onMouseEnter={(e) => manageCursor(e.clientX, e.clientY)}
-          onMouseLeave={(e) => manageCursor(e.clientX, e.clientY)}
-        >
-          <motion.div
-            ref={cursor}
-            className={styles.cursor}
-            variants={scaleAnimation}
-            initial="initial"
-            animate={isHovered ? "enter" : "closed"}
-          ></motion.div>
-          <motion.div
-            ref={cursorLabel}
-            className={styles.cursorLabel}
-            variants={scaleAnimation}
-            initial="initial"
-            animate={isHovered ? "enter" : "closed"}
-          >
-            {currentLang === "es" ? "Ver" : "View"}
-          </motion.div>
-          <AnimatePresence>
-            {filteredExercises.length > 0 &&
-              filteredExercises.map((exercise) => (
-                <ExerciseCard
-                  key={exercise.id}
-                  data={exercise}
-                  setIsHovered={setIsHovered}
-                />
-              ))}
-          </AnimatePresence>
+      <motion.div
+        ref={cursor}
+        className={styles.cursor}
+        variants={scaleAnimation}
+        initial="initial"
+        animate={isHovered ? "enter" : "closed"}
+      ></motion.div>
+      <motion.div
+        ref={cursorLabel}
+        className={styles.cursorLabel}
+        variants={scaleAnimation}
+        initial="initial"
+        animate={isHovered ? "enter" : "closed"}
+      >
+        {currentLang === "es" ? "Ver" : "View"}
+      </motion.div>
+      <div
+        className={styles.gridWrapper}
+        onMouseMove={(e) => {
+          moveItems(e.clientX, e.clientY);
+        }}
+        onMouseEnter={(e) => manageCursor(e.clientX, e.clientY)}
+        onMouseLeave={(e) => manageCursor(e.clientX, e.clientY)}
+      >
+        <ul className={styles.exercisesGrid}>
+          <LayoutGroup>
+            <AnimatePresence>
+              {filteredExercises.length > 0 &&
+                filteredExercises.map((exercise) => (
+                  <ExerciseCard
+                    key={exercise.id}
+                    data={exercise}
+                    setIsHovered={setIsHovered}
+                  />
+                ))}
+            </AnimatePresence>
+          </LayoutGroup>
         </ul>
-      </LayoutGroup>
+      </div>
     </>
   );
 }

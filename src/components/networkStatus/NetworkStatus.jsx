@@ -10,7 +10,7 @@ export default function NetworkStatus() {
   const [message, setMessage] = useState({ msg: "", show: false });
 
   const { i18n } = useTranslations();
-  const currentLang = i18n.language;
+  const currentLang = i18n.language.slice(0, 2);
 
   useLayoutEffect(() => {
     if (firstUpdate.current) {

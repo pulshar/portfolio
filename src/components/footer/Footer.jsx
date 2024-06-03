@@ -45,6 +45,8 @@ export default function Footer() {
                 <motion.img
                   style={{ y: yAvatar, filter: filterAvatar }}
                   alt="My Avatar"
+                  width={130}
+                  height={130}
                   src={avatar}
                 />
               </div>

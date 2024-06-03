@@ -9,6 +9,8 @@
   }
 }
 .textContainer {
+  position: relative;
+  z-index: 1;
   grid-column: 1 / -1;
   // margin-top: 3rem;
   margin-bottom: clamp(4rem, 1.5rem + 5vw, 6rem);

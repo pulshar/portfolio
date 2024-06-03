@@ -1,20 +1,21 @@
 import { useEffect, useRef, useState } from "react";
 import styles from "./styles.module.scss";
 import { useTransform, useScroll, motion } from "framer-motion";
+import Image from "../common/image/Image";
 
 const images = [
-  "01.png",
-  "02.png",
-  "03.png",
-  "04.png",
-  "05.png",
-  "06.png",
-  "07.png",
-  "08.png",
-  "09.png",
-  "010.png",
-  "011.png",
-  "012.png",
+  "01",
+  "02",
+  "03",
+  "04",
+  "05",
+  "06",
+  "07",
+  "08",
+  "09",
+  "010",
+  "011",
+  "012",
 ];
 
 export default function ParallaxImages() {
@@ -59,15 +60,14 @@ export default function ParallaxImages() {
 const Column = ({ images, y }) => {
   return (
     <motion.div className={styles.column} style={{ y }}>
-      {/* <motion.div className={styles.column}> */}
       {images.map((src, i) => {
         return (
           <div key={i} className={styles.imageContainer}>
-            <img
-              src={`/images/gallery/${src}`}
-              // src={`/images/${src}?${new Date().getTime()}`}
-              alt="image"
-            />
+            <Image
+              src={`/images/gallery/${src}.avif`}
+              fallback={`/images/gallery/${src}.png`}
+              alt="Gallery image"
+            ></Image>
           </div>
         );
       })}

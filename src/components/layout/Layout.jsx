@@ -1,11 +1,5 @@
 import { Routes, Route, useLocation } from "react-router-dom";
-// import { lazy } from "react";
-
-// const Header = lazy(() => import("../header/header"));
-// const HomePage = lazy(() => import("../../pages/home/Home"));
-// const AboutPage = lazy(() => import("../../pages/about/About"));
-// const ContactPage = lazy(() => import("../../pages/contact/Contact"));
-// const NotFoundPage = lazy(() => import("../../pages/notFound/NotFound"));
+import { lazy } from "react";
 
 import { useEffect } from "react";
 
@@ -15,15 +9,29 @@ import ScrollContextProvider from "../../contexts/scrollContext";
 import NetworkStatus from "../networkStatus/NetworkStatus";
 
 //pages
-import Header from "../header/header";
-import HomePage from "../../pages/home/Home";
-import AboutPage from "../../pages/about/About";
-import ExperiencePage from "../../pages/experience/Experience";
-import PlaygroundPage from "../../pages/playground/Playground";
-import ExercisesList from "../../pages/playground/components/ExercisesList";
-import ExerciseView from "../../pages/playground/components/ExerciseView";
-import ContactPage from "../../pages/contact/Contact";
-import NotFoundPage from "../../pages/notFound/NotFound";
+// import Header from "../header/header";
+// import HomePage from "../../pages/home/Home";
+// import AboutPage from "../../pages/about/About";
+// import ExperiencePage from "../../pages/experience/Experience";
+// import PlaygroundPage from "../../pages/playground/Playground";
+// import ExercisesList from "../../pages/playground/components/ExercisesList";
+// import ExerciseView from "../../pages/playground/components/ExerciseView";
+// import ContactPage from "../../pages/contact/Contact";
+// import NotFoundPage from "../../pages/notFound/NotFound";
+
+const Header = lazy(() => import("../header/header"));
+const HomePage = lazy(() => import("../../pages/home/Home"));
+const AboutPage = lazy(() => import("../../pages/about/About"));
+const ExperiencePage = lazy(() => import("../../pages/experience/Experience"));
+const PlaygroundPage = lazy(() => import("../../pages/playground/Playground"));
+const ExercisesList = lazy(() =>
+  import("../../pages/playground/components/ExercisesList")
+);
+const ExerciseView = lazy(() =>
+  import("../../pages/playground/components/ExerciseView")
+);
+const ContactPage = lazy(() => import("../../pages/contact/Contact"));
+const NotFoundPage = lazy(() => import("../../pages/notFound/NotFound"));
 
 export default function Layout() {
   const location = useLocation();

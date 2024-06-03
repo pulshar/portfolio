@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { useScroll, motion } from "framer-motion";
+import { useScroll } from "framer-motion";
 import styles from "./styles.module.scss";
 
 export default function TextAlongPath() {
@@ -19,12 +19,7 @@ export default function TextAlongPath() {
   }, []);
 
   return (
-    <motion.div
-      className={styles.exerciseWrapper}
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0 }}
-    >
+    <div className={styles.exerciseWrapper}>
       <div className={styles.topDiv} />
       <div className={styles.container} ref={container}>
         <svg className={styles.svg} viewBox="0 0 250 90">
@@ -50,6 +45,6 @@ export default function TextAlongPath() {
         </svg>
       </div>
       <div className={styles.bottomDiv} />
-    </motion.div>
+    </div>
   );
 }
