@@ -16,7 +16,6 @@ import usePreviousValue from "../../hooks/usePreviousValue";
 
 import CustomCursor from "../../components/common/customCursor/CustomCursor";
 
-// import experience from "../../data/experience.json";
 import MouseOverGallery from "./gallery/mouseOverGallery";
 import { experienceData } from "./data/experience";
 

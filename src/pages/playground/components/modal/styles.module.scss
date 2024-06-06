@@ -1,0 +1,57 @@
+.modalContainer {
+  width: 380px;
+  height: 244px;
+  position: absolute;
+  background-color: var(--clr-bg);
+  overflow: hidden;
+  pointer-events: none;
+  // border-radius: 0.6rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+
+.modalSlider {
+  height: 100%;
+  width: 100%;
+  position: absolute;
+  transition: top 0.5s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.modal {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.85;
+}
+
+.modal img {
+  width: 380px;
+  height: auto;
+}
+
+.cursor,
+.cursorLabel {
+  width: clamp(5.625rem, 4.7321rem + 4.4643vw, 8.75rem);
+  height: clamp(5.625rem, 4.7321rem + 4.4643vw, 8.75rem);
+  font-family: var(--custom-font);
+  font-size: 1rem;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  background-color: var(--clr-brand);
+  position: absolute;
+  top: 760px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.cursorLabel {
+  background-color: transparent;
+}

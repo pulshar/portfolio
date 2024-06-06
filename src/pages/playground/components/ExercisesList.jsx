@@ -4,9 +4,13 @@ import gsap from "gsap";
 import useTranslations from "../../../hooks/useTranslations";
 
 import ExerciseCard from "./ExerciseCard";
+import Item from "./item/Item";
+import Modal from "./modal/Modal";
 import styles from "./ExercisesList.module.scss";
+
 import { exercisesData } from "../data/exercises.js";
 import { useSearchParams } from "react-router-dom";
+import { useLocalStorage } from "../../../hooks/useLocalStorage.js";
 
 const scaleAnimation = {
   initial: { scale: 0, x: "-50%", y: "-50%" },
@@ -31,11 +35,15 @@ export default function ExercisesList() {
   const [filteredExercises, setFilteredExercises] = useState([]);
   const [filters, setFilters] = useState([]);
   const [numOfCategories, setNumOfCategories] = useState({});
+  const [viewMode, setViewMode] = useLocalStorage("gallery", null);
+  const [selectedViewMode, setSelectedViewMode] = useState("grid");
 
   const [searchParams, setSearchParams] = useSearchParams();
   const filterParams = searchParams.get("type");
 
   const [isHovered, setIsHovered] = useState(false);
+  const [modal, setModal] = useState({ active: false, index: 0 });
+
   const cursor = useRef(null);
   const cursorLabel = useRef(null);
 
@@ -83,6 +91,18 @@ export default function ExercisesList() {
       showExercises();
     }
   };
+  const handleView = (view) => {
+    if (window.scrollY > 0) {
+      goToTop();
+      setTimeout(() => {
+        setViewMode(view);
+        setSelectedViewMode(view);
+      }, 450);
+    } else {
+      setViewMode(view);
+      setSelectedViewMode(view);
+    }
+  };
   const countDuplicates = (arr) => {
     const counts = {};
 
@@ -97,28 +117,29 @@ export default function ExercisesList() {
   };
 
   useEffect(() => {
-    //Move cursor
-    xMoveCursor.current = gsap.quickTo(cursor.current, "left", {
-      duration: 0.5,
-      ease: "power3",
-    });
-    yMoveCursor.current = gsap.quickTo(cursor.current, "top", {
-      duration: 0.5,
-      ease: "power3",
-    });
-    //Move cursor label
-    xMoveCursorLabel.current = gsap.quickTo(cursorLabel.current, "left", {
-      duration: 0.45,
-      ease: "power3",
-    });
-    yMoveCursorLabel.current = gsap.quickTo(cursorLabel.current, "top", {
-      duration: 0.45,
-      ease: "power3",
-    });
-  }, []);
+    if (viewMode === "grid") {
+      //Move cursor
+      xMoveCursor.current = gsap.quickTo(cursor.current, "left", {
+        duration: 0.5,
+        ease: "power3",
+      });
+      yMoveCursor.current = gsap.quickTo(cursor.current, "top", {
+        duration: 0.5,
+        ease: "power3",
+      });
+      //Move cursor label
+      xMoveCursorLabel.current = gsap.quickTo(cursorLabel.current, "left", {
+        duration: 0.45,
+        ease: "power3",
+      });
+      yMoveCursorLabel.current = gsap.quickTo(cursorLabel.current, "top", {
+        duration: 0.45,
+        ease: "power3",
+      });
+    }
+  }, [viewMode]);
 
   useEffect(() => {
-    // If you're using Create React App and the file is in the public folder
     if (currentLang) {
       const origArray = exercisesData[currentLang].exercises;
       const sortedByName = [...origArray].sort((a, b) =>
@@ -145,79 +166,189 @@ export default function ExercisesList() {
     }
   }, [currentLang, filterParams]);
 
+  useEffect(() => {
+    const currentView = localStorage.getItem("gallery") || "grid";
+    setViewMode(currentView);
+    setSelectedViewMode(currentView);
+    function handleResize() {
+      const width = window.innerWidth;
+      if (width < 1024 && selectedViewMode === "list") {
+        setViewMode("grid");
+      }
+      if (width >= 1024 && selectedViewMode === "list") {
+        setViewMode("list");
+      }
+    }
+    window.addEventListener("resize", handleResize);
+
+    return () => {
+      window.removeEventListener("resize", handleResize);
+    };
+  }, [selectedViewMode]);
   return (
     <>
-      <div className={styles.categoryButtons}>
-        <button
-          onClick={(e) => handleFilter(null, e)}
-          className={`${styles.btn} ${
-            filterParams === null ? styles.active : ""
-          }`}
-        >
-          <div className={styles.btnBgA}></div>
-          <div className={styles.btnBgB}></div>
-          <div className={styles.btnText}>
-            <p>{currentLang === "es" ? "Todos" : "All"}</p>
-          </div>
-        </button>
-        {filters.length > 0 &&
-          filters.map((filter, index) => (
-            <button
-              key={index}
-              onClick={(e) => handleFilter(filter, e)}
-              className={`${styles.btn} ${
-                filterParams === filter ? styles.active : ""
-              }`}
-            >
-              <div className={styles.btnBgA}></div>
-              <div className={styles.btnBgB}></div>
-              <div className={styles.btnText}>
-                <p>{filter}</p>
-                <span className={styles.counter}>
-                  {numOfCategories[filter]}
-                </span>
-              </div>
-            </button>
-          ))}
+      <div className={styles.menuGallery}>
+        <div className={styles.categoryButtons}>
+          <button
+            onClick={(e) => handleFilter(null, e)}
+            className={`${styles.btn} ${
+              filterParams === null ? styles.active : ""
+            }`}
+          >
+            <div className={styles.btnBgA}></div>
+            <div className={styles.btnBgB}></div>
+            <div className={styles.btnText}>
+              <p>{currentLang === "es" ? "Todos" : "All"}</p>
+            </div>
+          </button>
+          {filters.length > 0 &&
+            filters.map((filter, index) => (
+              <button
+                key={index}
+                onClick={(e) => handleFilter(filter, e)}
+                className={`${styles.btn} ${
+                  filterParams === filter ? styles.active : ""
+                }`}
+              >
+                <div className={styles.btnBgA}></div>
+                <div className={styles.btnBgB}></div>
+                <div className={styles.btnText}>
+                  <p>{filter}</p>
+                  <span className={styles.counter}>
+                    {numOfCategories[filter]}
+                  </span>
+                </div>
+              </button>
+            ))}
+        </div>
+        <div className={styles.viewModeButtons}>
+          <button
+            onClick={() => {
+              handleView("list");
+            }}
+            className={`${styles.btn} ${
+              viewMode === "list" ? styles.active : ""
+            }`}
+          >
+            <div className={styles.btnBgA}></div>
+            <div className={styles.btnBgB}></div>
+            <div className={styles.btnText}>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <line x1="3" x2="21" y1="6" y2="6" />
+                <line x1="3" x2="21" y1="12" y2="12" />
+                <line x1="3" x2="21" y1="18" y2="18" />
+              </svg>
+            </div>
+          </button>
+          <button
+            onClick={() => {
+              handleView("grid");
+            }}
+            className={`${styles.btn} ${
+              viewMode === "grid" ? styles.active : ""
+            }`}
+          >
+            <div className={styles.btnBgA}></div>
+            <div className={styles.btnBgB}></div>
+            <div className={styles.btnText}>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+              >
+                <rect width="7" height="7" x="3" y="3" rx="1" />
+                <rect width="7" height="7" x="14" y="3" rx="1" />
+                <rect width="7" height="7" x="14" y="14" rx="1" />
+                <rect width="7" height="7" x="3" y="14" rx="1" />
+              </svg>
+            </div>
+          </button>
+        </div>
       </div>
-      <motion.div
-        ref={cursor}
-        className={styles.cursor}
-        variants={scaleAnimation}
-        initial="initial"
-        animate={isHovered ? "enter" : "closed"}
-      ></motion.div>
-      <motion.div
-        ref={cursorLabel}
-        className={styles.cursorLabel}
-        variants={scaleAnimation}
-        initial="initial"
-        animate={isHovered ? "enter" : "closed"}
-      >
-        {currentLang === "es" ? "Ver" : "View"}
-      </motion.div>
+      {viewMode === "grid" && (
+        <>
+          <motion.div
+            ref={cursor}
+            className={styles.cursor}
+            variants={scaleAnimation}
+            initial="initial"
+            animate={isHovered ? "enter" : "closed"}
+          ></motion.div>
+          <motion.div
+            ref={cursorLabel}
+            className={styles.cursorLabel}
+            variants={scaleAnimation}
+            initial="initial"
+            animate={isHovered ? "enter" : "closed"}
+          >
+            {currentLang === "es" ? "Ver" : "View"}
+          </motion.div>
+        </>
+      )}
       <div
         className={styles.gridWrapper}
         onMouseMove={(e) => {
-          moveItems(e.clientX, e.clientY);
+          if (viewMode === "grid") moveItems(e.clientX, e.clientY);
         }}
-        onMouseEnter={(e) => manageCursor(e.clientX, e.clientY)}
-        onMouseLeave={(e) => manageCursor(e.clientX, e.clientY)}
+        onMouseEnter={(e) => {
+          if (viewMode === "grid") manageCursor(e.clientX, e.clientY);
+        }}
+        onMouseLeave={(e) => {
+          if (viewMode === "grid") manageCursor(e.clientX, e.clientY);
+        }}
       >
-        <ul className={styles.exercisesGrid}>
-          <LayoutGroup>
-            <AnimatePresence>
-              {filteredExercises.length > 0 &&
-                filteredExercises.map((exercise) => (
-                  <ExerciseCard
-                    key={exercise.id}
-                    data={exercise}
-                    setIsHovered={setIsHovered}
-                  />
-                ))}
-            </AnimatePresence>
-          </LayoutGroup>
-        </ul>
+        {viewMode === "grid" && (
+          <ul className={styles.exercisesGridView}>
+            <LayoutGroup>
+              <AnimatePresence>
+                {filteredExercises.length > 0 &&
+                  filteredExercises.map((exercise) => (
+                    <ExerciseCard
+                      key={exercise.id}
+                      data={exercise}
+                      setIsHovered={setIsHovered}
+                    />
+                  ))}
+              </AnimatePresence>
+            </LayoutGroup>
+          </ul>
+        )}
+        {viewMode === "list" && (
+          <ul className={styles.exercisesListView}>
+            <LayoutGroup>
+              <AnimatePresence>
+                {filteredExercises.length > 0 &&
+                  filteredExercises.map((exercise, index) => (
+                    <Item
+                      key={exercise.id}
+                      index={index}
+                      data={exercise}
+                      setModal={setModal}
+                    />
+                  ))}
+              </AnimatePresence>
+            </LayoutGroup>
+            <Modal
+              modal={modal}
+              items={filteredExercises}
+              currentLang={currentLang}
+            />
+          </ul>
+        )}
       </div>
     </>
   );

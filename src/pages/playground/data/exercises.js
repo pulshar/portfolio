@@ -4,8 +4,7 @@ export const exercisesData = {
       {
         id: "magnetic-button",
         title: "Botón magnético",
-        description:
-          "Dos maneras distintas de crear botones imantados usando GSAP y/o Framer Motion donde se pueden ver sutiles diferencias de rendimiento.",
+        description: "Botones magnéticos con animaciones de desplazamiento.",
         src: "magnetic-button",
         category: "mouse",
         component: "MagneticButton",
@@ -14,7 +13,7 @@ export const exercisesData = {
         id: "mask-cursor",
         title: "Cursor con máscara",
         description:
-          "Cursor personalizado con un efecto de máscara al pasar el ratón que revela el texto que hay debajo. Hecho con Framer Motion. Inspirado por: <a class='link' href='https://minhpham.design/' target='_blank' rel='noopener noreferrer'>https://minhpham.design/</a>",
+          "Cursor personalizado con un efecto de máscara al pasar el ratón que revela el texto que hay debajo. Inspirado por: <a class='link' href='https://minhpham.design/' target='_blank' rel='noopener noreferrer'>https://minhpham.design/</a>",
         src: "mask-cursor",
         category: "mouse",
         component: "MaskCursor",
@@ -23,7 +22,7 @@ export const exercisesData = {
         id: "text-along-path",
         title: "Texto en trazado",
         description:
-          "Animación de cadena de texto a lo largo de un trazado SVG al desplazar el Scroll utilizando Framer Motion.",
+          "Animación de cadena de texto a lo largo de un trazado SVG al desplazar el Scroll.",
         src: "text-along-path",
         category: "scroll",
         component: "TextAlongPath",
@@ -41,7 +40,7 @@ export const exercisesData = {
         id: "cards-parallax",
         title: "Efecto parallax",
         description:
-          'Animación estilo "Parallax" hecha con Framer Motion. Inspirada por muchos sitios web ganadores de premios web.',
+          'Animación estilo "Parallax". Inspirada por muchos sitios web ganadores de premios web.',
         src: "cards-parallax",
         category: "scroll",
         component: "CardsParallax",
@@ -77,7 +76,7 @@ export const exercisesData = {
         id: "perspective-3d",
         title: "Perspectiva 3D",
         description:
-          "Animación web de imágenes en perspectiva que giran con el desplazamiento del scroll, realizada con Framer Motion. Inspirado por: <a class='link' href='https://www.stryds.com/' target='_blank' rel='noopener noreferrer'>https://www.stryds.com/</a>",
+          "Animación web de imágenes en perspectiva que giran con el desplazamiento del scroll. Inspirado por: <a class='link' href='https://www.stryds.com/' target='_blank' rel='noopener noreferrer'>https://www.stryds.com/</a>",
         src: "perspective-3d",
         category: "scroll",
         component: "Perspective3D",
@@ -90,7 +89,7 @@ export const exercisesData = {
         id: "magnetic-button",
         title: "Magnetic Button",
         description:
-          "Two different ways to create magnetic buttons using GSAP and/or Framer Motion, where subtle differences in performance can be observed.",
+          "Small set of magnetic buttons with some subtle hover animations.",
         src: "magnetic-button",
         category: "mouse",
         component: "MagneticButton",
@@ -99,7 +98,7 @@ export const exercisesData = {
         id: "mask-cursor",
         title: "Mask Cursor Effect",
         description:
-          "A custom cursor with a mask hover effect revealing text underneath. Made with Framer Motion. Inspired by: <a class='link' href='https://minhpham.design/' target='_blank' rel='noopener noreferrer'>https://minhpham.design/</a>",
+          "A custom cursor with a mask hover effect revealing text underneath. Inspired by: <a class='link' href='https://minhpham.design/' target='_blank' rel='noopener noreferrer'>https://minhpham.design/</a>",
         src: "mask-cursor",
         category: "mouse",
         component: "MaskCursor",
@@ -107,8 +106,7 @@ export const exercisesData = {
       {
         id: "text-along-path",
         title: "Text Along Path",
-        description:
-          "Animation of a text along a SVG Path on Scroll using Framer Motion.",
+        description: "Animation of a text along a SVG Path on Scroll.",
         src: "text-along-path",
         category: "scroll",
         component: "TextAlongPath",
@@ -126,7 +124,7 @@ export const exercisesData = {
         id: "cards-parallax",
         title: "Cards Parallax",
         description:
-          "Smooth Scroll Cards Parallax animation made with Framer Motion inspired by many awwwards winning websites.",
+          "Smooth Scroll Cards Parallax animation inspired by many awwwards winning websites.",
         src: "cards-parallax",
         category: "scroll",
         component: "CardsParallax",
@@ -134,7 +132,7 @@ export const exercisesData = {
       {
         id: "animated-list",
         title: "Animated List",
-        description: "Modern animated list powered by Framer Motion.",
+        description: "Modern animated list.",
         src: "animated-list",
         category: "transition",
         component: "AnimatedList",
@@ -142,8 +140,7 @@ export const exercisesData = {
       {
         id: "animated-step-wizard",
         title: "Multistep Wizard",
-        description:
-          "Modern animated multistep wizard powered by Framer Motion.",
+        description: "Modern animated multistep wizard.",
         src: "multistep-wizard",
         category: "transition",
         component: "StepWizard",
@@ -161,7 +158,7 @@ export const exercisesData = {
         id: "perspective-3d",
         title: "3D Perspective",
         description:
-          "A web animation featuring a 3d perspective with images rotating on scroll, made with Framer Motion. Inspired by: <a class='link' href='https://www.stryds.com/' target='_blank' rel='noopener noreferrer'>https://www.stryds.com/</a>",
+          "A web animation featuring a 3d perspective with images rotating on scroll. Inspired by: <a class='link' href='https://www.stryds.com/' target='_blank' rel='noopener noreferrer'>https://www.stryds.com/</a>",
         src: "perspective-3d",
         category: "scroll",
         component: "Perspective3D",

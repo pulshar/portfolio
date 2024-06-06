@@ -1,10 +1,17 @@
 .exerciseCard {
   .imageWrapper {
     // border: 1px solid var(--clr-text-20);
-    background-color: var(--clr-text-20);
+    background-color: var(--clr-text-08);
     overflow: hidden;
     position: relative;
     aspect-ratio: 14/9;
+    .imageContainer {
+      opacity: 0;
+      transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1);
+      &.visible {
+        opacity: 1;
+      }
+    }
 
     img {
       position: absolute;
