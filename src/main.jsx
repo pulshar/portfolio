@@ -20,23 +20,6 @@ export default function PageFallback() {
   );
 }
 
-// const router = createBrowserRouter([
-//   {
-//     path: "/",
-//     element: <Layout />,
-//     children: [
-//       {
-//         index: true,
-//         element: <HomePage />,
-//       },
-//       {
-//         path: "/about",
-//         element: <AboutPage />,
-//       },
-//     ],
-//   },
-// ]);
-
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
     <Suspense fallback={<PageFallback />}>

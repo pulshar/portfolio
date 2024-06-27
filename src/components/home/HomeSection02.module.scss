@@ -33,7 +33,7 @@
   aspect-ratio: 3 / 2;
   display: flex;
   align-items: flex-end;
-  .picture {
+  img {
     // transform: translateY(calc(var(--progress) * 40px));
     scale: calc(1 + var(--progress) / 1.5);
     rotate: calc(var(--progress) * -10deg);

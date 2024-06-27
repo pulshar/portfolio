@@ -35,8 +35,8 @@
   background-color: var(--clr-text-20);
   // transform: all 0.2s;
   overflow: hidden;
-  picture {
-    max-width: 85%;
+  img {
+    max-width: 90%;
     margin-left: auto;
   }
   // @media (min-width: 40em) {
@@ -44,10 +44,13 @@
   // }
   @media (min-width: 48em) {
     min-height: 40.625rem;
+    img {
+      max-width: 85%;
+    }
   }
   @media (min-width: 64em) {
     // grid-column: 1 / -1;
-    picture {
+    img {
       max-width: 100%;
     }
   }

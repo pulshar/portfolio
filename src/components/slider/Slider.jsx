@@ -79,7 +79,7 @@ export default function Slider() {
           >
             <div className={styles.imageContainer}>
               <Image
-                src="/images/apps_prof.avif"
+                src="/images/apps_prof.webp"
                 fallback="/images/apps_prof.png"
                 alt="App for Companies"
                 className={styles.picture}
@@ -87,7 +87,7 @@ export default function Slider() {
             </div>
             <div className={styles.imageContainer}>
               <Image
-                src="/images/apps_cliente.avif"
+                src="/images/apps_cliente.webp"
                 fallback="/images/apps_cliente.png"
                 alt="App for Customers"
                 className={styles.picture}
@@ -95,7 +95,7 @@ export default function Slider() {
             </div>
             <div className={styles.imageContainer}>
               <Image
-                src="/images/apps_prof.avif"
+                src="/images/apps_prof.webp"
                 fallback="/images/apps_prof.png"
                 alt="App for Companies"
                 className={styles.picture}
@@ -103,7 +103,7 @@ export default function Slider() {
             </div>
             <div className={styles.imageContainer}>
               <Image
-                src="/images/apps_cliente.avif"
+                src="/images/apps_cliente.webp"
                 fallback="/images/apps_cliente.png"
                 alt="App for Customers"
                 className={styles.picture}
@@ -111,7 +111,7 @@ export default function Slider() {
             </div>
             <div className={styles.imageContainer}>
               <Image
-                src="/images/apps_prof.avif"
+                src="/images/apps_prof.webp"
                 fallback="/images/apps_prof.png"
                 alt="App for Companies"
                 className={styles.picture}
@@ -119,7 +119,7 @@ export default function Slider() {
             </div>
             <div className={styles.imageContainer}>
               <Image
-                src="/images/apps_cliente.avif"
+                src="/images/apps_cliente.webp"
                 fallback="/images/apps_cliente.png"
                 alt="App for Customers"
                 className={styles.picture}

@@ -1,6 +1,6 @@
 // import { useRef, useState, useEffect } from "react";
 
-import styles from "./homeSection03.module.scss";
+import styles from "./HomeSection03.module.scss";
 
 import useTranslations from "../../hooks/useTranslations";
 import Image from "../common/image/Image";
@@ -37,22 +37,22 @@ export default function HomeSection03() {
         <div className={styles.imagesContainerVert}>
           <InViewTextBlock once={false}>
             <div className={styles.imageContainer}>
+              {/* src="https://res.cloudinary.com/da798fwax/image/upload/w_600/f_auto/apps_cliente_iyvcok" */}
               <Image
-                src="/images/apps_cliente.avif"
-                fallback="/images/apps_cliente.png"
+                src="https://images.ctfassets.net/4uyjn751wq0h/4jIHUiDkQ0nzN7m7HBET2p/02a94946b05697965da99d4d975e160e/apps_cliente.png?fm=webp&w=600"
+                fallback="https://images.ctfassets.net/4uyjn751wq0h/4jIHUiDkQ0nzN7m7HBET2p/02a94946b05697965da99d4d975e160e/apps_cliente.png?w=600"
                 alt="App for Customers"
-                className={styles.picture}
-              ></Image>
+              />
             </div>
           </InViewTextBlock>
           <InViewTextBlock once={false}>
             <div className={styles.imageContainer}>
+              {/* src="https://res.cloudinary.com/da798fwax/image/upload/w_600/f_auto/apps_prof_rtwozx" */}
               <Image
-                src="/images/apps_prof.avif"
-                fallback="/images/apps_prof.png"
+                src="https://images.ctfassets.net/4uyjn751wq0h/5B1t2h3MWW9Yti4qpnmsRT/e517b2e6bd8b720e1ed65ddee9073ae2/apps_prof.png?fm=webp&w=600"
+                fallback="https://images.ctfassets.net/4uyjn751wq0h/5B1t2h3MWW9Yti4qpnmsRT/e517b2e6bd8b720e1ed65ddee9073ae2/apps_prof.png?w=600"
                 alt="App for Companies"
-                className={styles.picture}
-              ></Image>
+              />
             </div>
           </InViewTextBlock>
         </div>

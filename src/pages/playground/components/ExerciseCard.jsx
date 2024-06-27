@@ -1,14 +1,15 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { motion, AnimatePresence, useInView } from "framer-motion";
 
-import CardLoader from "./cardLoader";
+import CardLoader from "./CardLoader";
 import styles from "./ExerciseCard.module.scss";
 import Image from "../../../components/common/image/Image";
 
 export default function ExerciseCard({ data, setIsHovered }) {
-  const { id, title, src, category } = data;
   const [imgIsLoaded, setImgIsLoaded] = useState(false);
+  const { id, title, category, image } = data;
+  const { url } = image.fields.file;
 
   const ref = useRef(null);
   const isInView = useInView(ref, {
@@ -29,23 +30,21 @@ export default function ExerciseCard({ data, setIsHovered }) {
       >
         <Link to={`/playground/${id}`}>
           <div className={styles.imageWrapper} ref={ref}>
-            {/* <AnimatePresence>{!imgIsLoaded && <CardLoader />}</AnimatePresence> */}
+            <AnimatePresence>{!imgIsLoaded && <CardLoader />}</AnimatePresence>
             <div
               className={`${styles.imageContainer} ${
                 isInView && imgIsLoaded ? styles.visible : ""
               }`}
             >
               <Image
-                src={isInView ? `/images/exercises/${src}.avif` : ""}
-                fallback={isInView ? `/images/exercises/${src}.jpg` : ""}
+                src={isInView && url ? `${url}?fm=webp&w=540&q=100` : ""}
+                fallback={isInView && url ? `${url}?w=540&q=100` : ""}
                 alt={title}
-                width="560"
-                height="360"
                 loading="lazy"
                 onLoad={() => {
                   setImgIsLoaded(true);
                 }}
-              ></Image>
+              />
             </div>
           </div>
           <div className={styles.title}>

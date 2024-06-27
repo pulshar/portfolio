@@ -17,7 +17,7 @@
   background-color: var(--clr-text-20);
   // transform: all 0.2s;
   grid-column: 1 / -1;
-  .picture {
+  img {
     z-index: 1;
     @media (prefers-color-scheme: dark) {
       filter: brightness(0.8);

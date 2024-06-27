@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import gsap from "gsap";
 import styles from "./styles.module.scss";
 import { createPortal } from "react-dom";
+import Image from "../../../../components/common/image/Image";
 
 const scaleAnimation = {
   initial: { scale: 0, x: "-50%", y: "-50%" },
@@ -81,17 +82,17 @@ export default function Modal({ modal, items, currentLang }) {
       >
         <div style={{ top: index * -100 + "%" }} className={styles.modalSlider}>
           {items.map((item, index) => {
-            const { src, title } = item;
+            const { image, title } = item;
+            const { url } = image.fields.file;
             return (
               <div
                 className={styles.modal}
                 style={{ backgroundColor: "var(--clr-text-20)" }}
                 key={`modal_${index}`}
               >
-                <img
-                  src={`/images/exercises/${src}.jpg`}
-                  width={300}
-                  height={192}
+                <Image
+                  src={`${url}?fm=webp&w=300&q=100`}
+                  fallback={`${url}?w=300&q=100`}
                   alt={title}
                 />
               </div>

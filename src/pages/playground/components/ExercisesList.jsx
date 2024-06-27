@@ -8,9 +8,10 @@ import Item from "./item/Item";
 import Modal from "./modal/Modal";
 import styles from "./ExercisesList.module.scss";
 
-import { exercisesData } from "../data/exercises.js";
 import { useSearchParams } from "react-router-dom";
 import { useLocalStorage } from "../../../hooks/useLocalStorage.js";
+import useContentful from "../../../hooks/useContentful.js";
+import ErrorMsg from "../../../components/errorMsg/ErrorMsg";
 
 const scaleAnimation = {
   initial: { scale: 0, x: "-50%", y: "-50%" },
@@ -37,6 +38,9 @@ export default function ExercisesList() {
   const [numOfCategories, setNumOfCategories] = useState({});
   const [viewMode, setViewMode] = useLocalStorage("gallery", null);
   const [selectedViewMode, setSelectedViewMode] = useState("grid");
+
+  const { getPlaygroundExercises } = useContentful();
+  const [fetchError, setFetchError] = useState("");
 
   const [searchParams, setSearchParams] = useSearchParams();
   const filterParams = searchParams.get("type");
@@ -141,31 +145,38 @@ export default function ExercisesList() {
 
   useEffect(() => {
     if (currentLang) {
-      const origArray = exercisesData[currentLang].exercises;
-      const sortedByName = [...origArray].sort((a, b) =>
-        a.title.localeCompare(b.title)
-      );
-      setExercises(sortedByName);
-      if (filterParams) {
-        setFilteredExercises(
-          sortedByName.filter(
-            (exercise) => exercise.category === filterParams.toLowerCase()
-          )
-        );
-      } else {
-        setFilteredExercises(sortedByName);
-      }
-      const noDuplicateFilters = sortedByName.reduce((accumulator, item) => {
-        if (!accumulator.includes(item.category)) {
-          accumulator.push(item.category);
-        }
-        return accumulator;
-      }, []);
-      setFilters(noDuplicateFilters);
-      setNumOfCategories(countDuplicates(sortedByName));
-    }
-  }, [currentLang, filterParams]);
+      getPlaygroundExercises(currentLang).then((response) => {
+        if (response) {
+          if (typeof response === "string") {
+            setFetchError(response);
+            return;
+          }
+          setExercises(response);
 
+          const noDuplicateFilters = response.reduce((accumulator, item) => {
+            if (!accumulator.includes(item.category)) {
+              accumulator.push(item.category);
+            }
+            return accumulator;
+          }, []);
+          setFilters(noDuplicateFilters);
+          setNumOfCategories(countDuplicates(response));
+        }
+      });
+    }
+  }, [currentLang, getPlaygroundExercises]);
+
+  useEffect(() => {
+    if (filterParams) {
+      setFilteredExercises(
+        exercises.filter(
+          (exercise) => exercise.category === filterParams.toLowerCase()
+        )
+      );
+    } else {
+      setFilteredExercises(exercises);
+    }
+  }, [filterParams, exercises]);
   useEffect(() => {
     const currentView = localStorage.getItem("gallery") || "grid";
     setViewMode(currentView);
@@ -187,6 +198,7 @@ export default function ExercisesList() {
   }, [selectedViewMode]);
   return (
     <>
+      {fetchError && <ErrorMsg message={fetchError} />}
       <div className={styles.menuGallery}>
         <div className={styles.categoryButtons}>
           <button

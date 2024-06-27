@@ -2,6 +2,7 @@ import { Routes, Route, useLocation } from "react-router-dom";
 import { lazy } from "react";
 
 import { useEffect } from "react";
+import ReactGA from "react-ga4";
 
 import { AnimatePresence } from "framer-motion";
 import useScreenSize from "../../hooks/useScreenSize";
@@ -33,6 +34,9 @@ const ExerciseView = lazy(() =>
 const ContactPage = lazy(() => import("../../pages/contact/Contact"));
 const NotFoundPage = lazy(() => import("../../pages/notFound/NotFound"));
 
+const TRACKING_ID = "G-0QYYELBNSE";
+ReactGA.initialize(TRACKING_ID);
+
 export default function Layout() {
   const location = useLocation();
 
@@ -46,6 +50,14 @@ export default function Layout() {
     // Then we set the value in the --vh custom property to the root of the document
     document.documentElement.style.setProperty("--vh", `${vh}px`);
   }, [location.pathname, width]);
+
+  useEffect(() => {
+    // Send pageview with a custom path
+    ReactGA.send({
+      hitType: "pageview",
+      page: location.pathname,
+    });
+  }, [location.pathname]);
 
   return (
     <ScrollContextProvider>

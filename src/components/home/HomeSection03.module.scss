@@ -45,8 +45,10 @@
   background-color: var(--clr-text-20);
   // transform: all 0.2s;
   overflow: hidden;
-  picture {
+
+  img {
     max-width: 80%;
+    margin-inline: auto;
     transform: translateY(40%);
     transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1);
   }

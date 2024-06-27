@@ -1,11 +1,8 @@
-// import { useRef, useState, useEffect } from "react";
-
-import styles from "./homeSection01.module.scss";
+import styles from "./HomeSection01.module.scss";
 import { useRef } from "react";
 
 import useTranslations from "../../hooks/useTranslations";
 import Image from "../common/image/Image";
-
 import { useScroll, useTransform, motion, useSpring } from "framer-motion";
 import useScreenSize from "../../hooks/useScreenSize";
 import InViewTextBlock from "../isInView/InViewTextBlock";
@@ -44,12 +41,26 @@ export default function HomeSection01() {
           className={styles.imageWrapper}
           style={{ x: width >= 768 ? x : 0 }}
         >
-          <Image
-            src="/images/fsm_left00.avif"
-            fallback="/images/fsm_left00.png"
+          {/* src="https://res.cloudinary.com/da798fwax/image/upload/f_auto/fsm_left00_n9lcbq" */}
+          <picture>
+            <source
+              media="(max-width: 767px)"
+              srcSet="https://images.ctfassets.net/4uyjn751wq0h/3s4CjKDa6jzlYNCd5Uwp3v/5abf3125b1ba4b33465bcf516d5e7235/fsm_left00.png?fm=webp&w=680"
+            />
+            <source
+              media="(min-width: 800px)"
+              srcSet="https://images.ctfassets.net/4uyjn751wq0h/3s4CjKDa6jzlYNCd5Uwp3v/5abf3125b1ba4b33465bcf516d5e7235/fsm_left00.png?fm=webp"
+            />
+            <img
+              src="https://images.ctfassets.net/4uyjn751wq0h/3s4CjKDa6jzlYNCd5Uwp3v/5abf3125b1ba4b33465bcf516d5e7235/fsm_left00.png"
+              alt="Field Service Management App"
+            />
+          </picture>
+          {/* <Image
+            src="https://images.ctfassets.net/4uyjn751wq0h/3s4CjKDa6jzlYNCd5Uwp3v/5abf3125b1ba4b33465bcf516d5e7235/fsm_left00.png?fm=webp"
+            fallback="https://images.ctfassets.net/4uyjn751wq0h/3s4CjKDa6jzlYNCd5Uwp3v/5abf3125b1ba4b33465bcf516d5e7235/fsm_left00.png"
             alt="Field Service Management App"
-            className={styles.picture}
-          ></Image>
+          /> */}
         </motion.div>
       </div>
     </>

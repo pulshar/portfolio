@@ -64,10 +64,10 @@ const Column = ({ images, y }) => {
         return (
           <div key={i} className={styles.imageContainer}>
             <Image
-              src={`/images/gallery/${src}.avif`}
+              src={`/images/gallery/${src}.webp`}
               fallback={`/images/gallery/${src}.png`}
               alt="Gallery image"
-            ></Image>
+            />
           </div>
         );
       })}

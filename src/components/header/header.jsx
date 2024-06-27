@@ -18,25 +18,22 @@ import ThemeToggle from "./themeToggle/ThemeToggle";
 import { useScrollContext } from "../../contexts/scrollContext";
 import LetterLogo from "../../assets/svg/Letter";
 import useScreenSize from "../../hooks/useScreenSize";
+import useContentful from "../../hooks/useContentful.js";
+import ErrorMsg from "../errorMsg/ErrorMsg";
 
 export default function Header() {
-  const { t, i18n } = useTranslations();
+  const [navItems, setNavItems] = useState([]);
+  const { i18n } = useTranslations();
   const currentLang = i18n.language.slice(0, 2);
 
   const { scroll } = useScrollContext();
-  const navigationObject = t("navigation");
-  const textos = Object.values(navigationObject).splice(1);
-  const urls = Object.keys(navigationObject).splice(1);
-  // const textos = Object.values(navigationObject);
-  // const urls = Object.keys(navigationObject);
+
+  const { getNavigation } = useContentful();
+  const [fetchError, setFetchError] = useState("");
 
   const { pathname } = useLocation();
-  const urlTo =
-    pathname === "/"
-      ? "home"
-      : pathname.startsWith("/playground")
-      ? "playground"
-      : pathname.slice(1);
+
+  const path = pathname.startsWith("/playground") ? "/playground" : pathname;
 
   const buttonNav = useRef(null);
 
@@ -124,6 +121,17 @@ export default function Header() {
       ease: "power3",
     });
   });
+  useEffect(() => {
+    if (currentLang) {
+      getNavigation(currentLang).then((response) => {
+        if (response) {
+          typeof response === "string"
+            ? setFetchError(response)
+            : setNavItems(response);
+        }
+      });
+    }
+  }, [currentLang, getNavigation]);
 
   useEffect(() => {
     //hack firefox
@@ -143,22 +151,8 @@ export default function Header() {
 
   return (
     <>
+      {fetchError && <ErrorMsg message={fetchError} />}
       <div ref={buttonNav} className={styles.headerButtonContainer}>
-        {/* <MagneticItem>
-          <RoundedButton
-            className={styles.buttonCircle}
-            // active={isActive ? "true" : "false"}
-            onClick={() => {
-              isActive ? closeSideNav() : openSideNav();
-            }}
-          >
-            <div
-              className={`${styles.burger} ${
-                isActive ? styles.burgerActive : ""
-              }`}
-            ></div>
-          </RoundedButton>
-        </MagneticItem> */}
         <MagneticRounded
           // bgColor="hsl(30 100% 50%)"
           className={styles.buttonCircle}
@@ -174,29 +168,12 @@ export default function Header() {
         </MagneticRounded>
       </div>
       <AnimatePresence mode="wait">
-        {isActive && <Nav currentLang={currentLang} translations={t} />}
+        {isActive && <Nav currentLang={currentLang} navItems={navItems} />}
       </AnimatePresence>
       <AnimatePresence mode="wait">
         {isActive && <BgOverlay closeSideNav={closeSideNav} />}
       </AnimatePresence>
       <header className={styles.header}>
-        {/* <div className={styles.logo}>
-        <p className={styles.copyright}>©</p>
-        <div className={styles.name}>
-          <p className={styles.codeBy}>Code by</p>
-          <p className={styles.firstname}>Álvaro</p>
-          <p className={styles.surname}>Quevedo</p>
-        </div>
-      </div> */}
-        {/* <Link
-          to="/"
-          aria-label="Link to Home Page"
-          className={styles.logoWrapper}
-        >
-          <div className={styles.logo}>
-            <LogoSite />
-          </div>
-        </Link> */}
         <Link
           to="/"
           aria-label="Link to Home Page"
@@ -208,22 +185,23 @@ export default function Header() {
         </Link>
         <nav className={styles.nav}>
           <ul className={styles.list}>
-            {textos.map((title, index) => {
+            {/* slice(1)para que no aparezca "home" en el menu ppal */}
+            {navItems.slice(1).map((item, index) => {
               return (
                 <li
-                  key={title}
+                  key={index}
                   className={`anim ${styles.navItem} ${
-                    urls[index] === urlTo ? styles.active : ""
+                    item.url === path ? styles.active : ""
                   }`}
                 >
                   <div className={styles.wrapper}>
-                    <Link to={urls[index] === "home" ? "/" : urls[index]}>
-                      <span className={styles.text1}>{title}</span>
+                    <Link to={item.url}>
+                      <span className={styles.text1}>{item.name}</span>
                       <span className={styles.text2} aria-hidden="true">
-                        {title}
+                        {item.name}
                       </span>
                     </Link>
-                    {urls[index] === urlTo && (
+                    {item.url === path && (
                       <motion.span
                         layoutId="indicator"
                         transition={{

@@ -55,11 +55,11 @@ export const exercisesData = {
         component: "AnimatedList",
       },
       {
-        id: "animated-step-wizard",
+        id: "multi-step-wizard",
         title: "Multistep wizard",
         description:
           "Multistep wizard con pequeñas animaciones para los distintos estados del proceso.",
-        src: "multistep-wizard",
+        src: "multi-step-wizard",
         category: "transition",
         component: "StepWizard",
       },

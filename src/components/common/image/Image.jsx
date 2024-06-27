@@ -1,7 +1,7 @@
 export default function Image({
   src,
   fallback,
-  type = "image/avif",
+  type = "image/webp",
   ...delegated
 }) {
   return (

@@ -17,7 +17,8 @@ import usePreviousValue from "../../hooks/usePreviousValue";
 import CustomCursor from "../../components/common/customCursor/CustomCursor";
 
 import MouseOverGallery from "./gallery/mouseOverGallery";
-import { experienceData } from "./data/experience";
+import useContentful from "../../hooks/useContentful";
+import ErrorMsg from "../../components/errorMsg/ErrorMsg";
 
 export default function ExperiencePage() {
   const { t, i18n } = useTranslations();
@@ -30,6 +31,9 @@ export default function ExperiencePage() {
   const [activeSlide, setActiveSlide] = useState(0);
   const prevSlide = usePreviousValue(activeSlide);
 
+  const { getJobs } = useContentful();
+  const [fetchError, setFetchError] = useState("");
+
   const manageYear = (index) => {
     if (index === 0) setYears("2022-2012");
     if (index === 1) setYears("2012-2009");
@@ -40,12 +44,19 @@ export default function ExperiencePage() {
   };
   useEffect(() => {
     if (currentLang) {
-      setJobs(experienceData[currentLang].jobs);
+      getJobs(currentLang).then((response) => {
+        if (response) {
+          typeof response === "string"
+            ? setFetchError(response)
+            : setJobs(response);
+        }
+      });
     }
-  }, [currentLang]);
+  }, [currentLang, getJobs]);
 
   return (
     <AnimatedPage text={t("navigation.experience")}>
+      {fetchError && <ErrorMsg message={fetchError} />}
       <section className={`no-border ${styles.sectionCV}`}>
         <div className="container">
           <div className="grid height-auto">
@@ -98,8 +109,8 @@ export default function ExperiencePage() {
                           <span className={styles.yearsTag}>{job.years}</span>
                         </div>
                         <ul className={styles.roles}>
-                          {job.roles.map((rol, i) => (
-                            <li key={i}>{rol.text}</li>
+                          {job.roles.split("|").map((rol, i) => (
+                            <li key={i}>{rol}</li>
                           ))}
                         </ul>
                       </div>

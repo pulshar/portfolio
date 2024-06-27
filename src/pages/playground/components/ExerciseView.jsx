@@ -5,15 +5,17 @@ import { Link, useParams, useNavigate } from "react-router-dom";
 import useTranslations from "../../../hooks/useTranslations";
 import { exercisesData } from "../data/exercises.js";
 import { ArrowLeft } from "lucide-react";
-import LoaderSpinner from "../../../components/loaderSpinner/loaderSpinner";
+import LoaderSpinner from "../../../components/loaderSpinner/LoaderSpinner";
 import { AnimatePresence } from "framer-motion";
+import useContentful from "../../../hooks/useContentful.js";
+import ErrorMsg from "../../../components/errorMsg/ErrorMsg.jsx";
 const MagneticButton = lazy(() => import("../exercises/magnetic-button"));
 const MaskCursor = lazy(() => import("../exercises/mask-cursor"));
 const TextAlongPath = lazy(() => import("../exercises/text-along-path"));
 const PerspectiveText = lazy(() => import("../exercises/perspective-text"));
 const CardsParallax = lazy(() => import("../exercises/cards-parallax"));
 const AnimatedList = lazy(() => import("../exercises/animated-list"));
-const StepWizard = lazy(() => import("../exercises/animated-step-wizard"));
+const StepWizard = lazy(() => import("../exercises/multi-step-wizard"));
 const ReorderableList = lazy(() => import("../exercises/reorderable-list"));
 const Perspective3D = lazy(() => import("../exercises/perspective-3d"));
 
@@ -35,22 +37,27 @@ export default function ExerciseView() {
   const navigate = useNavigate();
   const { itemId } = useParams();
 
+  const { getExerciseById } = useContentful();
+  const [fetchError, setFetchError] = useState("");
+
   const [exercise, setExercise] = useState({});
 
   useEffect(() => {
-    // If you're using Create React App and the file is in the public folder
     if (currentLang) {
-      setExercise(
-        exercisesData[currentLang].exercises.find(
-          (exercise) => exercise.id === itemId
-        )
-      );
+      getExerciseById(currentLang, itemId).then((response) => {
+        if (response) {
+          typeof response === "string"
+            ? setFetchError(response)
+            : setExercise(response);
+        }
+      });
     }
-  }, [currentLang, itemId]);
+  }, [currentLang, getExerciseById, itemId]);
 
   const Component = components[exercise.component];
   return (
     <>
+      {fetchError && <ErrorMsg message={fetchError} />}
       <div className={styles.textContainer}>
         <h2 className="heading-medium">{exercise?.title}</h2>
         <p
