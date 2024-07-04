@@ -3,12 +3,13 @@ import styles from "./exerciseView.module.scss";
 
 import { Link, useParams, useNavigate } from "react-router-dom";
 import useTranslations from "../../../hooks/useTranslations";
-import { exercisesData } from "../data/exercises.js";
+// import { exercisesData } from "../data/exercises.js";
 import { ArrowLeft } from "lucide-react";
 import LoaderSpinner from "../../../components/loaderSpinner/LoaderSpinner";
 import { AnimatePresence } from "framer-motion";
 import useContentful from "../../../hooks/useContentful.js";
 import ErrorMsg from "../../../components/errorMsg/ErrorMsg.jsx";
+import SEO from "../../../components/SEO/SEO.jsx";
 const MagneticButton = lazy(() => import("../exercises/magnetic-button"));
 const MaskCursor = lazy(() => import("../exercises/mask-cursor"));
 const TextAlongPath = lazy(() => import("../exercises/text-along-path"));
@@ -58,6 +59,13 @@ export default function ExerciseView() {
   return (
     <>
       {fetchError && <ErrorMsg message={fetchError} />}
+      <SEO
+        title={`Playground - ${exercise?.title}`}
+        description={exercise?.description}
+        name={`Playground - ${exercise?.title}`}
+        type="website"
+        url={`https://profile-aq.netlify.app/playground/${itemId}`}
+      />
       <div className={styles.textContainer}>
         <h2 className="heading-medium">{exercise?.title}</h2>
         <p

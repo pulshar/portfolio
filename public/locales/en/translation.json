@@ -15,6 +15,8 @@
   },
   "page": {
     "home": {
+      "metaTitle": "Frontend Designer and Developer",
+      "metaDescription": "Over the last twenty years I have worked for a variety of agencies and companies specialized in branding, advertising, ecommerce and product design.",
       "mainTitle": "I am Alvaro, Frontend Designer and Developer.",
       "subtitle01": "Focused on branding and digital product design.",
       "description01": "Over the last twenty years I have worked for a variety of agencies and companies specialized in branding, advertising, ecommerce and product design, helping to improve their digital products by balancing business priorities with those of the thousands of users who use their services.",
@@ -31,6 +33,8 @@
       "animatedParagraph": "The combination of my passion for design, code and interaction as well as keeping up with the latest technologies, practices, and standards has been crucial for my professional development and continues to be an exciting journey to witness and be a part of the web's evolution."
     },
     "about": {
+      "metaTitle": "About me",
+      "metaDescription": "Crafting digital solutions since 2001.",
       "mainTitle": "Crafting digital solutions since 2001.",
       "subtitle01": "The early years.",
       "description01": "It all started back when Flash and ActionScript ruled the web animation and interactive content scene, delivering an unmatched user experience. During this period, I built a solid foundation in creating dynamic web experiences without neglecting my other great passion, design. However, the evolution of technology and the shift towards new web standards marked the end of the Flash era and the beginning of a new chapter.",
@@ -41,15 +45,21 @@
       "animatedParagraph": "When I step away from digital work, I dive into my hobbies with gusto. Biking, trumpeting, and mountain exploration are my joys. They not only relax me but also ignite creativity and provide a necessary escape from the daily grind."
     },
     "experience": {
+      "metaTitle": "Experience",
+      "metaDescription": "Two decades of experiences.",
       "mainTitle": "Two decades of experiences.",
       "description": "I've been working in the industry since 2002. This is a chronological summary of my experiences."
     },
     "playground": {
+      "metaTitle": "Playground",
+      "metaDescription": "Section where I share some web experiments, concepts, ideas and layouts that break away from traditional design and showcase the latest in animation trends and techniques.",
       "mainTitle": "Experiments, concepts, ideas...",
       "description": "Here I will be sharing some web experiments, concepts, ideas and layouts that break away from traditional design and showcase the latest in animation trends and techniques. Keep in mind that some of these examples are intended for devices with rollover or hover events, so they might not be effective for other devices.",
       "btnText": "Back to List"
     },
     "contact": {
+      "metaTitle": "Contact",
+      "metaDescription": "Let's talk and get to know each other.",
       "mainTitle1": "Let's start",
       "mainTitle2": "something together.",
       "contactDetails": "Contact info",

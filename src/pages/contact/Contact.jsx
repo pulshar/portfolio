@@ -8,6 +8,7 @@ import avatar from "/images/small-avatar.png";
 import styles from "./Contact.module.scss";
 import ContactForm from "../../components/contactForm/ContactForm";
 import { ArrowRightIcon } from "lucide-react";
+import SEO from "../../components/SEO/SEO";
 
 export default function ContactPage() {
   const { t } = useTranslations();
@@ -15,6 +16,13 @@ export default function ContactPage() {
 
   return (
     <AnimatedPage text={t("navigation.contact")}>
+      <SEO
+        title={t("page.contact.metaTitle")}
+        description={t("page.contact.metaDescription")}
+        name={t("page.contact.metaTitle")}
+        type="website"
+        url="https://profile-aq.netlify.app/contact/"
+      />
       <section className={styles.sectionContact}>
         <div className={`container no-lines ${styles.contact}`}>
           <div className={`grid ${styles.body}`}>

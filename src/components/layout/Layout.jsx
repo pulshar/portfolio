@@ -8,6 +8,7 @@ import { AnimatePresence } from "framer-motion";
 import useScreenSize from "../../hooks/useScreenSize";
 import ScrollContextProvider from "../../contexts/scrollContext";
 import NetworkStatus from "../networkStatus/NetworkStatus";
+import { HelmetProvider } from "react-helmet-async";
 
 //pages
 // import Header from "../header/header";
@@ -60,27 +61,29 @@ export default function Layout() {
   }, [location.pathname]);
 
   return (
-    <ScrollContextProvider>
-      <NetworkStatus />
-      <Header />
-      <main id="main">
-        <AnimatePresence mode="wait" initial="false">
-          <Routes location={location} key={location.pathname}>
-            <Route index element={<HomePage />} />
-            <Route path="about" element={<AboutPage />} />
-            <Route path="experience" element={<ExperiencePage />} />
-            <Route path="contact" element={<ContactPage />} />
-            <Route path="playground" element={<PlaygroundPage />}>
-              <Route index element={<ExercisesList />} />
-              <Route path=":itemId" element={<ExerciseView />} />
-            </Route>
+    <HelmetProvider>
+      <ScrollContextProvider>
+        <NetworkStatus />
+        <Header />
+        <main id="main">
+          <AnimatePresence mode="wait" initial="false">
+            <Routes location={location} key={location.pathname}>
+              <Route index element={<HomePage />} />
+              <Route path="about" element={<AboutPage />} />
+              <Route path="experience" element={<ExperiencePage />} />
+              <Route path="contact" element={<ContactPage />} />
+              <Route path="playground" element={<PlaygroundPage />}>
+                <Route index element={<ExercisesList />} />
+                <Route path=":itemId" element={<ExerciseView />} />
+              </Route>
 
-            <Route path="*" element={<NotFoundPage />} />
-          </Routes>
-        </AnimatePresence>
-        {/* {location.pathname !== "/contact" && <Footer />} */}
-        {/* <Footer /> */}
-      </main>
-    </ScrollContextProvider>
+              <Route path="*" element={<NotFoundPage />} />
+            </Routes>
+          </AnimatePresence>
+          {/* {location.pathname !== "/contact" && <Footer />} */}
+          {/* <Footer /> */}
+        </main>
+      </ScrollContextProvider>
+    </HelmetProvider>
   );
 }

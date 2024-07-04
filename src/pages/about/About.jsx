@@ -16,12 +16,20 @@ import LogosMarqueeScroll from "../../components/logosMarquee/LogosMarqueeScroll
 import StickyParagraph from "../../components/paragraph/StickyParagraph";
 
 import InViewTextBlock from "../../components/isInView/InViewTextBlock";
+import SEO from "../../components/SEO/SEO";
 
 export default function AboutPage() {
   const { t } = useTranslations();
 
   return (
     <AnimatedPage text={t("navigation.about")}>
+      <SEO
+        title={t("page.about.metaTitle")}
+        description={t("page.about.metaDescription")}
+        name={t("page.about.metaTitle")}
+        type="website"
+        url="https://profile-aq.netlify.app/about/"
+      />
       <section className={`${styles.sectionAbout01}`}>
         <div className="container right-side-lines">
           <div className="grid">

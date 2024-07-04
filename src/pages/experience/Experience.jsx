@@ -19,6 +19,7 @@ import CustomCursor from "../../components/common/customCursor/CustomCursor";
 import MouseOverGallery from "./gallery/mouseOverGallery";
 import useContentful from "../../hooks/useContentful";
 import ErrorMsg from "../../components/errorMsg/ErrorMsg";
+import SEO from "../../components/SEO/SEO";
 
 export default function ExperiencePage() {
   const { t, i18n } = useTranslations();
@@ -57,6 +58,13 @@ export default function ExperiencePage() {
   return (
     <AnimatedPage text={t("navigation.experience")}>
       {fetchError && <ErrorMsg message={fetchError} />}
+      <SEO
+        title={t("page.experience.metaTitle")}
+        description={t("page.experience.metaDescription")}
+        name={t("page.experience.metaTitle")}
+        type="website"
+        url="https://profile-aq.netlify.app/experience/"
+      />
       <section className={`no-border ${styles.sectionCV}`}>
         <div className="container">
           <div className="grid height-auto">

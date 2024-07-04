@@ -15,6 +15,8 @@
   },
   "page": {
     "home": {
+      "metaTitle": "Diseñador Desarrollador Frontend",
+      "metaDescription": "Durante los últimos veinte años he trabajado con distintas agencias y empresas especializadas en branding, publicidad, ecommerce y diseño de producto",
       "mainTitle": "Soy Álvaro, Diseñador Desarrollador Frontend.",
       "subtitle01": "Entre el branding y el diseño de producto digital.",
       "description01": "Durante los últimos veinte años he trabajado con distintas agencias y empresas especializadas en branding, publicidad, ecommerce y diseño de producto, ayudando a mejorar sus productos digitales equilibrando las prioridades de negocio con las de los miles de usuarios que utilizan sus servicios.",
@@ -31,6 +33,8 @@
       "animatedParagraph": "La combinación de mi pasión por el diseño, la programación y la interacción y mantenerme al día con las últimas tecnologías, prácticas y estándares, ha sido clave para mi desarrollo profesional y sigue siendo un viaje emocionante presenciar y ser parte de la evolución de la web."
     },
     "about": {
+      "metaTitle": "Sobre mi",
+      "metaDescription": "Creando soluciones digitales desde 2001.",
       "mainTitle": "Creando soluciones digitales desde 2001.",
       "subtitle01": "Los primeros años.",
       "description01": "Todo comienza en la época en que Flash y ActionScript dominaban la escena de la animación web y el contenido interactivo, ofreciendo una experiencia de usuario sin precedentes. Durante este periodo adquirí una sólida base en la creación de experiencias web dinámicas sin dejar de lado mi otra gran pasión, el diseño. Sin embargo, la evolución de la tecnología y el cambio hacia nuevos estándares web marcaron el final de la era Flash y el inicio de una nueva etapa.",
@@ -41,15 +45,21 @@
       "animatedParagraph": "Cuando no estoy trabajando me gusta ir a montar en bici, tocar la trompeta o perderme por la montaña. Estas actividades no solo me relajan, sino que también me inspiran y me ayudan a escapar de la rutina diaria."
     },
     "experience": {
+      "metaTitle": "Experiencia",
+      "metaDescription": "Dos décadas de experiencias.",
       "mainTitle": "Dos décadas de experiencias.",
       "description": "Esp I've been working in the industry since 2010. This is a chronological summary of my experiences."
     },
     "playground": {
+      "metaTitle": "Playground",
+      "metaDescription": "Sección donde comparto algunos experimentos web, conceptos e ideas que se alejan del diseño tradicional y muestran lo último en tendencias y técnicas de animación.",
       "mainTitle": "Experimentos, conceptos, ideas...",
       "description": "Aquí iré compartiendo algunos experimentos web, conceptos e ideas que se  alejan del diseño tradicional y muestran lo último en tendencias y técnicas de animación. Ten en cuenta que algunos de estos ejemplos están pensados para dispositivos con eventos de rollover o hover, por lo que en otros dispositivos podrían no resultar efectivos.",
       "btnText": "Volver al listado"
     },
     "contact": {
+      "metaTitle": "Contacto",
+      "metaDescription": "Hablemos y conozcámonos mejor.",
       "mainTitle1": "Empecemos",
       "mainTitle2": "algo juntos.",
       "contactDetails": "Datos de contacto",
