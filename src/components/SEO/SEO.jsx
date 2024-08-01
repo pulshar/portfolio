@@ -1,7 +1,5 @@
 import { Helmet } from "react-helmet-async";
 export default function SEO({ title, description, type, url, isHome }) {
-  console.log(isHome);
-
   return (
     <Helmet>
       {/* Standard metadata tags */}

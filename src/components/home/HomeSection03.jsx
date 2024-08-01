@@ -41,6 +41,8 @@ export default function HomeSection03() {
               <Image
                 src="https://images.ctfassets.net/4uyjn751wq0h/4jIHUiDkQ0nzN7m7HBET2p/02a94946b05697965da99d4d975e160e/apps_cliente.png?fm=webp&w=600"
                 fallback="https://images.ctfassets.net/4uyjn751wq0h/4jIHUiDkQ0nzN7m7HBET2p/02a94946b05697965da99d4d975e160e/apps_cliente.png?w=600"
+                width={480}
+                height={355}
                 alt="App for Customers"
               />
             </div>
@@ -51,6 +53,8 @@ export default function HomeSection03() {
               <Image
                 src="https://images.ctfassets.net/4uyjn751wq0h/5B1t2h3MWW9Yti4qpnmsRT/e517b2e6bd8b720e1ed65ddee9073ae2/apps_prof.png?fm=webp&w=600"
                 fallback="https://images.ctfassets.net/4uyjn751wq0h/5B1t2h3MWW9Yti4qpnmsRT/e517b2e6bd8b720e1ed65ddee9073ae2/apps_prof.png?w=600"
+                width={480}
+                height={355}
                 alt="App for Companies"
               />
             </div>

@@ -23,6 +23,8 @@ export default function HomeSection02() {
               <Image
                 src="https://images.ctfassets.net/4uyjn751wq0h/6ctT55tsq9psfMgPwLjQ3M/f92e35b0d74a57ff6c26075897fbae52/fsm_tec.png?fm=webp&w=900"
                 fallback="https://images.ctfassets.net/4uyjn751wq0h/6ctT55tsq9psfMgPwLjQ3M/f92e35b0d74a57ff6c26075897fbae52/fsm_tec.png?w=900"
+                width={600}
+                height={400}
                 alt="Technicians App"
               />
             </ImageOnScroll>
@@ -33,6 +35,8 @@ export default function HomeSection02() {
               <Image
                 src="https://images.ctfassets.net/4uyjn751wq0h/3HPzJEefhJ1aYyS5gV06Ja/db476682619629d2e509d8f72df8800f/fsm_encuesta.png?fm=webp&w=900"
                 fallback="https://images.ctfassets.net/4uyjn751wq0h/3HPzJEefhJ1aYyS5gV06Ja/db476682619629d2e509d8f72df8800f/fsm_encuesta.png?w=900"
+                width={600}
+                height={400}
                 alt="Customers App"
               />
             </ImageOnScroll>

@@ -22,6 +22,8 @@ export default function HomeSection00() {
             <Image
               src="https://images.ctfassets.net/4uyjn751wq0h/6Z12SfyUxohx6uWqeDtVZQ/4740e02de8de0991dc3a4034c100088c/me_pic.png?fm=webp&w=580"
               fallback="https://images.ctfassets.net/4uyjn751wq0h/6Z12SfyUxohx6uWqeDtVZQ/4740e02de8de0991dc3a4034c100088c/me_pic.png?w=580"
+              width={580}
+              height={638}
               alt="Picture of me"
             />
           </IsInView>

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { motion, AnimatePresence, useInView } from "framer-motion";
 
@@ -39,6 +39,8 @@ export default function ExerciseCard({ data, setIsHovered }) {
               <Image
                 src={isInView && url ? `${url}?fm=webp&w=540&q=100` : ""}
                 fallback={isInView && url ? `${url}?w=540&q=100` : ""}
+                width={400}
+                height={257}
                 alt={title}
                 loading="lazy"
                 onLoad={() => {

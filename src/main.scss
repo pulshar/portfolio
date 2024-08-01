@@ -31,6 +31,7 @@ canvas,
 svg {
   display: block;
   max-width: 100%;
+  height: auto;
 }
 /*
   6. Remove built-in form typography styles
@@ -654,16 +655,15 @@ section:first-child {
   font-weight: 700;
   letter-spacing: -2.5px;
   line-height: 1;
-  // max-width: 13ch;
-  max-width: 95%;
+  width: 95%;
   @media (min-width: 30em) {
-    max-width: 70%;
+    width: 70%;
   }
   @media (min-width: 48em) {
-    max-width: 65%;
+    width: 65%;
   }
   @media (min-width: 60em) {
-    max-width: 60%;
+    width: 60%;
   }
 }
 .heading-medium {

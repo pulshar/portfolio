@@ -91,8 +91,10 @@ export default function Modal({ modal, items, currentLang }) {
                 key={`modal_${index}`}
               >
                 <Image
-                  src={`${url}?fm=webp&w=300&q=100`}
-                  fallback={`${url}?w=300&q=100`}
+                  src={`${url}?fm=webp&w=380&q=100`}
+                  fallback={`${url}?w=380&q=100`}
+                  width={380}
+                  height={244}
                   alt={title}
                 />
               </div>
