@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import useDetectDevice from "../../../hooks/useDetectDevice";
@@ -10,6 +10,7 @@ export default function MagneticRounded({
   children,
   bgColor,
   bgColorHover,
+  isSticky = false,
   ...attributes
 }) {
   const mapRange = (inputLower, inputUpper, outputLower, outputUpper) => {
@@ -39,9 +40,21 @@ export default function MagneticRounded({
   const circle = useRef(null);
   let timeline = useRef(null);
   let timeoutId = null;
+  const magnetic = useRef(null);
 
   const device = useDetectDevice();
   // console.log(device);
+
+  const manageMouseEnter = () => {
+    if (timeoutId) clearTimeout(timeoutId);
+    timeline.current.tweenFromTo("enter", "exit");
+  };
+
+  const manageMouseLeave = () => {
+    timeoutId = setTimeout(() => {
+      timeline.current.play();
+    }, 300);
+  };
 
   useGSAP(() => {
     timeline.current = gsap.timeline({ paused: true });
@@ -57,37 +70,66 @@ export default function MagneticRounded({
         "exit"
       );
   });
+  useEffect(() => {
+    // console.log(children)
+    const el = magnetic.current;
 
-  const manageMouseEnter = () => {
-    if (timeoutId) clearTimeout(timeoutId);
-    timeline.current.tweenFromTo("enter", "exit");
-  };
+    const handleMouseMove = (e) => {
+      const { clientX, clientY } = e;
+      const { height, width, left, top } =
+        magnetic.current.getBoundingClientRect();
+      const x = clientX - (left + width / 2);
+      const y = clientY - (top + height / 2);
+      xTo(x * 0.35);
+      yTo(y * 0.35);
+    };
 
-  const manageMouseLeave = () => {
-    timeoutId = setTimeout(() => {
-      timeline.current.play();
-    }, 300);
-  };
+    const handleMouseLeave = () => {
+      xTo(0);
+      yTo(0);
+    };
+
+    const xTo = gsap.quickTo(magnetic.current, "x", {
+      duration: 1,
+      ease: "elastic.out(1, 0.3)",
+    });
+    const yTo = gsap.quickTo(magnetic.current, "y", {
+      duration: 1,
+      ease: "elastic.out(1, 0.3)",
+    });
+
+    el.addEventListener("mousemove", handleMouseMove);
+    el.addEventListener("mouseleave", handleMouseLeave);
+
+    return () => {
+      el.addEventListener("mousemove", handleMouseMove);
+      el.addEventListener("mouseleave", handleMouseLeave);
+    };
+  }, []);
+
   return (
     <motion.div
+      ref={magnetic}
       className={styles.roundedButton}
       onPointerMove={(event) => {
-        if (device === "desktop") {
-          const item = event.currentTarget;
-          setTransform(item, event, x, y);
+        if (isSticky) {
+          if (device === "desktop") {
+            const item = event.currentTarget;
+            setTransform(item, event, x, y);
+          }
         }
       }}
-      onPointerLeave={(event) => {
-        x.set(0);
-        y.set(0);
+      onPointerLeave={() => {
+        if (isSticky) {
+          x.set(0);
+          y.set(0);
+        }
       }}
       onMouseEnter={device === "desktop" ? manageMouseEnter : () => null}
       onMouseLeave={device === "desktop" ? manageMouseLeave : () => null}
       style={{
         backgroundColor: bgColor ? bgColor : null,
         overflow: "hidden",
-        x,
-        y,
       }}
       {...attributes}
     >

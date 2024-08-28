@@ -156,6 +156,7 @@ export default function Header() {
         <MagneticRounded
           // bgColor="hsl(30 100% 50%)"
           className={styles.buttonCircle}
+          isSticky
           onClick={() => {
             isActive ? closeSideNav() : openSideNav();
           }}

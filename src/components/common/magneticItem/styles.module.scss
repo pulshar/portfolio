@@ -21,7 +21,7 @@
     z-index: 2;
     position: relative;
     color: var(--clr-text-100);
-    transition: color 0.4s linear, transform 1s var(--elastic-out);
+    transition: color 0.4s linear;
   }
 
   @media (hover: hover) {

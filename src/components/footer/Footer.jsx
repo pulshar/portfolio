@@ -59,6 +59,7 @@ export default function Footer() {
                   bgColor="var(--clr-brand)"
                   bgColorHover="var(--clr-brand-hover)"
                   className={styles.buttonCircle}
+                  isSticky
                 >
                   {t("footer.btnText")}
                 </MagneticRounded>

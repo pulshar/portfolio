@@ -130,6 +130,7 @@ export default function ContactForm() {
               bgColor="var(--clr-brand)"
               bgColorHover="var(--clr-brand-hover)"
               className={styles.buttonCircle}
+              isSticky
             >
               {isSent
                 ? t("page.contact.btnTextSent")
