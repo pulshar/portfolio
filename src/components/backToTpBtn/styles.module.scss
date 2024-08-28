@@ -1,0 +1,50 @@
+.progress {
+  position: fixed;
+  bottom: clamp(1.25rem, 0.75rem + 2.5vw, 2.25rem);
+  right: clamp(1.25rem, 0.75rem + 2.5vw, 2.25rem);
+  width: 60px;
+  height: 60px;
+  margin: 0;
+  padding: 0;
+  z-index: 50;
+
+  .backTopBtn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+    transform: scale(1);
+    .icon {
+      position: absolute;
+      transform: rotate(0);
+      z-index: 2;
+    }
+    svg {
+      transform: rotate(-90deg);
+    }
+    circle {
+      stroke-dashoffset: 0;
+      stroke-width: 4px;
+      fill: none;
+    }
+    .bg {
+      stroke: var(--clr-text-100);
+      opacity: 0.2;
+      fill: var(--clr-text-100);
+      transition: opacity 0.2s ease;
+    }
+    .indicator {
+      stroke: var(--clr-text-100);
+    }
+    &:hover {
+      transform: scale(1.2);
+      .icon {
+        stroke: var(--clr-bg);
+      }
+      .bg {
+        opacity: 1;
+      }
+    }
+  }
+}

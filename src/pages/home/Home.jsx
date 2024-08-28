@@ -3,6 +3,7 @@ import AnimatedPage from "../../components/animatedPage/AnimatedPage";
 import useTranslations from "../../hooks/useTranslations";
 import SliderHome from "../../components/slider/SliderHome";
 import Footer from "../../components/footer/Footer";
+// import BackToTopBtn from "../../components/backToTpBtn/BackToTopBtn";
 
 import HomeSection01 from "../../components/home/HomeSection01";
 import HomeSection02 from "../../components/home/HomeSection02";
@@ -54,6 +55,7 @@ export default function HomePage() {
         </div>
       </section>
       <Footer />
+      {/* <BackToTopBtn /> */}
     </AnimatedPage>
   );
 }
