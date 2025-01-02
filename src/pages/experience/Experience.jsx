@@ -28,7 +28,7 @@ export default function ExperiencePage() {
   const [jobs, setJobs] = useState([]);
   const [customcursor, setCustomcursor] = useState({ active: false });
   const firstRender = useRef(true);
-  const [years, setYears] = useState("2022-2012");
+  const [years, setYears] = useState("2024-2012");
   const [activeSlide, setActiveSlide] = useState(0);
   const prevSlide = usePreviousValue(activeSlide);
 
@@ -36,11 +36,7 @@ export default function ExperiencePage() {
   const [fetchError, setFetchError] = useState("");
 
   const manageYear = (index) => {
-    if (index === 0) setYears("2022-2012");
-    if (index === 1) setYears("2012-2009");
-    if (index === 2) setYears("2009-2007");
-    if (index === 3) setYears("2007-2003");
-    if (index === 4) setYears("2003-2001");
+    setYears(jobs[index].years);
     setActiveSlide(index);
   };
   useEffect(() => {

@@ -78,7 +78,7 @@ export default function Footer() {
             {/* <div> */}
             <span>
               <h5>{t("footer.version")}</h5>
-              <p>2024 © Quevedo</p>
+              <p>{new Date().getFullYear()} © Quevedo</p>
             </span>
             <span>
               <h5>{t("footer.localTime")}</h5>

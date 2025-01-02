@@ -54,7 +54,7 @@ export default function ContactPage() {
               {/* <div> */}
               <span>
                 <h5>{t("page.contact.version")}</h5>
-                <p>2024 © Quevedo</p>
+                <p>{new Date().getFullYear()} © Quevedo</p>
               </span>
               <span>
                 <h5>{t("page.contact.localTime")}</h5>
