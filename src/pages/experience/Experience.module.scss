@@ -1,4 +1,8 @@
 .sectionExperience {
+  // padding-bottom: clamp(6rem, 4.8571rem + 5.7143vw, 10rem);
+  .gridSlider {
+    grid-template-rows: auto 1fr;
+  }
   .mainTitle {
     grid-column: 1 / -1;
     align-self: start;
@@ -62,9 +66,8 @@
     }
   }
   .yearsWrapper {
-    // top: 22.35%;
     position: absolute;
-    top: 347px;
+    top: 11rem;
     left: 0;
     display: grid;
     width: 100vw;
@@ -76,34 +79,34 @@
     // -webkit-text-stroke-width: 1.5px;
     // -webkit-text-stroke-color: var(--clr-text-10);
     @media (min-width: 22.5em) {
-      top: 290px;
+      top: 10.5rem;
     }
     @media (min-width: 22.9375em) {
-      top: 295px;
+      top: 10rem;
     }
     @media (min-width: 30em) {
-      top: 335px;
+      top: 9.5rem;
     }
     @media (min-width: 35em) {
-      top: 283px;
+      top: 9rem;
     }
     @media (min-width: 40em) {
-      top: 27%;
+      top: 8rem;
     }
     @media (min-width: 51em) {
-      top: 29%;
+      top: 8rem;
     }
     @media (min-width: 53em) {
-      top: 32%;
+      top: 8rem;
     }
     @media (min-width: 60em) {
-      top: 33%;
+      top: 7rem;
     }
     @media (min-width: 80em) {
-      top: 30%;
+      top: 7rem;
     }
     @media (min-width: 110em) {
-      top: 27%;
+      top: 5.5rem;
     }
   }
   .years {
@@ -122,5 +125,60 @@
     //   -webkit-text-stroke-width: unset;
     //   -webkit-text-stroke-color: unset;
     // }
+  }
+}
+.sectionCV {
+  .mainTitle {
+    grid-column: 1 / -1;
+    align-self: start;
+    @media (min-width: 30em) {
+      grid-column: 2 / -1;
+    }
+    @media (min-width: 48em) {
+      grid-column: 3 / -1;
+    }
+  }
+  .textContainer {
+    grid-column: 1 / -1;
+    // margin-top: 3rem;
+    margin-bottom: clamp(4rem, 1.5rem + 5vw, 6rem);
+    @media (min-width: 30em) {
+      grid-column: 2 / -2;
+    }
+    @media (min-width: 40em) {
+      grid-column: 2 / span 7;
+      // margin-top: 0;
+      // margin-bottom: 0;
+    }
+    @media (min-width: 48em) {
+      // margin-top: 3rem;
+      grid-column: 3 / span 5;
+      align-self: start;
+    }
+    @media (min-width: 60em) {
+      // margin-top: 3rem;
+      grid-column: 3 / span 4;
+      align-self: start;
+    }
+  }
+  .cvBlock {
+    grid-column: 1 / -1;
+    @media (min-width: 30em) {
+      grid-column: 2 / -2;
+    }
+    @media (min-width: 48em) {
+      grid-column: 3 / span 8;
+    }
+    .title {
+      color: var(--clr-text-40);
+      font-weight: 500;
+      font-size: 0.725rem;
+      @media (min-width: 30em) {
+        font-size: 0.8rem;
+      }
+      font-family: var(--custom-font);
+      text-transform: uppercase;
+      margin-bottom: 25px;
+    }
   }
 }

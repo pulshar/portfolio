@@ -1,0 +1,31 @@
+.listItem {
+  position: relative;
+  padding: var(--padding);
+  border-radius: calc(var(--b-radius) / 2);
+  transition: background-color 0.15s;
+  background-color: var(--clr-bg);
+  border: 1px solid var(--clr-text-20);
+  transition: background-color 0.2s;
+  cursor: grab;
+  &:active {
+    cursor: grabbing;
+    z-index: 9999;
+  }
+  &:hover {
+    // border-color: var(--clr-text-100);
+    background-color: var(--clr-bg-solid);
+  }
+  .number {
+    color: var(--clr-brand);
+  }
+  .title {
+    font-weight: bold;
+  }
+  .subtitle {
+    opacity: 0.8;
+    font-size: 0.9rem;
+  }
+  &:not(:last-of-type) {
+    margin-bottom: 0.5rem;
+  }
+}

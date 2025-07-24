@@ -1,0 +1,68 @@
+.mainTitle {
+  grid-column: 1 / -1;
+  align-self: start;
+  @media (min-width: 30em) {
+    grid-column: 2 / -1;
+  }
+  @media (min-width: 48em) {
+    grid-column: 3 / -1;
+  }
+}
+
+.imagesContainerVert {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1rem, 0.3333rem + 2.963vw, 3rem);
+  order: 2;
+  @media (min-width: 40em) {
+    grid-column: 2 / -2;
+  }
+  @media (min-width: 48em) {
+    order: unset;
+    grid-column: 2 / span 5;
+  }
+  @media (min-width: 60em) {
+    margin-top: 34rem;
+  }
+}
+.imageContainer {
+  background-color: var(--clr-text-20);
+  // transform: all 0.2s;
+  overflow: hidden;
+  aspect-ratio: 3 / 2;
+  display: flex;
+  align-items: flex-end;
+  img {
+    // transform: translateY(calc(var(--progress) * 40px));
+    scale: calc(1 + var(--progress) / 1.5);
+    rotate: calc(var(--progress) * -10deg);
+    // scale: 1.33;
+  }
+}
+.textContainer {
+  grid-column: 1 / -1;
+  margin-bottom: clamp(4rem, 1.5rem + 5vw, 6rem);
+  @media (min-width: 30em) {
+    grid-column: 2 / -2;
+  }
+  @media (min-width: 40em) {
+    grid-column: 3 / span 8;
+  }
+  @media (min-width: 48em) {
+    grid-column: 8 / span 4;
+    align-self: start;
+    margin-bottom: 0;
+  }
+}
+.outlinedBox {
+  border: 2px solid var(--clr-text-100);
+  // background-color: var(--clr-bg-solid);
+  padding: 1.25rem 2rem;
+  margin-top: 3rem;
+  // margin-top: 3rem;
+
+  font-size: 0.875em;
+  width: fit-content;
+  font-style: italic;
+}

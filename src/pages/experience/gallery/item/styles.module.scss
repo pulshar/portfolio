@@ -1,0 +1,98 @@
+.itemHover {
+  border-top: 1px solid var(--clr-text-20);
+  cursor: pointer;
+  a {
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    align-items: center;
+    padding: 40px 50px;
+  }
+}
+.itemHover:last-of-type {
+  border-bottom: 1px solid var(--clr-text-20);
+}
+.itemHover .title {
+  display: flex;
+  gap: 1rem;
+  align-items: baseline;
+  transition: all 0.4s;
+}
+.itemHover:hover .title {
+  transform: translateX(-15px);
+  opacity: 0.5;
+}
+
+.itemHover:hover p {
+  transform: translateX(15px);
+  opacity: 0.5;
+}
+
+.itemHover h3 {
+  font-size: clamp(2rem, 2.2143rem + 1.4286vw, 3rem);
+  margin: 0px;
+  font-weight: 400;
+}
+
+.itemHover p {
+  transition: all 0.4s;
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--clr-text-70);
+  pointer-events: none;
+}
+
+.item {
+  &:first-of-type {
+    margin-bottom: clamp(4rem, 1.5rem + 5vw, 6rem);
+    @media (min-width: 30em) {
+      margin-bottom: 0;
+    }
+  }
+  .imageWrapper {
+    padding: clamp(0.625rem, 0.4519rem + 0.7692vw, 1.25rem);
+    background-color: var(--clr-text-20);
+    .imageOverlay {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+  }
+  .title {
+    display: flex;
+    gap: 1rem;
+    justify-content: space-between;
+    align-items: baseline;
+    margin: 1rem 0 1rem;
+    border-bottom: 1px solid var(--clr-text-20);
+    h3 {
+      font-size: clamp(1.5rem, 1.3005rem + 0.6383vw, 1.875rem);
+      margin-bottom: 1rem;
+      font-weight: 400;
+    }
+  }
+  .subtitle {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--clr-text-70);
+  }
+  p,
+  span {
+    font-size: 1rem;
+    font-weight: 400;
+    pointer-events: none;
+  }
+  svg {
+    transition: all 0.3s;
+  }
+}
+@media (hover: hover) {
+  /* when hover is supported */
+  .item:hover svg {
+    transform: translateY(5px);
+    opacity: 0.5;
+  }
+}

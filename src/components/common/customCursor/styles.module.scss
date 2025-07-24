@@ -55,7 +55,9 @@
 .activeArea {
   grid-column: 1 / -1;
   // margin-top: 3rem;
-  margin-bottom: clamp(6rem, 4.8571rem + 5.7143vw, 10rem);
+  margin-left: calc(
+    clamp(2rem, 0.8923rem + 4.9231vw, 6rem) * -1
+  ); // para el efecto de la máscara gradiente
   position: relative;
   user-select: none;
   // cursor: none;

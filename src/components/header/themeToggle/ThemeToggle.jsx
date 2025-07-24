@@ -15,7 +15,7 @@ export default function ThemeToggle({ sidebarDropdown }) {
     const currentTheme = localStorage.getItem("theme");
 
     if (currentTheme) {
-      document.querySelector("body").setAttribute("data-theme", currentTheme);
+      document.documentElement.dataset.theme = currentTheme;
       setIcon(currentTheme);
     } else {
       const defaultIcon =
@@ -73,7 +73,7 @@ export default function ThemeToggle({ sidebarDropdown }) {
     };
 
     const handleItemClick = (item) => {
-      document.querySelector("body").setAttribute("data-theme", item.label);
+      document.documentElement.dataset.theme = item.label;
       // localStorage.setItem("theme", item);
       setAnimIcon(true);
       setIcon(item.label);

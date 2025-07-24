@@ -55,11 +55,11 @@
       align-items: center;
       justify-content: center;
       &.alignStart {
-        align-items: start;
+        align-items: flex-start;
       }
     }
     svg {
-      max-width: 80%;
+      width: 80%;
       :nth-child(1) {
         fill: var(--clr-text-100);
       }
@@ -100,6 +100,9 @@
   }
 }
 .sectionAbout02 {
+  @media (min-width: 60rem) {
+    padding-bottom: 0 !important;
+  }
   .mainTitle {
     grid-column: 1 / -1;
     align-self: start;
@@ -114,7 +117,7 @@
   .textContainer {
     grid-column: 1 / -1;
     // margin-top: 3rem;
-    margin-bottom: clamp(5rem, 4.4286rem + 2.8571vw, 7rem);
+    margin-bottom: clamp(4rem, 1.5rem + 5vw, 6rem);
     @media (min-width: 30em) {
       grid-column: 2 / -2;
     }
@@ -126,11 +129,13 @@
     @media (min-width: 48em) {
       // margin-top: 3rem;
       grid-column: 3 / span 4;
+      align-self: start;
+      margin-bottom: clamp(6rem, 4.8571rem + 5.7143vw, 10rem);
     }
     &.sticky {
       @media (min-width: 40em) {
         position: sticky;
-        top: clamp(5rem, 4.4286rem + 2.8571vw, 7rem);
+        top: clamp(6rem, 4.8571rem + 5.7143vw, 10rem);
         align-self: start;
       }
     }
@@ -156,14 +161,36 @@
       align-items: center;
       justify-content: center;
       &.alignStart {
-        align-items: start;
+        align-items: flex-start;
       }
     }
     svg {
-      max-width: 80%;
+      width: 80%;
       :nth-child(1) {
         fill: var(--clr-text-100);
       }
+    }
+  }
+}
+.sectionAbout03 {
+  height: 100vh;
+  .textContainer {
+    grid-column: 1 / -1;
+    // margin-top: 3rem;
+    margin-bottom: clamp(4rem, 1.5rem + 5vw, 6rem);
+    @media (min-width: 30em) {
+      grid-column: 2 / -2;
+    }
+    @media (min-width: 40em) {
+      grid-column: 2 / span 5;
+      // margin-top: 0;
+      // margin-bottom: 0;
+    }
+    @media (min-width: 48em) {
+      // margin-top: 3rem;
+      grid-column: 3 / span 4;
+      align-self: start;
+      margin-bottom: clamp(6rem, 4.8571rem + 5.7143vw, 10rem);
     }
   }
 }
@@ -269,7 +296,7 @@
   .imageContainer {
     position: relative;
     display: flex;
-    align-items: end;
+    align-items: flex-end;
     justify-content: end;
     background-color: var(--clr-text-20);
     // transform: all 0.2s;
@@ -354,7 +381,7 @@
   }
   .imageContainer {
     display: flex;
-    align-items: end;
+    align-items: flex-end;
     justify-content: center;
     background-color: var(--clr-text-20);
     // transform: all 0.2s;
@@ -404,7 +431,7 @@
   }
   .imageContainer {
     display: flex;
-    align-items: end;
+    align-items: flex-end;
     justify-content: center;
     background-color: var(--clr-text-20);
     // transform: all 0.2s;

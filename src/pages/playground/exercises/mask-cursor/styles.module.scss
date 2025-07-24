@@ -1,0 +1,41 @@
+.exerciseWrapper {
+  grid-column: 1 / -1;
+  background-color: var(--clr-text-20);
+  .container {
+    height: 100vh;
+    position: relative;
+
+    .mask,
+    .body {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(2.65rem, 2.0027rem + 3.1915vw, 4.875rem);
+      text-wrap: balance;
+      font-weight: 700;
+      letter-spacing: -2.5px;
+      line-height: 1.1;
+      color: var(--clr-text-70);
+      cursor: default;
+
+      p {
+        width: 82%;
+        padding: 1rem;
+      }
+      span {
+        color: var(--clr-brand);
+      }
+    }
+
+    .mask {
+      mask-image: url("mask.svg");
+      mask-repeat: no-repeat;
+      mask-size: 30px;
+      background: var(--clr-brand);
+      position: absolute;
+      color: var(--clr-bg);
+    }
+  }
+}

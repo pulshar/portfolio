@@ -1,0 +1,111 @@
+// .gallery {
+//   height: 175vh;
+//   .galleryWrapper {
+//     // background: red;
+//     display: grid;
+//     grid-template-columns: repeat(3, 1fr);
+//     gap: var(--container-padding-inline);
+//     padding: var(--container-padding-inline);
+
+//     @media (min-width: 80em) {
+//       grid-template-columns: repeat(4, 1fr);
+//     }
+
+//     overflow: hidden;
+//     .column {
+//       position: relative;
+//       display: flex;
+//       flex-direction: column;
+//       gap: var(--container-padding-inline);
+
+//       mix-blend-mode: luminosity;
+//       .imageContainer {
+//         position: relative;
+//         border: 1px solid var(--clr-text-10);
+//         // border-radius: 0.65rem;
+//         overflow: hidden;
+//         img {
+//           object-fit: cover;
+//         }
+//       }
+//       &:nth-of-type(1) {
+//         top: -45%;
+//       }
+//       &:nth-of-type(2) {
+//         top: -95%;
+//       }
+//       &:nth-of-type(3) {
+//         top: -45%;
+//       }
+//       &:nth-of-type(4) {
+//         top: -75%;
+//       }
+//     }
+//   }
+// }
+
+.gallery {
+  width: 100%;
+  height: 175vh;
+  display: flex;
+  overflow: hidden;
+}
+
+.gallery .galleryWrapper {
+  position: relative;
+  top: -12.5vh;
+  height: 220vh;
+  display: flex;
+  gap: 1vw;
+  padding: 1vw;
+  width: 100%;
+}
+
+.gallery .galleryWrapper .column {
+  position: relative;
+  height: 100%;
+  width: 25%;
+  min-width: 350px;
+  display: flex;
+  flex-direction: column;
+  gap: 1vw;
+  white-space: nowrap;
+}
+
+.gallery .galleryWrapper .column .imageContainer {
+  height: 33%;
+  width: 100%;
+  position: relative;
+  // border-radius: 1vw;
+  border: 1px solid var(--clr-text-20);
+  overflow: hidden;
+}
+
+.gallery .galleryWrapper .column .imageContainer img {
+  object-fit: cover;
+  position: absolute;
+  height: 100%;
+  width: 100%;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  color: transparent;
+  opacity: 0.85;
+}
+
+.gallery .galleryWrapper .column:first-of-type {
+  top: -30%;
+}
+
+.gallery .galleryWrapper .column:nth-of-type(2) {
+  top: -70%;
+}
+
+.gallery .galleryWrapper .column:nth-of-type(3) {
+  top: -30%;
+}
+
+.gallery .galleryWrapper .column:nth-of-type(4) {
+  top: -60%;
+}

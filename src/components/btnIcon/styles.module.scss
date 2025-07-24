@@ -1,0 +1,41 @@
+.btnPop {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  appearance: none;
+  width: 30px;
+  @media (min-width: 48em) {
+    width: 28px;
+  }
+  aspect-ratio: 1;
+  border-radius: 50%;
+  text-align: inherit;
+  box-shadow: none;
+  padding: 0;
+  background-color: var(--clr-bg);
+  border: 1px solid var(--clr-text-20);
+  outline: 1px solid transparent;
+  cursor: pointer;
+  font: inherit;
+  margin-top: 1.5rem;
+  backdrop-filter: blur(3px);
+  transition: all 0.25s var(--ease-out-back);
+  z-index: 2;
+  svg {
+    color: var(--clr-text-70);
+    width: 6px;
+    height: 12px;
+  }
+  @media (hover: hover) {
+    /* when hover is supported */
+    &:hover {
+      background-color: var(--clr-text-70);
+      border: 3px solid var(--clr-bg);
+      outline: 10px solid var(--clr-text-10);
+      svg {
+        color: var(--clr-bg);
+      }
+    }
+  }
+}

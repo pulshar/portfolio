@@ -1,0 +1,55 @@
+.sliderContainer {
+  --size: clamp(11.25rem, 9.8654rem + 6.1538vw, 16.25rem);
+  --gap: calc(var(--size) / 20);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--gap);
+  overflow: hidden;
+  mask-image: linear-gradient(
+    var(--mask-direction, to right),
+    hsl(0 0% 0% / 0),
+    hsl(0 0% 0% / 1) 20%,
+    hsl(0 0% 0% / 1) 80%,
+    hsl(0 0% 0% / 0)
+  );
+  @media (max-width: 59.999em) {
+    padding-inline: var(--container-padding-inline);
+    --mask-direction: to bottom;
+    flex-direction: row;
+  }
+  @media (min-width: 40em) and (max-width: 59.999em) {
+    mask-image: none;
+    position: absolute;
+    top: 0px;
+    right: 0px;
+    width: 50vw;
+  }
+}
+
+// Original css for letters animation
+// .sliderContainer {
+//   position: absolute;
+//   top: 50%;
+//   transform: translateY(-50%);
+// }
+
+// .slider {
+//   position: relative;
+// }
+
+// .slider p {
+//   position: relative;
+//   margin: 0px;
+//   color: var(--clr-text-100);
+//   font-size: 230px;
+//   font-weight: 500;
+//   padding-right: 50px;
+//   white-space: nowrap !important;
+// }
+
+// .slider p:nth-of-type(2) {
+//   position: absolute;
+//   left: 100%;
+//   top: 0;
+// }

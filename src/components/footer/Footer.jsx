@@ -45,6 +45,8 @@ export default function Footer() {
                 <motion.img
                   style={{ y: yAvatar, filter: filterAvatar }}
                   alt="My Avatar"
+                  width={130}
+                  height={130}
                   src={avatar}
                 />
               </div>
@@ -54,8 +56,10 @@ export default function Footer() {
             <motion.div style={{ x }} className={styles.buttonContainer}>
               <Link to="/contact">
                 <MagneticRounded
-                  bgColor="hsl(30 100% 50%)"
+                  bgColor="var(--clr-brand)"
+                  bgColorHover="var(--clr-brand-hover)"
                   className={styles.buttonCircle}
+                  isSticky
                 >
                   {t("footer.btnText")}
                 </MagneticRounded>
@@ -73,17 +77,17 @@ export default function Footer() {
           <div className={styles.info}>
             {/* <div> */}
             <span>
-              <h3>{t("footer.version")}</h3>
-              <p>2024 © Quevedo</p>
+              <h5>{t("footer.version")}</h5>
+              <p>{new Date().getFullYear()} © Quevedo</p>
             </span>
             <span>
-              <h3>{t("footer.localTime")}</h3>
+              <h5>{t("footer.localTime")}</h5>
               <p>{time.time}</p>
             </span>
 
             {/* <div>
            <span>
-             <h3>socials</h3>
+             <h5>socials</h5>
              <MagneticItem>
                <p>Awwwards</p>
              </MagneticItem>

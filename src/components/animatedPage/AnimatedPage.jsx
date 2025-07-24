@@ -1,10 +1,12 @@
-/* eslint-disable react/display-name */
 import { motion } from "framer-motion";
 import styles from "./styles.module.scss";
 import { useEffect } from "react";
 import Logo from "../../assets/svg/Logo";
+import { useScrollContext } from "../../contexts/scrollContext";
 
-const AnimatedPage = ({ children, text, scroll }) => {
+const AnimatedPage = ({ children, text }) => {
+  const { scroll } = useScrollContext();
+
   const body = document.querySelector("body");
 
   const pageVariants = {
@@ -32,13 +34,19 @@ const AnimatedPage = ({ children, text, scroll }) => {
       window.scrollTo(0, 0);
     };
     goToTop();
-    if (scroll && scroll.current) scroll.current.stop();
+    if (scroll.current) scroll.current.stop();
 
     body.classList.add("noScroll");
     setTimeout(() => {
-      if (scroll && scroll.current) scroll.current.start();
+      if (scroll.current) scroll.current.start();
       body.classList.remove("noScroll");
     }, 1000);
+
+    const newContainer = document.getElementById("main");
+    if (scroll.current) {
+      // Call the method to add scroll elements from the new container
+      scroll.current.addScrollElements(newContainer);
+    }
   }, []);
   return (
     <>

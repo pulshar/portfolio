@@ -43,6 +43,7 @@
         margin-top: -0.33rem;
       }
       color: var(--clr-text-100);
+      caret-color: var(--clr-brand);
       &:focus {
         outline: 0;
         outline-width: 1px !important;
@@ -51,9 +52,19 @@
         border: 0;
       }
       &::placeholder {
-        color: var(--clr-text-60);
+        color: var(--clr-text-70);
       }
     }
+    textarea {
+      height: 100px;
+    }
+    @supports (field-sizing: content) {
+      textarea {
+        height: auto;
+        field-sizing: content;
+      }
+    }
+
     input:-webkit-autofill,
     input:-webkit-autofill:hover,
     input:-webkit-autofill:focus,
@@ -70,7 +81,7 @@
   position: relative;
   display: flex;
   align-items: center;
-  margin-block: 4rem clamp(4rem, 2.8571rem + 5.7143vw, 8rem);
+  margin-block: 5rem clamp(4rem, 2.8571rem + 5.7143vw, 8rem);
   .line {
     width: 100%;
     border: 1px solid var(--clr-text-08);

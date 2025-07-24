@@ -12,6 +12,7 @@
   "dependencies": {
     "@gsap/react": "^2.1.0",
     "@hookform/resolvers": "^3.3.4",
+    "contentful": "^10.11.8",
     "framer-motion": "^10.16.16",
     "gsap": "^3.12.5",
     "i18next": "^23.7.11",
@@ -21,6 +22,8 @@
     "lucide-react": "^0.302.0",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
+    "react-ga4": "^2.1.0",
+    "react-helmet-async": "^2.0.5",
     "react-hook-form": "^7.49.3",
     "react-i18next": "^14.0.0",
     "react-router-dom": "^6.21.1",
@@ -31,11 +34,15 @@
     "@types/react": "^18.2.43",
     "@types/react-dom": "^18.2.17",
     "@vitejs/plugin-react": "^4.2.1",
+    "autoprefixer": "^10.4.19",
     "eslint": "^8.55.0",
     "eslint-plugin-react": "^7.33.2",
     "eslint-plugin-react-hooks": "^4.6.0",
     "eslint-plugin-react-refresh": "^0.4.5",
     "sass": "^1.69.5",
     "vite": "^5.0.8"
-  }
+  },
+  "browserslist": [
+    "defaults"
+  ]
 }

@@ -4,23 +4,32 @@ import AnimatedPage from "../../components/animatedPage/AnimatedPage";
 
 // import Paragraph from "../../components/paragraph/Paragraph";
 import useTranslations from "../../hooks/useTranslations";
-import Slider from "../../components/slider/Slider";
 import Footer from "../../components/footer/Footer";
-import Image from "../../components/common/image/Image";
-import IsInView from "../../components/isInView/isInView";
 
 import { useTransform, motion, useScroll, useSpring } from "framer-motion";
 import { useRef } from "react";
 // import VideoPlayer from "../../components/videoPlayer/VideoPlayer";
 
-import StickyParagraph from "../../components/paragraph/StickyParagraph";
 import Logo from "../../assets/svg/Logo";
+// import LogosMarquee from "../../components/logosMarquee/LogosMarquee";
+import LogosMarqueeScroll from "../../components/logosMarquee/LogosMarqueeScroll";
+import StickyParagraph from "../../components/paragraph/StickyParagraph";
 
-export default function AboutPage({ scroll }) {
+import InViewTextBlock from "../../components/isInView/InViewTextBlock";
+import SEO from "../../components/SEO/SEO";
+
+export default function AboutPage() {
   const { t } = useTranslations();
 
   return (
-    <AnimatedPage scroll={scroll} text={t("navigation.about")}>
+    <AnimatedPage text={t("navigation.about")}>
+      <SEO
+        title={t("page.about.metaTitle")}
+        description={t("page.about.metaDescription")}
+        name={t("page.about.metaTitle")}
+        type="website"
+        url="https://profile-aq.netlify.app/about/"
+      />
       <section className={`${styles.sectionAbout01}`}>
         <div className="container right-side-lines">
           <div className="grid">
@@ -35,26 +44,39 @@ export default function AboutPage({ scroll }) {
           </div>
         </div>
       </section>
-      <section className={`pb-0 ${styles.sectionAbout02}`}>
+      <section className={`${styles.sectionAbout02}`}>
         <div className="container">
           <div className="grid">
             {/* <h1 className={`heading-big ${styles.mainTitle}`}>
               {t("page.home.mainTitle")}
             </h1> */}
             <div className={`${styles.textContainer} ${styles.sticky}`}>
-              <h2 className="heading-medium">{t("page.about.subtitle02")}</h2>
-              <p>{t("page.about.description02")}</p>
-              {/* <h2 className="heading-medium">{t("page.about.subtitle03")}</h2> */}
+              <InViewTextBlock>
+                <h2 className="heading-medium">{t("page.about.subtitle02")}</h2>
+                <p>{t("page.about.description02")}</p>
+                {/* <h2 className="heading-medium">{t("page.about.subtitle03")}</h2> */}
+              </InViewTextBlock>
             </div>
+
             <LogoContainer2 />
           </div>
         </div>
       </section>
+      <section className={`bg-lines-right ${styles.sectionAbout03}`}>
+        <div className="grid container no-lines height-auto">
+          <div className={styles.textContainer}>
+            <InViewTextBlock>
+              <h2 className="heading-medium">{t("page.about.subtitle03")}</h2>
+              <p>{t("page.about.description03")}</p>
+            </InViewTextBlock>
+          </div>
+        </div>
 
-      <section>
+        <LogosMarqueeScroll />
+      </section>
+      <section style={{ paddingBlock: 0 }}>
         <StickyParagraph paragraph={t("page.about.animatedParagraph")} />
       </section>
-
       <Footer />
     </AnimatedPage>
   );

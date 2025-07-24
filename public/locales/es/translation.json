@@ -3,7 +3,7 @@
     "home": "Inicio",
     "about": "Sobre mi",
     "experience": "Experiencia",
-    "work": "Trabajos",
+    "playground": "Playground",
     "contact": "Contacto"
   },
   "footer": {
@@ -11,36 +11,58 @@
     "mainTitle2": "en contacto.",
     "btnText": "Saluda!",
     "version": "Versión",
-    "localTime": "Hora local",
-    "description": "Lorem Ipsum is simply dummy text and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised Lorem Ipsum passages, and more recently with desktop."
+    "localTime": "Hora local"
   },
   "page": {
     "home": {
+      "metaTitle": "Diseñador Desarrollador Frontend",
+      "metaDescription": "Durante los últimos veinte años he trabajado con distintas agencias y empresas especializadas en branding, publicidad, ecommerce y diseño de producto",
       "mainTitle": "Soy Álvaro, Diseñador Desarrollador Frontend.",
       "subtitle01": "Entre el branding y el diseño de producto digital.",
-      "description01": "Durante los últimos 20 años he trabajado con distintas agencias y empresas especializadas en branding, publicidad, ecommerce y diseño de producto, lo que me ha aportado un sólido conocimiento de lo que las marcas y empresas necesitan para destacar en el entorno digital.",
+      "description01": "Durante los últimos veinte años he trabajado con distintas agencias y empresas especializadas en branding, publicidad, ecommerce y diseño de producto, ayudando a mejorar sus productos digitales equilibrando las prioridades de negocio con las de los miles de usuarios que utilizan sus servicios.",
       "aboutMe": "Sobre mi",
       "subtitle02": "Entre el branding y el diseño de producto.",
-      "description02": "En los últimos años, he cambiado mi enfoque hacia el branding y el diseño de productos digitales, impulsado por la necesidad de crear identidades de marca convincentes y experiencias digitales amigables para el usuario. Este cambio me ha permitido integrar la creatividad con la funcionalidad, asegurando que los proyectos conecten con su audiencia y mejoren la interacción y experiencia del usuario.",
-      "animatedParagraph": "Lorem Ipsum is simply dummy text and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting."
+      "description02": "En los últimos años, he cambiado mi enfoque hacia el branding y el diseño de productos digitales, impulsado por la necesidad de crear identidades de marca convincentes y experiencias digitales atractivas para el usuario. Este cambio me ha permitido integrar la creatividad con la funcionalidad, asegurando que los proyectos conecten con su audiencia y mejoren la interacción y experiencia del usuario.",
+      "subtitle03": "Field Service Management Software.",
+      "description03": "He tenido el placer de contribuir significativamente a la solución más exitosa de mi última empresa. Una vez conocidas las necesidades del producto, elaboré los bocetos iniciales como punto de partida para un sólido sistema de diseño que garantizara la coherencia visual y funcional en toda la plataforma, fundamental para mantener la agilidad necesaria en un entorno de desarrollo continuo. También me encargué de implementar microinteracciones y animaciones de transición, así como componentes personalizados y guías de estilo específicas para cada cliente.",
+      "description03Legend": "Debido a acuerdos de confidencialidad, no puedo revelar información extensa ni mostrar el software abiertamente.",
+      "subtitle04": "Software de gestión integral de cita previa.",
+      "description04": "Este proyecto, también llevado a cabo en mi última empresa, requería el rediseño de un software para la gestión de citas que mejorara la experiencia del usuario y la funcionalidad del sistema. Trabajando estrechamente con equipos de desarrollo y usuarios finales, desarrollé un sistema de diseño que reflejaba la identidad de la marca y optimizaba la usabilidad en todas las plataformas. El resultado fue una suite de aplicaciones web y apps renovadas que mejoraron la eficiencia operativa y la satisfacción del cliente.",
+      "subtitleClientes": "Algunas marcas (y amigos).",
+      "descriptionClientes": "He tenido la oportunidad de ayudar a crear soluciones digitales para grandes marcas durante los últimos 20 años, trabajando mano a mano con equipos multidisciplinares de los que, a día de hoy, sigo aprendiendo.",
+      "animatedParagraph": "La combinación de mi pasión por el diseño, la programación y la interacción y mantenerme al día con las últimas tecnologías, prácticas y estándares, ha sido clave para mi desarrollo profesional y sigue siendo un viaje emocionante presenciar y ser parte de la evolución de la web."
     },
     "about": {
+      "metaTitle": "Sobre mi",
+      "metaDescription": "Creando soluciones digitales desde 2001.",
       "mainTitle": "Creando soluciones digitales desde 2001.",
       "subtitle01": "Los primeros años.",
       "description01": "Todo comienza en la época en que Flash y ActionScript dominaban la escena de la animación web y el contenido interactivo, ofreciendo una experiencia de usuario sin precedentes. Durante este periodo adquirí una sólida base en la creación de experiencias web dinámicas sin dejar de lado mi otra gran pasión, el diseño. Sin embargo, la evolución de la tecnología y el cambio hacia nuevos estándares web marcaron el final de la era Flash y el inicio de una nueva etapa.",
       "subtitle02": "Adaptarse o morir.",
       "description02": "Con el declive de Flash me adapté a las tecnologías actuales para desarrollar sitios y aplicaciones web responsivas que mejoraran la experiencia del usuario sin necesidad de plugins externos. Poco después llegarían los frameworks y bibliotecas, que han transformado mi manera de trabajar mediante un enfoque basado en componentes reutilizables, un flujo de datos más organizado, renderizado del lado del servidor y generación estática, lo cual resulta en sitios más rápidos y mejor posicionados en motores de búsqueda.",
-      "subtitle03": "De todo se aprende.",
-      "description03": "Mantenerse al día con las últimas tecnologías, prácticas y estándares ha sido clave para mi desarrollo profesional y sigue siendo un viaje apasionante ver y ser parte de la evolución de la web.",
-      "animatedParagraph": "La combinación de mi pasión por el diseño, la programación y la interacción y mantenerme al día con las últimas tecnologías, prácticas y estándares, ha sido clave para mi desarrollo profesional y sigue siendo un viaje emocionante presenciar y ser parte de la evolución de la web."
+      "subtitle03": "Herramientas y Tecnologías.",
+      "description03": "Con cada nuevo proyecto surgen desafíos únicos que exigen distintos enfoques y soluciones. Por ello, me esfuerzo constantemente en ampliar mis conocimientos sobre las tecnologías frontend en constante evolución.",
+      "animatedParagraph": "Cuando no estoy trabajando me gusta ir a montar en bici, tocar la trompeta o perderme por la montaña. Estas actividades no solo me relajan, sino que también me inspiran y me ayudan a escapar de la rutina diaria."
     },
     "experience": {
+      "metaTitle": "Experiencia",
+      "metaDescription": "Dos décadas de experiencias.",
       "mainTitle": "Dos décadas de experiencias.",
       "description": "Esp I've been working in the industry since 2010. This is a chronological summary of my experiences."
     },
+    "playground": {
+      "metaTitle": "Playground",
+      "metaDescription": "Sección donde comparto algunos experimentos web, conceptos e ideas que se alejan del diseño tradicional y muestran lo último en tendencias y técnicas de animación.",
+      "mainTitle": "Experimentos, conceptos, ideas...",
+      "description": "Aquí iré compartiendo algunos experimentos web, conceptos e ideas que se  alejan del diseño tradicional y muestran lo último en tendencias y técnicas de animación. Ten en cuenta que algunos de estos ejemplos están pensados para dispositivos con eventos de rollover o hover, por lo que en otros dispositivos podrían no resultar efectivos.",
+      "btnText": "Volver al listado"
+    },
     "contact": {
+      "metaTitle": "Contacto",
+      "metaDescription": "Hablemos y conozcámonos mejor.",
       "mainTitle1": "Empecemos",
       "mainTitle2": "algo juntos.",
+      "contactDetails": "Datos de contacto",
       "labelName": "Cuál es tu nombre?",
       "placeholderName": "Juan López *",
       "errorName": "Debe tener al menos 3 caracteres",

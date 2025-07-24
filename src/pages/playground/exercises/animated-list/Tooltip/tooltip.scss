@@ -1,0 +1,97 @@
+.tooltip-trigger {
+  position: relative;
+  display: inline;
+  &.disabled {
+    pointer-events: none;
+    opacity: 0.5;
+  }
+  .tooltip {
+    max-width: 200px;
+    padding: 0.35rem 0.6rem;
+    color: var(--clr-bg);
+    text-align: center;
+    background-color: var(--clr-text-100);
+    border-radius: 0.25rem;
+    opacity: 0;
+    transition: opacity 0.15s, transform 0.1s;
+    position: absolute;
+    z-index: 1;
+    font-size: 0.875rem;
+    text-wrap: nowrap;
+  }
+  &:hover .tooltip {
+    transition: opacity 0.3s, transform 0.2s;
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+  .tooltip-right {
+    top: -5px;
+    left: 120%;
+  }
+
+  .tooltip-left {
+    top: -5px;
+    right: 120%;
+  }
+
+  .tooltip-top {
+    bottom: 130%;
+    left: 50%;
+    transform: translate(-50%, 2px);
+  }
+
+  .tooltip-bottom {
+    top: 120%;
+    left: 0%;
+  }
+  .tooltip-top::after {
+    content: " ";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    margin-left: -5px;
+    border-width: 5px;
+    border-style: solid;
+    border-color: var(--clr-text-100) transparent transparent transparent;
+  }
+
+  .tooltip-bottom::after {
+    content: " ";
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    margin-left: -5px;
+    border-width: 5px;
+    border-style: solid;
+    border-color: transparent transparent var(--clr-text-100) transparent;
+  }
+
+  .tooltip-right::after {
+    content: " ";
+    position: absolute;
+    top: 50%;
+    right: 100%;
+    margin-top: -5px;
+    border-width: 5px;
+    border-style: solid;
+    border-color: transparent var(--clr-text-100) transparent transparent;
+  }
+
+  .tooltip-left::after {
+    content: " ";
+    position: absolute;
+    top: 50%;
+    left: 100%;
+    margin-top: -5px;
+    border-width: 5px;
+    border-style: solid;
+    border-color: transparent transparent transparent var(--clr-text-100);
+  }
+  .btn {
+    border: none;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    padding: 0;
+  }
+}

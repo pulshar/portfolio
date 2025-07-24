@@ -104,7 +104,6 @@ export default function ContactForm() {
         <label htmlFor="comments">{t("page.contact.labelComments")}</label>
         <textarea
           {...register("comments")}
-          rows={3}
           maxLength={220}
           type="text"
           placeholder={t("page.contact.placeholderComments")}
@@ -128,8 +127,10 @@ export default function ContactForm() {
               </RoundedButton>
             </MagneticItem> */}
             <MagneticRounded
-              bgColor="hsl(30 100% 50%)"
+              bgColor="var(--clr-brand)"
+              bgColorHover="var(--clr-brand-hover)"
               className={styles.buttonCircle}
+              isSticky
             >
               {isSent
                 ? t("page.contact.btnTextSent")

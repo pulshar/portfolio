@@ -1,3 +1,18 @@
+.swiper {
+  padding-inline: clamp(
+    2rem,
+    0.8923rem + 4.9231vw,
+    6rem
+  ); // para el efecto de la máscara gradiente
+  mask-image: linear-gradient(
+    var(--mask-direction, to right),
+    hsla(0, 0%, 0%, 0),
+    hsl(0, 0%, 0%) 10%,
+    hsl(0, 0%, 0%) 90%,
+    hsla(0, 0%, 0%, 0)
+  );
+}
+
 .swiper-autoheight,
 .swiper-autoheight .swiper-slide {
   height: auto;
@@ -17,6 +32,11 @@
 }
 // @media (max-width: 40em) {
 .swiper-pagination {
+  left: clamp(
+    2rem,
+    0.8923rem + 4.9231vw,
+    6rem
+  ) !important; // para el efecto de la máscara gradiente
   top: 10px !important;
   @media (min-width: 60em) {
     top: 0 !important;
@@ -50,3 +70,10 @@
 .swiper-pagination-bullet-active {
   background: var(--clr-brand);
 }
+// .swiper-slide {
+//   opacity: 0.1;
+//   transition: opacity 0.15s linear;
+// }
+// .swiper-slide-active {
+//   opacity: 1;
+// }

@@ -5,11 +5,7 @@ import LinkItem from "./link/linkItem";
 import Curve from "./curve/curve";
 import Footer from "./footer/footer";
 
-export default function Nav({ currentLang, translations }) {
-  const navigationObject = translations("navigation");
-  const textos = Object.values(navigationObject);
-  const urls = Object.keys(navigationObject);
-
+export default function Nav({ currentLang, navItems }) {
   return (
     <motion.div
       variants={menuSlide}
@@ -23,13 +19,10 @@ export default function Nav({ currentLang, translations }) {
           {/* <div className={styles.header}>
             <p>{currentLang === "en" ? "Navigation" : "Navegación"}</p>
           </div> */}
-          {textos.map((title, index) => {
+          {navItems.map((item, index) => {
+            const { name, url } = item;
             return (
-              <LinkItem
-                key={title}
-                data={{ title, index }}
-                url={urls[index]}
-              ></LinkItem>
+              <LinkItem key={index} data={{ name, url, index }}></LinkItem>
             );
           })}
         </div>

@@ -1,0 +1,137 @@
+.exerciseWrapper {
+  position: relative;
+  grid-column: 1 / -1;
+  background-color: var(--clr-text-20);
+  @media (max-width: 39.999em) {
+    background-color: var(--clr-bg);
+  }
+  height: 400vh;
+
+  .body {
+    height: 80%;
+    width: min(var(--container-max-width), 100%);
+    @media (max-width: 39.999em) {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+    }
+  }
+
+  .body .textContainer {
+    height: 100vh;
+    pointer-events: none;
+    width: min(
+      var(--container-max-width),
+      100% - var(--container-padding-inline) * 2
+    );
+    @media (max-width: 39.999em) {
+      width: 100%;
+    }
+    position: fixed;
+    top: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .body .textContainer p {
+    margin: 0;
+    opacity: 0;
+    transform: scale(0.8);
+    color: var(--clr-text-100);
+    // max-width: 460px;
+    font-size: clamp(1.5rem, 1.0714rem + 2.1429vw, 3rem);
+    letter-spacing: -0.5px;
+    line-height: 1.2;
+    text-wrap: balance;
+    text-align: center;
+    span {
+      color: var(--clr-text-40);
+    }
+  }
+
+  .body .textContainer:first-of-type p {
+    position: relative;
+    top: -1vw;
+    font-size: 15vw;
+    font-weight: 700;
+    opacity: 1;
+    transform: scale(1);
+    max-width: unset;
+  }
+
+  .carouselContainer {
+    width: min(
+      var(--container-max-width),
+      100% - var(--container-padding-inline) * 2
+    );
+    @media (max-width: 39.999em) {
+      width: 100%;
+    }
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: fixed;
+    top: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .carousel {
+    position: absolute;
+    width: calc(130vh + 10vw);
+    height: calc(130vh + 10vw);
+    transform: rotate(45deg) scale(0.5);
+    opacity: 0;
+  }
+
+  .carousel div {
+    width: 60vh;
+    height: 60vh;
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    margin: auto;
+  }
+
+  .carousel div img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 25px;
+    transform-style: preserve-3d;
+  }
+
+  .carousel div:first-of-type {
+    transform: perspective(1000px) rotateX(-60deg);
+    transform-style: preserve-3d;
+    bottom: auto;
+  }
+
+  .carousel div:first-of-type img {
+    transform: rotate(-90deg);
+  }
+
+  .carousel div:nth-of-type(2) {
+    transform: perspective(1000px) rotateY(-60deg);
+    left: auto;
+  }
+
+  .carousel div:nth-of-type(3) {
+    transform: perspective(1000px) rotateX(60deg);
+    top: auto;
+  }
+
+  .carousel div:nth-of-type(3) img {
+    transform: rotate(-90deg);
+  }
+
+  .carousel div:nth-of-type(4) {
+    transform: perspective(1000px) rotateY(60deg);
+    right: auto;
+  }
+}
