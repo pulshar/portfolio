@@ -3,10 +3,10 @@ import styles from "./About.module.scss";
 import AnimatedPage from "../../components/animatedPage/AnimatedPage";
 
 // import Paragraph from "../../components/paragraph/Paragraph";
-import useTranslations from "../../hooks/useTranslations";
 import Footer from "../../components/footer/Footer";
+import useTranslations from "../../hooks/useTranslations";
 
-import { useTransform, motion, useScroll, useSpring } from "framer-motion";
+import { motion, useScroll, useSpring, useTransform } from "framer-motion";
 import { useRef } from "react";
 // import VideoPlayer from "../../components/videoPlayer/VideoPlayer";
 
@@ -53,7 +53,9 @@ export default function AboutPage() {
             <div className={`${styles.textContainer} ${styles.sticky}`}>
               <InViewTextBlock>
                 <h2 className="heading-medium">{t("page.about.subtitle02")}</h2>
-                <p>{t("page.about.description02")}</p>
+                <p className="preserve-linebreaks">
+                  {t("page.about.description02")}
+                </p>
                 {/* <h2 className="heading-medium">{t("page.about.subtitle03")}</h2> */}
               </InViewTextBlock>
             </div>

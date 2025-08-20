@@ -686,3 +686,6 @@ section:first-child {
     background-color: var(--clr-brand);
   }
 }
+.preserve-linebreaks {
+  white-space: pre-line;
+}
