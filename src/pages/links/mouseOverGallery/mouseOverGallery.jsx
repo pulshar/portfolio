@@ -1,50 +1,13 @@
-import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
+import { useEffect, useRef, useState } from "react";
 import styles from "./styles.module.scss";
 
 import Item from "./item/Item";
 import ItemHover from "./item/ItemHover";
 import Modal from "./modal/Modal";
 
-export default function MouseOverGallery({ currentLang }) {
-  let items = [];
-  currentLang === "en"
-    ? (items = [
-        {
-          title: "Resume",
-          src: "en-light.png",
-          color: "var(--clr-text-20)",
-          subtitle: "Light Mode",
-          link: "resume-light.pdf",
-          kb: "242",
-        },
-        {
-          title: "Resume",
-          src: "en-dark.png",
-          color: "var(--clr-text-20)",
-          subtitle: "Dark Mode",
-          link: "resume-dark.pdf",
-          kb: "259",
-        },
-      ])
-    : (items = [
-        {
-          title: "Currículum",
-          src: "es-light.png",
-          color: "var(--clr-text-20)",
-          subtitle: "Modo claro",
-          link: "cv-light.pdf",
-          kb: "243",
-        },
-        {
-          title: "Currículum",
-          src: "es-dark.png",
-          color: "var(--clr-text-20)",
-          subtitle: "Modo oscuro",
-          link: "cv-dark.pdf",
-          kb: "260",
-        },
-      ]);
+export default function MouseOverGallery({ currentLang, data }) {
+
   const [modal, setModal] = useState({ active: false, index: 0 });
 
   const modalContainer = useRef(null);
@@ -109,40 +72,29 @@ export default function MouseOverGallery({ currentLang }) {
         }}
         className={styles.listHover}
       >
-        <ul>
-          {items.map((item, index) => {
+        <ul className={styles.projectsGridView}>
+          {data[currentLang].map((item, index) => {
             return (
               <ItemHover
+                key={item.id}
                 index={index}
-                title={item.title}
-                subtitle={item.subtitle}
-                link={item.link}
                 manageModal={manageModal}
-                key={index}
+                {...item}
               />
             );
           })}
 
           <Modal
             modal={modal}
-            items={items}
+            items={data[currentLang]}
             refs={{ modalContainer, cursor, cursorLabel }}
           />
         </ul>
       </div>
       <div className={styles.list}>
         <ul>
-          {items.map((item, index) => {
-            return (
-              <Item
-                title={item.title}
-                subtitle={item.subtitle}
-                link={item.link}
-                key={index}
-                src={item.src}
-                kb={item.kb}
-              />
-            );
+          {data[currentLang].map((item, index) => {
+            return <Item key={index} {...item} />;
           })}
         </ul>
       </div>

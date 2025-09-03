@@ -260,3 +260,42 @@ export const experienceData = {
     ],
   },
 };
+
+export const cvData = {
+  en: [
+    {
+      title: "Resume",
+      src: "en-light.png",
+      color: "var(--clr-text-20)",
+      subtitle: "Light Mode",
+      link: "resume-light.pdf",
+      kb: "242",
+    },
+    {
+      title: "Resume",
+      src: "en-dark.png",
+      color: "var(--clr-text-20)",
+      subtitle: "Dark Mode",
+      link: "resume-dark.pdf",
+      kb: "259",
+    },
+  ],
+  es: [
+    {
+      title: "Currículum",
+      src: "es-light.png",
+      color: "var(--clr-text-20)",
+      subtitle: "Modo claro",
+      link: "cv-light.pdf",
+      kb: "243",
+    },
+    {
+      title: "Currículum",
+      src: "es-dark.png",
+      color: "var(--clr-text-20)",
+      subtitle: "Modo oscuro",
+      link: "cv-dark.pdf",
+      kb: "260",
+    },
+  ],
+};

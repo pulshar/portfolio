@@ -16,10 +16,12 @@ import usePreviousValue from "../../hooks/usePreviousValue";
 
 import CustomCursor from "../../components/common/customCursor/CustomCursor";
 
-import MouseOverGallery from "./gallery/mouseOverGallery";
 import useContentful from "../../hooks/useContentful";
 import ErrorMsg from "../../components/errorMsg/ErrorMsg";
 import SEO from "../../components/SEO/SEO";
+
+import { cvData } from "./data/experience";
+import MouseOverGallery from "./mouseOverGallery/mouseOverGallery";
 
 export default function ExperiencePage() {
   const { t, i18n } = useTranslations();
@@ -72,7 +74,7 @@ export default function ExperiencePage() {
             </div>
             <div className={styles.cvBlock}>
               {/* <h2 className={styles.title}>Downloads</h2> */}
-              <MouseOverGallery currentLang={currentLang} />
+              <MouseOverGallery currentLang={currentLang} data={cvData} />
             </div>
           </div>
         </div>

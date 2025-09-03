@@ -1,0 +1,28 @@
+.circle {
+  position: absolute;
+  width: 70px;
+  height: 70px;
+  transform: translate(-50%, -50%);
+  left: 50%;
+  top: 50%;
+  .cursor,
+  .cursorLabel {
+    width: 70px;
+    height: 70px;
+    font-family: var(--custom-font);
+    font-size: 1rem;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    background-color: var(--clr-brand);
+    position: absolute;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+  }
+  .cursorLabel {
+    background-color: transparent;
+  }
+}

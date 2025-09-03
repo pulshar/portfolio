@@ -1,0 +1,91 @@
+.itemHover {
+  border-top: 1px solid var(--clr-text-20);
+  cursor: pointer;
+  a {
+    display: flex;
+    width: 100%;
+    padding: 40px 50px;
+    flex-direction: column;
+    @media (min-width: 80em) {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+    }
+  }
+}
+.itemHover:last-of-type {
+  border-bottom: 1px solid var(--clr-text-20);
+}
+.itemHover .title {
+  display: flex;
+  gap: 1rem;
+  align-items: baseline;
+  transition: all 0.4s;
+}
+.itemHover:hover .title {
+  transform: translateX(-15px);
+  opacity: 0.5;
+}
+
+.itemHover:hover .badgeList {
+  transform: translateX(15px);
+  opacity: 0.7;
+}
+
+.itemHover h3 {
+  font-size: clamp(2rem, 2.2143rem + 1.4286vw, 3rem);
+  margin: 0px;
+  font-weight: 400;
+}
+
+.item {
+  &:first-of-type {
+    margin-bottom: clamp(4rem, 1.5rem + 5vw, 6rem);
+    @media (min-width: 30em) {
+      margin-bottom: 0;
+    }
+  }
+  .imageWrapper {
+    padding: clamp(0.625rem, 0.4519rem + 0.7692vw, 1.25rem);
+    background-color: var(--clr-text-20);
+    .imageOverlay {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+  }
+  .title {
+    display: flex;
+    gap: 1rem;
+    justify-content: space-between;
+    align-items: baseline;
+    margin: 1rem 0 1rem;
+    border-bottom: 1px solid var(--clr-text-20);
+    h3 {
+      font-size: clamp(1.5rem, 1.3005rem + 0.6383vw, 1.875rem);
+      margin-bottom: 1rem;
+      font-weight: 400;
+    }
+  }
+}
+@media (hover: hover) {
+  /* when hover is supported */
+  .item:hover svg {
+    opacity: 0.5;
+  }
+}
+.badgeList {
+  display: flex;
+  margin-top: 0.5em;
+  gap: 0.25rem;
+  transition: all 0.4s;
+  .badge {
+    font-size: 0.9rem;
+    padding: 0.15rem 0.75rem;
+    border: 1px solid var(--clr-text-20);
+    border-radius: 16px;
+    color: var(--clr-text-70); 
+  }
+}

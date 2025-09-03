@@ -4,6 +4,7 @@
     "about": "About",
     "experience": "Experience",
     "playground": "Playground ",
+    "links": "Links ",
     "contact": "Contact"
   },
   "footer": {
@@ -56,6 +57,12 @@
       "mainTitle": "Experiments, concepts, ideas...",
       "description": "Here I will be sharing some web experiments, concepts, ideas and layouts that break away from traditional design and showcase the latest in animation trends and techniques. Keep in mind that some of these examples are intended for devices with rollover or hover events, so they might not be effective for other devices.",
       "btnText": "Back to List"
+    },
+    "links": {
+      "metaTitle": "Links",
+      "metaDescription": "A section where I share links to projects, exercises, and works I've created in my free time as part of my creative exploration and learning.",
+      "mainTitle": "Projects, tests, prototypes...",
+      "description": "In this section, you will find links to different projects and works I have created in my spare time. These are exercises, explorations and experiments where I put new ideas, techniques, and creative approaches into practice."
     },
     "contact": {
       "metaTitle": "Contact",

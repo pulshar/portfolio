@@ -26,6 +26,7 @@ const HomePage = lazy(() => import("../../pages/home/Home"));
 const AboutPage = lazy(() => import("../../pages/about/About"));
 const ExperiencePage = lazy(() => import("../../pages/experience/Experience"));
 const PlaygroundPage = lazy(() => import("../../pages/playground/Playground"));
+const LinksPage = lazy(() => import("../../pages/links/Links"));
 const ExercisesList = lazy(() =>
   import("../../pages/playground/components/ExercisesList")
 );
@@ -72,6 +73,7 @@ export default function Layout() {
               <Route path="about" element={<AboutPage />} />
               <Route path="experience" element={<ExperiencePage />} />
               <Route path="contact" element={<ContactPage />} />
+              <Route path="links" element={<LinksPage />} />
               <Route path="playground" element={<PlaygroundPage />}>
                 <Route index element={<ExercisesList />} />
                 <Route path=":itemId" element={<ExerciseView />} />
