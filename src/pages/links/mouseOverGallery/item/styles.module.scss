@@ -39,12 +39,6 @@
 }
 
 .item {
-  &:first-of-type {
-    margin-bottom: clamp(4rem, 1.5rem + 5vw, 6rem);
-    @media (min-width: 30em) {
-      margin-bottom: 0;
-    }
-  }
   .imageWrapper {
     padding: clamp(0.625rem, 0.4519rem + 0.7692vw, 1.25rem);
     background-color: var(--clr-text-20);
@@ -86,6 +80,6 @@
     padding: 0.15rem 0.75rem;
     border: 1px solid var(--clr-text-20);
     border-radius: 16px;
-    color: var(--clr-text-70); 
+    color: var(--clr-text-70);
   }
 }
