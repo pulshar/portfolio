@@ -62,6 +62,15 @@ const linksData = {
       link: "https://aq-nextjs-weather.vercel.app/",
       tags: ["next.js", "shadcn"],
     },
+    {
+      id: "nave-euterpe",
+      title: "WordPress theme",
+      description: "",
+      color: "var(--clr-text-20)",
+      src: "euterpe-gray.png",
+      link: "https://lanavedeuterpe.free.nf/",
+      tags: ["wordpress", "css", "javascript"],
+    },
   ],
 
   en: [
@@ -119,6 +128,15 @@ const linksData = {
       link: "https://aq-nextjs-weather.vercel.app/",
       tags: ["next.js", "shadcn"],
     },
+    {
+      id: "nave-euterpe",
+      title: "Wordress Theme",
+      description: "",
+      color: "var(--clr-text-20)",
+      src: "euterpe-gray.png",
+      link: "https://lanavedeuterpe.free.nf/",
+      tags: ["wordpress", "css", "javascript"],
+    }
   ],
 };
 
