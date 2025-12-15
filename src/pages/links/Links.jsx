@@ -68,7 +68,7 @@ const linksData = {
       description: "",
       color: "var(--clr-text-20)",
       src: "euterpe-gray.png",
-      link: "https://lanavedeuterpe.free.nf/",
+      link: "https://lanavedeuterpe.org/nuevaweb/",
       tags: ["wordpress", "css", "javascript"],
     },
   ],
@@ -134,9 +134,9 @@ const linksData = {
       description: "",
       color: "var(--clr-text-20)",
       src: "euterpe-gray.png",
-      link: "https://lanavedeuterpe.free.nf/",
+      link: "https://lanavedeuterpe.org/nuevaweb/",
       tags: ["wordpress", "css", "javascript"],
-    }
+    },
   ],
 };
 
