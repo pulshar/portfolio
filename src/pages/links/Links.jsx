@@ -9,6 +9,15 @@ import MouseOverGallery from "./mouseOverGallery/mouseOverGallery";
 const linksData = {
   es: [
     {
+      id: "ai-aire-ecommerce",
+      title: "Aire ecommerce",
+      description: "",
+      color: "var(--clr-text-20)",
+      src: "aire-ecommerce-gray.png",
+      link: "https://aq-aire-ecommerce.vercel.app/",
+      tags: ["react", "gemini"],
+    },
+    {
       id: "ai-chatbot",
       title: "Chatbot",
       description: "",
@@ -74,6 +83,15 @@ const linksData = {
   ],
 
   en: [
+    {
+      id: "ai-aire-ecommerce",
+      title: "Aire ecommerce",
+      description: "",
+      color: "var(--clr-text-20)",
+      src: "aire-ecommerce-gray.png",
+      link: "https://aq-aire-ecommerce.vercel.app/",
+      tags: ["react", "gemini"],
+    },
     {
       id: "ai-chatbot",
       title: "Chatbot",
