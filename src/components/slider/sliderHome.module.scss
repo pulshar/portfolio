@@ -19,11 +19,22 @@
   }
   .imagesContainerHoriz {
     display: flex;
-    // gap: var(--container-padding-inline);
-    // gap: calc(var(--container-padding-inline) / 2);
     gap: 3px;
     width: fit-content;
-    // padding-inline: var(--container-padding-inline);
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent,
+      black 6%,
+      black 94%,
+      transparent
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      black 6%,
+      black 94%,
+      transparent
+    );
   }
   .imageContainer {
     display: flex;

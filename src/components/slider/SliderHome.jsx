@@ -1,9 +1,10 @@
 import { useRef, useState, useEffect } from "react";
+import { Link } from "react-router-dom";
+import { ArrowUpRight } from "lucide-react";
 
 import { useTransform, useScroll, motion } from "framer-motion";
 
 import styles from "./sliderHome.module.scss";
-import useTranslations from "../../hooks/useTranslations";
 
 import MasMovil from "../../assets/svg/MasMovil";
 import Orange from "../../assets/svg/Orange";
@@ -31,7 +32,6 @@ const logos = [
 ];
 
 export default function Slider() {
-  const { t } = useTranslations();
   // anim slider horiz
   const [sliderWidth, setSliderWidth] = useState(0);
   const [containerWidth, setContainerWidth] = useState(0);
@@ -86,17 +86,32 @@ export default function Slider() {
   return (
     <section className={styles.sectionSlider}>
       <div ref={targetContainer} className={styles.sliderWrapper}>
-        <div
-          ref={container}
-          className={`${styles.bgLinesLeft} ${styles.slider}`}
-        >
-          <div className="grid container no-lines height-auto">
+        <div ref={container} className={styles.slider}>
+          <div className="grid container height-auto">
             <div className={styles.textContainer}>
               <InViewTextBlock>
-                <h2 className="heading-medium">
-                  {t("page.home.subtitleClientes")}
+                <span className="mono-label">03 — Trayectoria y marcas</span>
+                <h2 className="heading-medium" style={{ marginTop: "0.75rem" }}>
+                  Algunas marcas con las que he colaborado.
                 </h2>
-                <p>{t("page.home.descriptionClientes")}</p>
+                <p>
+                  Experiencia previa creando soluciones digitales junto a
+                  equipos multidisciplinares para agencias y grandes empresas.
+                </p>
+                <Link
+                  to="/about"
+                  className="link"
+                  style={{
+                    marginTop: "1.25rem",
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: "0.35rem",
+                    fontSize: "0.95rem",
+                  }}
+                >
+                  <span>Conocer mi trayectoria en Sobre mí</span>
+                  <ArrowUpRight size={15} aria-hidden="true" />
+                </Link>
               </InViewTextBlock>
             </div>
           </div>

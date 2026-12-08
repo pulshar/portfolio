@@ -1,32 +1,21 @@
-import { Routes, Route, useLocation } from "react-router-dom";
-import { lazy } from "react";
-
-import { useEffect } from "react";
+import { Routes, Route, useLocation, Navigate } from "react-router-dom";
+import { lazy, Suspense, useEffect } from "react";
 import ReactGA from "react-ga4";
-
 import { AnimatePresence } from "framer-motion";
+import { HelmetProvider } from "react-helmet-async";
+
 import useScreenSize from "../../hooks/useScreenSize";
 import ScrollContextProvider from "../../contexts/scrollContext";
 import NetworkStatus from "../networkStatus/NetworkStatus";
-import { HelmetProvider } from "react-helmet-async";
-
-//pages
-// import Header from "../header/header";
-// import HomePage from "../../pages/home/Home";
-// import AboutPage from "../../pages/about/About";
-// import ExperiencePage from "../../pages/experience/Experience";
-// import PlaygroundPage from "../../pages/playground/Playground";
-// import ExercisesList from "../../pages/playground/components/ExercisesList";
-// import ExerciseView from "../../pages/playground/components/ExerciseView";
-// import ContactPage from "../../pages/contact/Contact";
-// import NotFoundPage from "../../pages/notFound/NotFound";
 
 const Header = lazy(() => import("../header/header"));
 const HomePage = lazy(() => import("../../pages/home/Home"));
+const WorkPage = lazy(() => import("../../pages/work/Work"));
+const ProjectDetailPage = lazy(() =>
+  import("../../pages/projectDetail/ProjectDetail")
+);
 const AboutPage = lazy(() => import("../../pages/about/About"));
-const ExperiencePage = lazy(() => import("../../pages/experience/Experience"));
 const PlaygroundPage = lazy(() => import("../../pages/playground/Playground"));
-const LinksPage = lazy(() => import("../../pages/links/Links"));
 const ExercisesList = lazy(() =>
   import("../../pages/playground/components/ExercisesList")
 );
@@ -49,12 +38,10 @@ export default function Layout() {
 
   useEffect(() => {
     const vh = window.innerHeight * 0.01;
-    // Then we set the value in the --vh custom property to the root of the document
     document.documentElement.style.setProperty("--vh", `${vh}px`);
   }, [location.pathname, width]);
 
   useEffect(() => {
-    // Send pageview with a custom path
     ReactGA.send({
       hitType: "pageview",
       page: location.pathname,
@@ -65,25 +52,26 @@ export default function Layout() {
     <HelmetProvider>
       <ScrollContextProvider>
         <NetworkStatus />
-        <Header />
+        <Suspense fallback={null}>
+          <Header />
+        </Suspense>
         <main id="main">
-          <AnimatePresence mode="wait" initial="false">
+          <AnimatePresence mode="wait" initial={false}>
             <Routes location={location} key={location.pathname}>
               <Route index element={<HomePage />} />
+              <Route path="work" element={<WorkPage />} />
+              <Route path="work/:slug" element={<ProjectDetailPage />} />
               <Route path="about" element={<AboutPage />} />
-              <Route path="experience" element={<ExperiencePage />} />
+              <Route path="experience" element={<Navigate to="/about" replace />} />
+              <Route path="links" element={<Navigate to="/work" replace />} />
               <Route path="contact" element={<ContactPage />} />
-              <Route path="links" element={<LinksPage />} />
               <Route path="playground" element={<PlaygroundPage />}>
                 <Route index element={<ExercisesList />} />
                 <Route path=":itemId" element={<ExerciseView />} />
               </Route>
-
               <Route path="*" element={<NotFoundPage />} />
             </Routes>
           </AnimatePresence>
-          {/* {location.pathname !== "/contact" && <Footer />} */}
-          {/* <Footer /> */}
         </main>
       </ScrollContextProvider>
     </HelmetProvider>

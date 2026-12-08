@@ -5,7 +5,11 @@ export const ScrollContext = createContext(null);
 export default function ScrollContextProvider({ children }) {
   const scrollRef = useRef(null);
   useEffect(() => {
-    if (window.innerWidth > 960) {
+    const prefersReducedMotion =
+      window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (window.innerWidth > 960 && !prefersReducedMotion) {
       (async () => {
         const LocomotiveScroll = (await import("locomotive-scroll")).default;
         scrollRef.current = new LocomotiveScroll({

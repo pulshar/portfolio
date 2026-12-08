@@ -1,95 +1,77 @@
-import { motion } from "framer-motion";
-import styles from "./styles.module.scss";
+import { motion, useReducedMotion } from "framer-motion";
 import { useEffect } from "react";
-import Logo from "../../assets/svg/Logo";
 import { useScrollContext } from "../../contexts/scrollContext";
+import styles from "./styles.module.scss";
 
-const AnimatedPage = ({ children, text }) => {
+const EASE_EDITORIAL = [0.22, 1, 0.36, 1];
+const EASE_MASK = [0.76, 0, 0.24, 1];
+
+const AnimatedPage = ({ children }) => {
   const { scroll } = useScrollContext();
+  const shouldReduceMotion = useReducedMotion();
 
-  const body = document.querySelector("body");
-
-  const pageVariants = {
-    initial: { y: 100 },
-    enter: {
-      y: 0,
-      transition: {
-        delay: 0.3,
-        duration: 1,
-        ease: [0.76, 0, 0.24, 1],
-      },
-    },
-    leave: {
-      y: -100,
-      transition: {
-        delay: 0.4,
-        duration: 0.5,
-        ease: [0.76, 0, 0.24, 1],
-      },
-    },
-  };
+  const pageVariants = shouldReduceMotion
+    ? {
+        initial: { opacity: 1 },
+        enter: { opacity: 1 },
+        exit: { opacity: 1 },
+      }
+    : {
+        initial: { opacity: 0, y: 12 },
+        enter: {
+          opacity: 1,
+          y: 0,
+          transition: {
+            duration: 0.4,
+            ease: EASE_EDITORIAL,
+          },
+        },
+        exit: {
+          opacity: 0,
+          y: -8,
+          transition: {
+            duration: 0.24,
+            ease: EASE_EDITORIAL,
+          },
+        },
+      };
 
   useEffect(() => {
-    const goToTop = () => {
-      window.scrollTo(0, 0);
-    };
-    goToTop();
-    if (scroll.current) scroll.current.stop();
-
-    body.classList.add("noScroll");
-    setTimeout(() => {
-      if (scroll.current) scroll.current.start();
-      body.classList.remove("noScroll");
-    }, 1000);
-
-    const newContainer = document.getElementById("main");
+    window.scrollTo(0, 0);
     if (scroll.current) {
-      // Call the method to add scroll elements from the new container
-      scroll.current.addScrollElements(newContainer);
+      scroll.current.start();
+      const newContainer = document.getElementById("main");
+      if (newContainer && scroll.current.addScrollElements) {
+        scroll.current.addScrollElements(newContainer);
+      }
     }
-  }, []);
+  }, [scroll]);
+
   return (
     <>
-      <motion.div
-        className={styles.slideIn}
-        initial={false}
-        animate={{ y: "100%" }}
-        exit={{ y: 0 }}
-        transition={{ duration: 0.5, ease: [0.7, 0, 0.3, 1], delay: 0.3 }}
-      >
+      {!shouldReduceMotion && (
         <motion.div
-          className={styles.loadingLogo}
-          initial={{ opacity: 0, y: 0, x: "-50%" }}
-          animate={{ opacity: 1, y: 500, x: "-50%" }}
-          exit={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: [0.76, 0, 0.24, 1], delay: 0.35 }}
-        >
-          <Logo />
-        </motion.div>
-      </motion.div>
-      <motion.div
-        className={styles.slideOut}
-        initial={{ y: 0 }}
-        animate={{ y: "-100%" }}
-        exit={{ y: "-100%" }}
-        transition={{ duration: 0.5, ease: [0.7, 0, 0.3, 1], delay: 0.5 }}
-      >
-        <motion.h1
-          className={styles.loadingLogo}
-          initial={{ opacity: 1, y: 0, x: "-50%" }}
-          animate={{ opacity: 0, y: -500, x: "-50%" }}
-          exit={{ opacity: 0, y: -500 }}
-          transition={{ duration: 0.6, ease: [0.76, 0, 0.24, 1], delay: 0.3 }}
-        >
-          <Logo />
-        </motion.h1>
-      </motion.div>
+          aria-hidden="true"
+          className={styles.editorialVeil}
+          initial={{ scaleY: 1, transformOrigin: "top" }}
+          animate={{
+            scaleY: 0,
+            transformOrigin: "top",
+            transition: { duration: 0.38, ease: EASE_MASK },
+          }}
+          exit={{
+            scaleY: 1,
+            transformOrigin: "bottom",
+            transition: { duration: 0.26, ease: EASE_MASK },
+          }}
+        />
+      )}
 
       <motion.div
         variants={pageVariants}
         initial="initial"
         animate="enter"
-        // exit="leave"
+        exit="exit"
         style={{ overflowX: "clip" }}
       >
         {children}

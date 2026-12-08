@@ -1,5 +1,7 @@
 import React, { Suspense } from "react";
 import ReactDOM from "react-dom/client";
+import "@fontsource/ibm-plex-mono/400.css";
+import "@fontsource/ibm-plex-mono/500.css";
 
 import Logo from "./assets/svg/Logo";
 import "./main.scss";

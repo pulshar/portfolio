@@ -1,0 +1,268 @@
+.frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: var(--project-aspect, 16 / 10);
+  overflow: hidden;
+  border: 1px solid var(--clr-border);
+  border-radius: 4px;
+  background-color: var(--project-surface-light);
+  transition: border-color 0.35s var(--ease-micro),
+    transform 0.45s var(--ease-editorial);
+
+  :global([data-theme="dark"]) & {
+    background-color: var(--project-surface-dark);
+  }
+
+  @media (hover: hover) {
+    a:hover & {
+      border-color: color-mix(in srgb, var(--project-accent) 45%, var(--clr-border));
+
+      .canvas {
+        transform: scale(1.03);
+      }
+
+      .tesseraAccent,
+      .energyPeak,
+      .slotActive {
+        opacity: 1;
+        transform: scale(1.04);
+      }
+    }
+  }
+}
+
+.tesseraAccent,
+.energyPeak,
+.slotActive {
+  transition: transform 0.4s var(--ease-editorial), opacity 0.3s ease;
+}
+
+.realImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.editorialSurface {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(1.25rem, 2.5vw, 2.25rem);
+}
+
+.canvas {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  padding-bottom: 1rem;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.captionBar {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--clr-border);
+}
+
+.captionTitle {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--clr-text-80);
+  text-align: right;
+}
+
+/* Enterprise grid */
+.enterpriseMock {
+  width: min(88%, 420px);
+  height: 78%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+.barWide {
+  height: 14%;
+  width: 100%;
+  border-radius: 3px;
+  background-color: var(--clr-text-10);
+  border-left: 3px solid var(--project-accent);
+}
+.enterpriseCols {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 0.32fr 1fr;
+  gap: 0.65rem;
+}
+.sidebarBlock {
+  border-radius: 3px;
+  background-color: var(--clr-text-08);
+}
+.cardRow {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+}
+.cardBlock {
+  border-radius: 3px;
+  background-color: var(--clr-bg-solid);
+  border: 1px solid var(--clr-border);
+}
+
+/* Tessera mosaic */
+.mosaicGrid {
+  width: min(68%, 240px);
+  aspect-ratio: 1;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+.tessera {
+  border-radius: 2px;
+  background-color: var(--clr-bg-solid);
+  border: 1px solid var(--clr-border);
+}
+.tesseraAccent {
+  background-color: var(--project-accent);
+  border-color: transparent;
+  opacity: 0.85;
+}
+
+/* Editorial photo frame */
+.photoFrame {
+  width: min(64%, 220px);
+  height: 82%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.photoMat {
+  width: 100%;
+  height: 100%;
+  padding: 12%;
+  background-color: var(--clr-bg-solid);
+  border: 1px solid var(--clr-border);
+  display: flex;
+}
+.photoInner {
+  width: 100%;
+  height: 100%;
+  background-color: var(--clr-text-10);
+}
+
+/* Modular cards */
+.modularGrid {
+  width: min(86%, 380px);
+  height: 76%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: 1fr 0.75fr;
+  gap: 0.6rem;
+}
+.modLarge {
+  grid-column: span 2;
+  border-radius: 4px;
+  background-color: var(--clr-bg-solid);
+  border-top: 3px solid var(--project-accent);
+}
+.modSmall {
+  border-radius: 4px;
+  background-color: var(--clr-text-08);
+}
+.modWide {
+  grid-column: span 2;
+  border-radius: 4px;
+  background-color: var(--clr-bg-solid);
+  border: 1px solid var(--clr-border);
+}
+
+/* Energy meter */
+.energyVisual {
+  width: min(76%, 320px);
+  height: 70%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 0.75rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--clr-border);
+}
+.energyBar {
+  width: 14%;
+  border-radius: 3px 3px 0 0;
+  background-color: var(--clr-text-20);
+}
+.energyPeak {
+  background-color: var(--project-accent);
+}
+
+/* Split compare */
+.splitVisual {
+  width: min(84%, 380px);
+  height: 74%;
+  display: grid;
+  grid-template-columns: 1fr 2px 1fr;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid var(--clr-border);
+}
+.splitLeft {
+  background-color: var(--clr-text-10);
+}
+.splitDivider {
+  background-color: var(--project-accent);
+}
+.splitRight {
+  background-color: var(--clr-bg-solid);
+}
+
+/* Schedule grid */
+.scheduleGrid {
+  width: min(84%, 360px);
+  height: 72%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 0.5rem;
+}
+.slot {
+  border-radius: 3px;
+  background-color: var(--clr-bg-solid);
+  border: 1px solid var(--clr-border);
+}
+.slotActive {
+  background-color: var(--project-accent);
+  border-color: transparent;
+  opacity: 0.82;
+}
+
+/* Institutional columns */
+.institutionalLayout {
+  width: min(86%, 380px);
+  height: 76%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+.instHeader {
+  height: 18%;
+  border-radius: 3px;
+  background-color: var(--clr-bg-solid);
+  border-bottom: 2px solid var(--project-accent);
+}
+.instCols {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.6rem;
+}
+.instCol {
+  border-radius: 3px;
+  background-color: var(--clr-bg-solid);
+  border: 1px solid var(--clr-border);
+}
